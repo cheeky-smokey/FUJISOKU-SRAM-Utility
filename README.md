@@ -65,7 +65,7 @@ Web アプリの詳しい説明は [docs/webapp.md](docs/webapp.md)、シリア�
 | 層・厚さ | 2 層、1.6 mm |
 | 部品 | すべてスルーホール、IC は DIP（MCP23S17 × 2、23LC512、カードの電源のコンデンサ、BATT-DET のプルダウン、SD・LCD 用のピンヘッダ） |
 | 取り付け穴 | φ3.2 mm × 4（UNO と同じ位置） |
-| カードの接続 | J1 = キー付き MIL メスソケット 40P（キーは奥 = U1 側）。スロットユニットを直接挿す |
+| カードの接続 | J1 = キー付き MIL メスソケット 40P（1 番ピン = F2 は左上、キーは奥 = U1 側）。スロットユニットを直接挿す |
 | データ | [hardware/kicad/shield/](hardware/kicad/shield/)（`.kicad_pcb`、ガーバー zip、原寸 PDF） |
 
 部品表・注文のしかた（JLCPCB などの設定）・組み立ての注意は [hardware/kicad/README.md](hardware/kicad/README.md#シールド基板arduino-uno-r4-用) にあります。

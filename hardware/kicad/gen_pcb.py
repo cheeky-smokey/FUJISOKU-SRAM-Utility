@@ -130,8 +130,9 @@ def make_arduino_footprint():
 FP_SOCKET = 'MIL_Socket_2x20_P2.54mm_Vertical'
 
 def make_socket_footprint():
-    """穴の並びと番号は Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical と同じ
-    (1 番 (0, 0)、2 番 (2.54, 0)、3 番 (0, 2.54) …)。キーは奇数ピンの列の側 (シールドでは奥 = U1 側)。
+    """メス (ソケット) の番号の並び: Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical と同じ
+    (1 番 (0, 0)、2 番 (-2.54, 0)、3 番 (0, 2.54) …)。オスのボックスヘッダと向かい合わせに挿さるので、
+    上から見た並びはオス (IDC ヘッダ) の左右反転になる。キーは奇数ピンの列の側 (シールドでは奥 = U1 側)。
     挿さるスロットユニットの L 型ボックスヘッダの外形を F.Fab に描き、コートヤードもその大きさにする
     (ヘッダの口はシールドから約 2 mm 上に来るので、その下に背の高い部品を置かない)"""
     stroke = lambda w: [A('stroke'), [A('width'), w], [A('type'), A('solid')]]
@@ -141,23 +142,24 @@ def make_socket_footprint():
                 [A('layer'), layer], [A('tstamp'), uid('fp')]]
     out = [A('footprint'), FP_SOCKET, [A('version'), A('20221018')], [A('generator'), A('pcbnew')], [A('layer'), 'F.Cu'],
            [A('descr'), 'MIL (IDC) 2x20 female socket for PCB, 2.54 mm, keyed (mates with a 2x20 box header, '
-                        'e.g. Hirose HIF3BA-40D-2.54R). Pads and numbering as Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical. '
+                        'e.g. Hirose HIF3BA-40D-2.54R). Female numbering as Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical '
+                        '(pin 2 at -2.54 mm, i.e. the mirror of the male box header). '
                         'Key on the odd-pin side. F.Fab also shows the mated right-angle box header.'],
            [A('tags'), 'MIL IDC socket female 2x20 keyed'], [A('attr'), A('through_hole')],
-           [A('fp_text'), A('reference'), 'REF**', [A('at'), 1.27, -6.2], [A('layer'), 'F.SilkS'], font, [A('tstamp'), uid('fp')]],
-           [A('fp_text'), A('value'), FP_SOCKET, [A('at'), 1.27, 54.6], [A('layer'), 'F.Fab'], font, [A('tstamp'), uid('fp')]]]
-    bx0, bx1, by0, by1 = 1.27 - 3.1, 1.27 + 3.1, 24.13 - 27.94, 24.13 + 27.94       # ソケット本体 6.2 x 55.88
+           [A('fp_text'), A('reference'), 'REF**', [A('at'), -1.27, -6.2], [A('layer'), 'F.SilkS'], font, [A('tstamp'), uid('fp')]],
+           [A('fp_text'), A('value'), FP_SOCKET, [A('at'), -1.27, 54.6], [A('layer'), 'F.Fab'], font, [A('tstamp'), uid('fp')]]]
+    bx0, bx1, by0, by1 = -1.27 - 3.1, -1.27 + 3.1, 24.13 - 27.94, 24.13 + 27.94     # ソケット本体 6.2 x 55.88
     out += [rect(bx0, by0, bx1, by1, 'F.Fab', 0.1), rect(bx0 - 0.11, by0 - 0.11, bx1 + 0.11, by1 + 0.11, 'F.SilkS', 0.12)]
-    out += [rect(bx0 - 1.0, 22.13, bx0, 26.13, 'F.Fab', 0.1),                         # キー
-            rect(bx0 - 1.11, 22.02, bx0 - 0.11, 26.24, 'F.SilkS', 0.12)]
-    hx0, hx1, hy0, hy1 = 1.27 - 4.425, 1.27 + 4.425, 24.13 - 29.21, 24.13 + 29.21    # 挿さるボックスヘッダ 8.85 x 58.42
+    out += [rect(bx1, 22.13, bx1 + 1.0, 26.13, 'F.Fab', 0.1),                         # キー (奇数ピンの列の側 = +x)
+            rect(bx1 + 0.11, 22.02, bx1 + 1.11, 26.24, 'F.SilkS', 0.12)]
+    hx0, hx1, hy0, hy1 = -1.27 - 4.425, -1.27 + 4.425, 24.13 - 29.21, 24.13 + 29.21  # 挿さるボックスヘッダ 8.85 x 58.42
     out += [rect(hx0, hy0, hx1, hy1, 'F.Fab', 0.1), rect(hx0 - 0.25, hy0 - 0.25, hx1 + 0.25, hy1 + 0.25, 'F.CrtYd', 0.05)]
-    out.append([A('fp_poly'), [A('pts'), [A('xy'), -3.3, -0.6], [A('xy'), -3.3, 0.6], [A('xy'), -2.4, 0]],    # 1 番ピンの印
+    out.append([A('fp_poly'), [A('pts'), [A('xy'), 3.3, -0.6], [A('xy'), 3.3, 0.6], [A('xy'), 2.4, 0]],       # 1 番ピンの印
                 stroke(0.12), [A('fill'), A('solid')], [A('layer'), 'F.SilkS'], [A('tstamp'), uid('fp')]])
     for k in range(20):
         for col in range(2):
             n = 2 * k + col + 1
-            pad = [A('pad'), str(n), A('thru_hole'), A('roundrect') if n == 1 else A('circle'), [A('at'), col * 2.54, k * 2.54],
+            pad = [A('pad'), str(n), A('thru_hole'), A('roundrect') if n == 1 else A('circle'), [A('at'), -col * 2.54, k * 2.54],
                    [A('size'), 1.7, 1.7], [A('drill'), 1.0], [A('layers'), '*.Cu', '*.Mask']]
             if n == 1: pad.append([A('roundrect_rratio'), 0.147059])
             out.append(pad + [[A('tstamp'), uid('fp')]])
@@ -225,8 +227,8 @@ def write_project():
 # 避ける場所: DC ジャックの上 (x < 13.5, y < 13.5)、ICSP の上 (x > 61.5, 22 < y < 34)、取り付け穴の周り
 LAYOUT = {
     'A1': (0, 0, 0),
-    'J1': (55.88, 26.67, 270),     # カード用 40 ピンのメスソケット。1 番 (F2) が右端、キーは奥 (U1 側)
-    'U1': (50.80, 44.45, 270),     # MCP23S17 ch6 (アドレス)。1 番ピンが右上
+    'J1': (7.62, 26.67, 90),       # カード用 40 ピンのメスソケット。1 番 (F2) が左上、2 番 (F1) が左下、キーは奥 (U1 側)
+    'U1': (17.78, 36.83, 90),      # MCP23S17 ch6 (アドレス)。1 番ピンが左下 (VDD / VSS が J1 側の列)
     'U2': (58.42, 15.24, 270),     # MCP23S17 ch7 (データ・制御)。1 番ピンが右上 (VDD / VSS が J1 側の列)
     'U3': (5.08, 36.83, 90),       # 23LC512
     'J2': (58.42, 46.99, 0),       # SD カードモジュール (1 番 GND が上)
@@ -287,7 +289,7 @@ def build_board(comps, pinnet):
     # パスコン (足の間隔 5 mm): U1・U2 とも J1 側 (VDD / VSS のある列の外)。
     # U2 と Arduino の電源ヘッダの間は 2.3 mm しかなく、5 mm 間隔のパスコンが入らないので U2 は 270 度にした
     place('C1', *cap_for(board, 'U1', 'C1', inner_y=33.3, outer_y=47.7, inner_row_y=36.83))
-    # (U1 / U2 / J1 の向きは 8 通りを自動配線で比べ、全部つながってビアが最も少ないものにした)
+    # (J1 は 1 番ピンが左上で固定。U1 の向きは自動配線で比べてビアが少ないものにした)
     place('C2', *cap_for(board, 'U2', 'C2', inner_y=18.6, outer_y=4.95, inner_row_y=15.24))
     return board, nets
 
@@ -335,16 +337,15 @@ def finish_text(board):
     silk('LCD', 65.41, 22.3, 0.8)
     silk('KEY', 31.75, 30.7, 0.8)                     # J1 のキー (奥)
     silk('CARD', 61.9, 28.9, 0.8, just='left')
-    silk('1=F2', 61.9, 26.67, 0.8, just='left')
-    silk('2=F1', 61.9, 24.13, 0.8, just='left')
+    silk('1=F2', 9.0, 30.0, 0.8, just='left')        # 1 番ピン (左上) の ▼ の右
+    silk('2=F1', 7.62, 21.2, 0.8)                     # 2 番ピン (左下) の下
     silk('Powered by\nCheeky-Smokey', 1.6, 6.4, 1.0, just='left')   # 左下 (取り付け穴の上、C4 の左)
     # 裏面: 名前と説明 (パッドの列の間のすき間に書く)
     B = pcbnew.B_SilkS
-    silk('FUJISOKU SRAM Utility shield rev 2.0', 34.3, 33.6, 1.0, B, bold=True)
-    silk('github.com/cheeky-smokey/FUJISOKU-SRAM-Utility', 34.3, 31.6, 0.8, B)
-    silk('J1: slot unit plugs in directly (keyed, key = U1 side)', 40.6, 21.6, 0.8, B)
-    silk('pin 1=F2 2=F1 3=F4 4=F3 ... 37=F38 38=F37', 40.6, 20.0, 0.8, B)
-    silk('39/40 NC.  5 V only, no level shifting', 34.3, 29.6, 0.8, B)   # C2 のパッドを避けて J1 と U1 の間に
+    silk('FUJISOKU SRAM Utility shield rev 2.0', 34.3, 31.5, 1.0, B, bold=True)   # C1 のパッド (y 33.3) の下
+    silk('github.com/cheeky-smokey/FUJISOKU-SRAM-Utility', 34.3, 29.7, 0.8, B)
+    silk('J1: slot unit plugs in directly (keyed, key = U1 side)', 40.6, 21.45, 0.8, B)
+    silk('pin 1=F2 2=F1 3=F4 4=F3 ... 37=F38 38=F37, 39/40 NC', 40.6, 20.0, 0.8, B)
 
 def edge_cuts(board):
     import pcbnew

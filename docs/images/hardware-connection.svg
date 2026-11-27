@@ -115,9 +115,9 @@
 
   <!-- J1 -->
   <rect x="340" y="514" width="630" height="70" rx="6" fill="#e6f6ea" stroke="#1e7a3c" stroke-width="1.8"/>
-  <text x="352" y="534" font-weight="bold" fill="#111111">J1: keyed MIL female socket 2 x 20 (40P, 2.54 mm, vertical) - key toward U1 (back)</text>
+  <text x="352" y="534" font-weight="bold" fill="#111111">J1: keyed MIL female socket 2 x 20 (40P, 2.54 mm, vertical) - pin 1 (F2) top-left</text>
   <text x="352" y="552" font-size="11" fill="#333333">pin 2k-1 = F2k, pin 2k = F2k-1 (1 = F2, 2 = F1, 3 = F4, 4 = F3 ... 37 = F38, 38 = F37), 39 / 40 not connected</text>
-  <text x="352" y="570" font-size="10" fill="#555555">same pin order as the slot unit's box header; the key stops reverse insertion</text>
+  <text x="352" y="570" font-size="10" fill="#555555">female pin order (mirror of the box header seen from above); key toward U1 (back) stops reverse insertion</text>
 
   <!-- U1/U2 to J1 -->
   <path d="M485,434 V510" stroke="#333333" stroke-width="2" fill="none" marker-end="url(#arr)"/>
