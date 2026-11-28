@@ -31,14 +31,14 @@ FP = {
     'U3': 'Package_DIP:DIP-8_W7.62mm_Socket',
     'J1': 'FSU:MIL_Socket_2x20_P2.54mm_Vertical',   # shield/FSU.pretty (gen_pcb.py が作る)
     'J2': 'Connector_JST:JST_XH_S7B-XH-A_1x07_P2.50mm_Horizontal',   # SD (SPI) 用 XH 7 ピン L 型
-    'J3': 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
+    'J5': 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical',   # 5 V の SPI ピンヘッダ
     'R1': 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal',
     'C1': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # 足の間隔 5 mm
     'C2': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # 足の間隔 5 mm
     'C3': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # 足の間隔 5 mm
     'C4': 'Capacitor_THT:CP_Radial_D5.0mm_P2.50mm',      # 直径 5 mm、足の間隔 2.5 mm
     'U4': 'FSU:AE-TXS0104E-BO',                           # 秋月 129507 (gen_pcb.py が作る)
-    'U5': 'FSU:DROK_Buck_Mini_1x05',                      # DROK 降圧コンバーター (立てて付ける、gen_pcb.py が作る)
+    'U5': 'FSU:DROK_Buck_Mini_1x05_Flat',                 # DROK 降圧コンバーター (寝かせて付ける、gen_pcb.py が作る)
     'J4': 'FSU:Grove_4P_2.0mm_Horizontal',                # Grove 4 ピン L 型 (gen_pcb.py が作る)
 } if SHIELD else {}
 
@@ -372,8 +372,10 @@ ic('MCU_Module:Arduino_UNO_R3', 'A1', 'Arduino UNO R4 (Minima / WiFi)', 70, 95, 
     '13': 'SDA', '14': 'SCL',
     '5': '+5V',
     '2': 'NC', '3': 'NC', '4': 'NC', '8': 'NC', '9': 'NC', '10': 'NC', '12': 'NC', '15': 'NC', '16': 'NC',
-    '24': 'NC', '25': 'NC', '30': 'NC', '31': 'NC', '32': 'NC',
-}, note='D2 = /CARD DET (F37), INPUT_PULLUP, L = card in\nA2 = BATT-DET (F2), analog in\nD8 = OE of the SD level shifter (U4)\nD3, D9, D10, A0, A1, A3: not used')
+    '24': 'NC',
+    '25': 'SPI_CS2',       # D10: J5 (5 V SPI ピンヘッダ) の CS2
+    '30': 'NC', '31': 'NC', '32': 'NC',
+}, note='D2 = /CARD DET (F37), INPUT_PULLUP, L = card in\nA2 = BATT-DET (F2), analog in\nD8 = OE of the SD level shifter (U4)\nD10 = CS2 on the 5 V SPI header J5\nD3, D9, A0, A1, A3: not used')
 strap_bottom(get_def('MCU_Module:Arduino_UNO_R3'), 70, 95, ['29', '6', '7'])
 
 # MCP23S17 ch6 (アドレス A0-A15)。A2:A0 = 110
@@ -478,10 +480,10 @@ symbol('FSU:DROK_Buck_Mini', 'U5', 'DROK buck converter 3.3V', UX5, UY5,
 connect(rdef5, UX5, UY5, {'1': 'NC', '2': '+5V', '3': 'GND', '4': 'GND', '5': '+3V3'})
 for i, line in enumerate(['3.3 V for U4 (LV) and the SD module (DC 4.5-20V in, 3 A)',
                           'Set 3.3 V fixed: cut pad A, bridge the 3.3V pad.',
-                          'EN not used (pad B bridged = always on). Stands on a 1x5 header.']):
+                          'EN not used (pad B bridged = always on). Lies flat on a 1x5 header.']):
     text(line, UX5 - 7.62, UY5 + 17.78 + i * 2.54)
 
-# Grove 4 ピン (I2C、5 V)。LCD (J3) と同じ I2C につなぐ
+# Grove 4 ピン (I2C、5 V)。LCD (PCF8574) もここにつなぐ
 gdef = get_def('Connector_Generic:Conn_01x04')
 GX, GY = 392, 55
 symbol('Connector_Generic:Conn_01x04', 'J4', 'Grove I2C (5 V)', GX, GY,
@@ -489,14 +491,16 @@ symbol('Connector_Generic:Conn_01x04', 'J4', 'Grove I2C (5 V)', GX, GY,
 connect(gdef, GX, GY, {'1': 'SCL', '2': 'SDA', '3': '+5V', '4': 'GND'})
 text('1 SCL 2 SDA 3 VCC 4 GND', GX - 12, GY + 12.7)
 text('5 V Grove modules only', GX - 12, GY + 15.24)
+text('LCD 20x4 (PCF8574 0x27, USE_LCD) also here', GX - 12, GY + 17.78)
 
-# LCD 20x4 + PCF8574 (オプション、I2C 0x27)
-sdef4 = get_def('Connector_Generic:Conn_01x04')
-LX, LY = 75, 250
-symbol('Connector_Generic:Conn_01x04', 'J3', 'LCD 20x4, PCF8574 I2C backpack 0x27 (optional)', LX, LY,
-       ref_at=(LX - 3, LY - 6.35, 'left'), val_at=(LX + 4, LY - 1.27, 'left'))
-connect(sdef4, LX, LY, {'1': 'GND', '2': '+5V', '3': 'SDA', '4': 'SCL'})
-text('USE_LCD (auto-detected)', LX + 4, LY + 2.54)
+# 5 V の SPI ピンヘッダ (レベル変換なし)。1-6 番は 5 V 用の SD モジュールと同じ並び (GND VCC MISO MOSI SCK CS)
+hdef7 = get_def('Connector_Generic:Conn_01x07')
+LX, LY = 75, 252
+symbol('Connector_Generic:Conn_01x07', 'J5', 'SPI 5 V pin header', LX, LY,
+       ref_at=(LX - 3, LY - 10.16, 'left'), val_at=(LX + 4, LY - 3.81, 'left'))
+connect(hdef7, LX, LY, {'1': 'GND', '2': '+5V', '3': 'MISO', '4': 'MOSI', '5': 'SCK', '6': '~{CS_SD}', '7': 'SPI_CS2'})
+text('CS = D7 (same as SD, use J2 or J5), CS2 = D10', LX + 4, LY - 1.27)
+text('1-6 = 5 V SD module order (GND VCC MISO MOSI SCK CS)', LX + 4, LY + 1.27)
 
 # パスコン (推奨値)
 cdef = get_def('Device:C')
@@ -517,7 +521,8 @@ power('GND', 225, 252.54, (0, 1))
 # 全体の注記
 notes = ['5 V supply from the Arduino 5V pin. U5 (DROK buck converter) makes 3.3 V for the SD side; signals go through the U4 level shifter.',
          'SPI (D13 SCK, D12 MISO, D11 MOSI) is shared by both MCP23S17, the SPI SRAM and the SD card module (via U4).',
-         'I2C (A4 SDA, A5 SCL) at 5 V goes to the LCD header J3 and the Grove connector J4.',
+         'I2C (A4 SDA, A5 SCL) at 5 V goes to the Grove connector J4 (LCD and Grove modules).',
+         'J5 = 5 V SPI pin header (no level shifter): GND 5V MISO MOSI SCK CS=D7 CS2=D10.',
          'Labels with the same name are connected. Source: docs/hardware.md, FUJISOKU_SRAM_COPY/config.h (v3.0).']
 if SHIELD:
     notes.append('Shield board: DIP parts in sockets. The card slot unit plugs into J1 (keyed MIL socket).')
@@ -535,7 +540,7 @@ def lib_entry(lib_id, sdef):
 sch = [A('kicad_sch'), [A('version'), A('20230121')], [A('generator'), A('eeschema')], [A('uuid'), ROOT],
        [A('paper'), 'A3'],
        [A('title_block'), [A('title'), 'FUJISOKU SRAM Utility' + (' - UNO R4 shield' if SHIELD else '')],
-        [A('date'), '2026-11-28'], [A('rev'), 'shield 2.1' if SHIELD else '3.0'],
+        [A('date'), '2026-11-28'], [A('rev'), 'shield 2.2' if SHIELD else '3.0'],
         [A('company'), 'github.com/cheeky-smokey/FUJISOKU-SRAM-Utility'],
         [A('comment'), 1, 'Arduino UNO R4 + MCP23S17 x 2 reader / writer for FUJISOKU SRAM memory cards'],
         [A('comment'), 2, 'Generated by hardware/kicad/gen_schematic.py%s from docs/hardware.md' % (' --shield' if SHIELD else '')]],

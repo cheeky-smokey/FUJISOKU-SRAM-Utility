@@ -39,14 +39,14 @@
   <text x="780" y="80" font-weight="bold" fill="#111111">LCD 20 x 4 (optional)</text>
   <text x="780" y="98" font-size="11" fill="#333333">HD44780 + PCF8574 backpack</text>
   <text x="780" y="114" font-size="11" fill="#333333">I2C address 0x27 (default)</text>
-  <text x="780" y="130" font-size="11" fill="#333333">J3 (pins) or J4 Grove, 5 V I2C</text>
+  <text x="780" y="130" font-size="11" fill="#333333">J4 Grove cable, 5 V I2C</text>
   <text x="780" y="146" font-size="10" fill="#555555">USE_LCD; auto-detected at boot</text>
   <path d="M730,97 H766" stroke="#333333" stroke-width="2" fill="none" marker-end="url(#arr)"/>
   <text x="736" y="90" font-size="11" fill="#333333">I2C</text>
 
   <!-- ===== shield board ===== -->
   <rect x="20" y="168" width="960" height="430" rx="10" fill="#faf8fd" stroke="#6b4fa0" stroke-width="2"/>
-  <text x="34" y="190" font-size="13" font-weight="bold" fill="#4b2f80">Shield board rev 2.1</text>
+  <text x="34" y="190" font-size="13" font-weight="bold" fill="#4b2f80">Shield board rev 2.2</text>
   <text x="34" y="207" font-size="11" fill="#4b2f80">86.36 x 53.34 mm, 2 layers, 1.6 mm</text>
   <text x="34" y="222" font-size="11" fill="#4b2f80">all through-hole / DIP (hardware/kicad/shield/)</text>
 
@@ -76,7 +76,7 @@
   <rect x="360" y="240" width="170" height="74" rx="6" fill="#f3f4f6" stroke="#555555" stroke-width="1.5" stroke-dasharray="5,3"/>
   <text x="370" y="259" font-weight="bold" fill="#111111">J2: SD port XH 7P (opt.)</text>
   <text x="370" y="276" font-size="11" fill="#333333">3.3 V signals via U4</text>
-  <text x="370" y="291" font-size="11" fill="#333333">(129507 TXS0104E); 3.3 V + 5 V out</text>
+  <text x="370" y="291" font-size="11" fill="#333333">(TXS0104E); 3.3 V + 5 V out</text>
   <text x="370" y="306" font-size="10" fill="#555555">USE_SD; OE=D8; SPI 4 MHz</text>
 
   <!-- U3 SPI SRAM -->
@@ -93,7 +93,15 @@
   <text x="44" y="293" font-size="11" fill="#333333">F2 BATT-DET -&gt; A2, R1 1 MΩ A2 to GND</text>
   <text x="44" y="309" font-size="11" fill="#333333">F3 / F36 = +5 V, F1 / F38 = GND</text>
   <text x="44" y="327" font-size="11" fill="#333333">C1-C3 0.1 µF (U1-U3), C4 10 µF (card 5 V)</text>
-  <text x="44" y="342" font-size="10" fill="#555555">D3, D8-D10, A0, A1, A3: not used</text>
+  <text x="44" y="342" font-size="10" fill="#555555">D8 = SD OE, D10 = J5 CS2; D3, D9, A0, A1, A3 free</text>
+
+  <!-- J5 SPI 5 V header -->
+  <rect x="34" y="364" width="138" height="92" rx="6" fill="#f3f4f6" stroke="#555555" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="42" y="382" font-weight="bold" fill="#111111">J5: SPI 5 V (opt.)</text>
+  <text x="42" y="399" font-size="11" fill="#333333">pin header 1 x 7</text>
+  <text x="42" y="414" font-size="10" fill="#333333">GND 5V MISO MOSI SCK</text>
+  <text x="42" y="429" font-size="11" fill="#333333">CS = D7, CS2 = D10</text>
+  <text x="42" y="446" font-size="10" fill="#555555">no level shifter (5 V)</text>
 
   <!-- U1 ch6 -->
   <rect x="340" y="334" width="290" height="100" rx="6" fill="#fff4e0" stroke="#b36b00" stroke-width="1.5"/>

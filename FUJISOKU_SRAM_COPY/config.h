@@ -138,10 +138,12 @@
 //   SPI: D13 SCK / D12 MISO / D11 MOSI (MCP23S17、SPI SRAM、SD カードで共有)
 //   I2C: A4 SDA / A5 SCL (LCD)
 //   D8: SD 用レベル変換 (TXS0104E) の OE
-//   D0、D1、D3、D9、D10、A0、A1、A3 は未使用
+//   D10: シールドの 5 V SPI ピンヘッダ (J5) の CS2 (ユーザー用、スケッチは High にしておくだけ)
+//   D0、D1、D3、D9、A0、A1、A3 は未使用
 // =====================================================================
 #define PIN_CS_SD 7        // SD カードの /CS。USE_SD = 0 でも High にしておく (モジュールが付いたままでも邪魔しない)
 #define PIN_SD_OE 8        // SD 用レベル変換 (秋月 129507 AE-TXS0104E-BO) の OE。High で通す。USE_SD = 0 なら Low (SD を切り離す)
+#define PIN_SPI_CS2 10     // J5 (5 V SPI ピンヘッダ) の CS2。ほかの SPI 機器用の空きの /CS。起動時に High (非選択) にする
 #define PIN_CS_SPI_SRAM 6  // SPI SRAM の /CS。USE_SPI_SRAM = 0 でも High にしておく
 #define PIN_MCP_RESET 5    // MCP23S17 の /RESET (2 個共通)
 #define PIN_CS_MCP 4       // MCP23S17 の /CS (2 個共通。ハードウェアアドレスで区別する)

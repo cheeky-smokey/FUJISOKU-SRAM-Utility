@@ -208,15 +208,16 @@ def make_txs_footprint():
         out.append(_fp_pad(12 - k, k * 2.54, -7.62, 1.7, 1.0))                     # B の列 (VB B1-B4 GND)
     _fp_write(FP_TXS, out)
 
-FP_DROK = 'DROK_Buck_Mini_1x05'
+FP_DROK = 'DROK_Buck_Mini_1x05_Flat'
 def make_drok_footprint():
     """DROK 降圧コンバーター (19.5 x 14 mm、5 ピン 2.54 mm: 1 EN, 2 IN+, 3 IN-, 4 OUT-, 5 OUT+) を
-    1x5 のピンヘッダで立てて付ける。モジュールの基板はピンの列の上に立ち、部品 (インダクタなど) は -y 側 (奥) に出る"""
-    out = _fp_head(FP_DROK, 'DROK mini buck converter module (19.5 x 14 mm, 4.5-20V in, 3A) standing on a 1x5 2.54 mm pin header. '
-                   'Pins 1 EN, 2 IN+, 3 IN-, 4 OUT-, 5 OUT+. Components face -y.', 'buck converter DROK module',
-                   (5.08, -6.6), (5.08, 2.6))
-    out += [_fp_rect(-1.92, -5.3, 12.08, 0.8, 'F.Fab', 0.1), _fp_rect(-2.03, -5.41, 12.19, 1.0, 'F.SilkS', 0.12),
-            _fp_rect(-2.2, -5.6, 12.4, 1.4, 'F.CrtYd', 0.05)]
+    1x5 のピンヘッダで寝かせて付ける (部品面が上、裏のパッド A / 3.3V は基板側)。ピンは 14 mm の辺に並び、
+    モジュールの基板はピンの列から -y 側に 19.5 mm 広がる (ピンの中心から端まで 1.3 mm と見積もった)"""
+    out = _fp_head(FP_DROK, 'DROK mini buck converter module (19.5 x 14 mm, 4.5-20V in, 3A) lying flat on a 1x5 2.54 mm pin header, '
+                   'components up. Pins 1 EN, 2 IN+, 3 IN-, 4 OUT-, 5 OUT+ along the 14 mm edge; the module extends 18.2 mm to -y.',
+                   'buck converter DROK module flat', (5.08, -9.0), (5.08, -11.0))
+    out += [_fp_rect(-1.92, -18.2, 12.08, 1.3, 'F.Fab', 0.1), _fp_rect(-2.03, -18.31, 12.19, 1.41, 'F.SilkS', 0.12),
+            _fp_rect(-2.07, -18.35, 12.23, 1.45, 'F.CrtYd', 0.05)]
     for k in range(5):
         out.append(_fp_pad(1 + k, k * 2.54, 0, 1.7, 1.0, square=(k == 0)))
     _fp_write(FP_DROK, out)
@@ -294,7 +295,9 @@ def write_project():
 #   DIP を 90 度: 1 番ピンが左下、1-14 番が下の列を右へ。270 度: 1 番ピンが右上、1-14 番が上の列を左へ。
 #   ボックスヘッダを 270 度: 1 番ピンが右端、奇数ピンが上の列、偶数ピンが下の列。
 # 避ける場所: DC ジャックの上 (x < 13.5, y < 13.5)、ICSP の上 (61.5 < x < 68.58, 22 < y < 34)、取り付け穴の周り
-# x > 68.58 は Arduino の外 (広げた部分): Grove・SD 用レベル変換 (U4)・SD の XH (J2)・3.3 V (U5、DROK 降圧コンバーター) を置く
+# x > 68.58 は Arduino の外 (広げた部分): Grove・SD 用レベル変換 (U4)・SD の XH (J2)・3.3 V (U5、DROK 降圧コンバーター、寝かせる) を置く
+# 広げた部分の左に 5 V の SPI ピンヘッダ (J5)、右に寝かせた U5。
+# (U2 を U1 と同じ x に寄せる案は、J1 と U2 の間の配線が混んで引き切れなかったので、元の位置のまま)
 LAYOUT = {
     'A1': (0, 0, 0),
     'J1': (7.62, 26.67, 90),       # カード用 40 ピンのメスソケット。1 番 (F2) が左上、2 番 (F1) が左下、キーは奥 (U1 側)
@@ -304,9 +307,10 @@ LAYOUT = {
     'J2': (83.4, 43.64, 180),      # SD (SPI) 用 XH 7 ピン L 型。口を上の端に向ける。1 番が右端。
                                    # 左から 5V GND CS(D7) SCK MOSI MISO 3V3: U4 の A の列 (OE A4 A3 A2 A1 VA) の真上に並べ、5V は空きのある左端
     'U4': (83.6, 39.37, 180),      # 秋月 129507 (ピン名が上、180 度)。1 番 VA が右上。上の列 = A (3.3 V、OE A4 A3 A2 A1 VA)、下の列 = B (5 V)
-    'U5': (71.12, 20.3, 0),        # DROK 降圧コンバーター (3.3 V)。1x5 ヘッダで立てる。左から EN IN+ IN- OUT- OUT+、部品は奥向き
-    'J4': (BOARD_W - 4.9, 8.0, 270),   # Grove (I2C、5 V)。口を右の端に向ける
-    'J3': (65.41, 20.32, 0),       # LCD (1 番 GND が上)
+    'U5': (73.94, 11.90, 0),       # DROK 降圧コンバーター (3.3 V)。1x5 ヘッダで寝かせる (部品面が上)。ピンは下の端 (Grove 側) に横
+                                   # (左から EN IN+ IN- OUT- OUT+)、モジュールは上へ (x 72.0〜86.0、y 10.6〜30.1)
+    'J4': (80.80, 4.90, 180),      # Grove (I2C、5 V、LCD もここ)。口を下の端に向ける
+    'J5': (69.85, 27.94, 0),       # 5 V の SPI ピンヘッダ 1x7 (1 番 GND が上、下へ 5V MISO MOSI SCK CS=D7 CS2=D10)。ICSP の右
     'R1': (13.97, 17.78, 0),       # BATT-DET のプルダウン
     'C4': (17.00, 10.16, 0),       # 10u (カードの電源)
     'C3': (5.08, 47.70, 0),        # U3 のパスコン
@@ -390,14 +394,14 @@ def finish_text(board):
     # 部品番号: IC はソケットの中、他は部品の横
     ref_at('U1', 34.29, 40.64); ref_at('U2', 41.91, 11.43); ref_at('U3', 8.89, 40.64)
     ref_at('A1', 2.5, 51.3, 0.8)
-    ref_at('J1', 62.6, 30.6); ref_at('J2', 61.6, 48.6, 0.8); ref_at('J3', 65.41, 10.5)
-    ref_at('U4', 70.6, 28.2, 0.8); ref_at('U5', 84.6, 21.6, 0.8); ref_at('J4', 73.5, 11.4, 0.8)
+    ref_at('J1', 62.6, 30.6); ref_at('J2', 61.6, 48.6, 0.8); ref_at('J5', 62.5, 21.6, 0.8)
+    ref_at('U4', 68.75, 38.6, 0.8, 90); ref_at('U5', 79.0, 22.0, 1.0); ref_at('J4', 71.5, 8.6, 0.8)
     ref_at('C3', 3.2, 47.7); ref_at('C4', 18.0, 13.9); ref_at('R1', 17.78, 17.78, 0.8)
     for ref in ('C1', 'C2'):        # パスコンの番号は左のパッドのさらに左
         pads = [to_real(p.GetPosition()) for p in board.FindFootprintByReference(ref).Pads()]
         x, y = min(pads)
         ref_at(ref, x - 1.9, y)
-    for ref in ('J1', 'J2', 'J3', 'J4', 'R1', 'C1', 'C2', 'C3', 'C4', 'U4', 'U5'):
+    for ref in ('J1', 'J2', 'J5', 'J4', 'R1', 'C1', 'C2', 'C3', 'C4', 'U4', 'U5'):
         board.FindFootprintByReference(ref).Value().SetVisible(False)
     # 中身の説明 (IC の中)
     silk('MCP23S17 ch6 ADDR', 34.29, 39.0, 0.8)
@@ -414,16 +418,19 @@ def finish_text(board):
     for i, (a, b) in enumerate([('OE', 'GND'), ('A4', 'B4'), ('A3', 'B3'), ('A2', 'B2'), ('A1', 'B1'), ('VA', 'VB')]):
         silk(a, xa + 2.54 * i, ya - 2.45, 0.8, angle=90)
         silk(b, xa + 2.54 * i, ya - 5.45, 0.8, angle=90)
-    silk('129507 OE=D8', 79.6, 28.2, 0.8)
-    ux = LAYOUT['U5'][0]
-    for i, s in enumerate(['EN', 'IN+', 'IN-', 'OUT-', 'OUT+']):
-        silk(s, ux + 2.54 * i, 17.3, 0.8, angle=90)
-    silk('3V3', 84.6, 20.1, 0.8)
-    silk('GROVE', 73.5, 9.6, 0.8)
-    silk('I2C 5V', 73.5, 8.1, 0.8)
-    for i, s in enumerate(['GND', '5V', 'SDA', 'SCL']):
-        silk(s, 63.6, 20.32 - 2.54 * i, 0.8, just='right')
-    silk('LCD', 65.41, 22.3, 0.8)
+    silk('OE=D8', 68.75, 32.6, 0.8, angle=90)
+    ux, uy = LAYOUT['U5'][0], LAYOUT['U5'][1]
+    for i, s in enumerate(['EN', 'IN+', 'IN-', 'OUT-', 'OUT+']):   # 寝かせた U5: ピンの上に名前 (左から)
+        silk(s, ux + 2.54 * i, uy + 1.5, 0.8, just='left', angle=90)
+    silk('DROK 3V3', 79.0, 20.4, 0.8)
+    silk('parts up', 79.0, 18.9, 0.8)
+    silk('GROVE', 71.5, 7.0, 0.8)
+    silk('I2C 5V', 71.5, 5.5, 0.8)
+    silk('LCD', 71.5, 4.0, 0.8)
+    jx5, jy5 = LAYOUT['J5'][0], LAYOUT['J5'][1]
+    for i, s in enumerate(['GND', '5V', 'MISO', 'MOSI', 'SCK', 'CS=D7', 'CS2=D10']):   # J5: 1 番 (上) から下へ
+        silk(s, jx5 - 1.5, jy5 - 2.54 * i, 0.8, just='right')
+    silk('SPI 5V', 62.5, 20.1, 0.8)
     silk('KEY', 31.75, 30.7, 0.8)                     # J1 のキー (奥)
     silk('CARD', 61.9, 28.9, 0.8, just='left')
     silk('1=F2', 9.0, 30.0, 0.8, just='left')        # 1 番ピン (左上) の ▼ の右
@@ -431,7 +438,7 @@ def finish_text(board):
     silk('Powered by\nCheeky-Smokey', 1.6, 6.4, 1.0, just='left')   # 左下 (取り付け穴の上、C4 の左)
     # 裏面: 名前と説明 (パッドの列の間のすき間に書く)
     B = pcbnew.B_SilkS
-    silk('FUJISOKU SRAM Utility shield rev 2.1', 34.3, 31.5, 1.0, B, bold=True)   # C1 のパッド (y 33.3) の下
+    silk('FUJISOKU SRAM Utility shield rev 2.2', 34.3, 31.5, 1.0, B, bold=True)   # C1 のパッド (y 33.3) の下
     silk('github.com/cheeky-smokey/FUJISOKU-SRAM-Utility', 34.3, 29.7, 0.8, B)
     silk('J1: slot unit plugs in directly (keyed, key = U1 side)', 40.6, 21.45, 0.8, B)
     silk('pin 1=F2 2=F1 3=F4 4=F3 ... 37=F38 38=F37, 39/40 NC', 40.6, 20.0, 0.8, B)

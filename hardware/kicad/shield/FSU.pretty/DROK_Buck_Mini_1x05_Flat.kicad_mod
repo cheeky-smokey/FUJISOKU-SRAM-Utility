@@ -1,20 +1,20 @@
-(footprint "DROK_Buck_Mini_1x05"
+(footprint "DROK_Buck_Mini_1x05_Flat"
   (version 20221018)
   (generator pcbnew)
   (layer "F.Cu")
-  (descr "DROK mini buck converter module (19.5 x 14 mm, 4.5-20V in, 3A) standing on a 1x5 2.54 mm pin header. Pins 1 EN, 2 IN+, 3 IN-, 4 OUT-, 5 OUT+. Components face -y.")
-  (tags "buck converter DROK module")
+  (descr "DROK mini buck converter module (19.5 x 14 mm, 4.5-20V in, 3A) lying flat on a 1x5 2.54 mm pin header, components up. Pins 1 EN, 2 IN+, 3 IN-, 4 OUT-, 5 OUT+ along the 14 mm edge; the module extends 18.2 mm to -y.")
+  (tags "buck converter DROK module flat")
   (attr through_hole)
   (fp_text reference "REF**"
-    (at 5.08 -6.6)
+    (at 5.08 -9)
     (layer "F.SilkS")
     (effects
       (font
         (size 1 1)
         (thickness 0.15)))
     (tstamp "7826db1b-c70c-5411-8c94-a672cd1ae0d7"))
-  (fp_text value "DROK_Buck_Mini_1x05"
-    (at 5.08 2.6)
+  (fp_text value "DROK_Buck_Mini_1x05_Flat"
+    (at 5.08 -11)
     (layer "F.Fab")
     (effects
       (font
@@ -22,8 +22,8 @@
         (thickness 0.15)))
     (tstamp "e9dc8db8-08ca-5895-a0d1-b053abeae8c9"))
   (fp_rect
-    (start -1.92 -5.3)
-    (end 12.08 0.8)
+    (start -1.92 -18.2)
+    (end 12.08 1.3)
     (stroke
       (width 0.1)
       (type solid))
@@ -31,8 +31,8 @@
     (layer "F.Fab")
     (tstamp "6fe57155-cc7b-55b7-b3b7-47cc79e40c75"))
   (fp_rect
-    (start -2.03 -5.41)
-    (end 12.19 1)
+    (start -2.03 -18.31)
+    (end 12.19 1.41)
     (stroke
       (width 0.12)
       (type solid))
@@ -40,8 +40,8 @@
     (layer "F.SilkS")
     (tstamp "764d64b3-6188-5042-ab62-ffcfd15404ea"))
   (fp_rect
-    (start -2.2 -5.6)
-    (end 12.4 1.4)
+    (start -2.07 -18.35)
+    (end 12.23 1.45)
     (stroke
       (width 0.05)
       (type solid))

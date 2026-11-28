@@ -20,11 +20,12 @@
 |---|---|---|---|
 | 必須 | Arduino UNO R4 | 制御、PC との USB シリアル | - |
 | 必須 | MCP23S17 × 2 | カードのアドレス（ch6）とデータ・制御線（ch7） | - |
-| 必須 | シールド基板 rev 2.1（§2.3） | MCP23S17 × 2 などを載せる。ユニバーサル基板で同じ結線にしてもよい | - |
+| 必須 | シールド基板 rev 2.2（§2.3） | MCP23S17 × 2 などを載せる。ユニバーサル基板で同じ結線にしてもよい | - |
 | 必須 | スロットユニット（U-BOX から外したスロット + 変換基板 + L 型のキー付きボックスヘッダ） | カードの接続。シールドの J1 に直接挿す（§12.2） | - |
 | オプション | SD カードモジュール | 本体だけでの `*.bin` の保存・照合・書き戻し。シールドの J2（JST XH 7 ピン）につなぐ。信号は U4（TXS0104E、OE = D8）で 3.3 V、電源は 3.3 V（U5）と 5 V | `USE_SD`（既定 0）、`SD_SPI_HZ`（既定 4 MHz） |
-| オプション | Grove の I2C 機器 | シールドの J4（5 V の I2C。LCD と同じ線） | - |
-| オプション | 20×4 キャラクタ LCD（I2C） | 本体での状態・進捗の表示。同じ内容は Web アプリにも出る | `USE_LCD`（既定 1） |
+| オプション | Grove の I2C 機器 | シールドの J4（5 V の I2C。LCD もここにつなぐ） | - |
+| オプション | 5 V の SPI 機器 | シールドの J5（ピンヘッダ 1×7: 1 GND、2 5V、3 MISO、4 MOSI、5 SCK、6 CS = D7、7 CS2 = D10）。レベル変換なし。1〜6 番は 5 V 用 SD モジュールと同じ並び | `PIN_SPI_CS2`（D10） |
+| オプション | 20×4 キャラクタ LCD（I2C） | 本体での状態・進捗の表示。同じ内容は Web アプリにも出る。シールドの J4（Grove）につなぐ | `USE_LCD`（既定 1） |
 | オプション | SPI SRAM（Microchip 23LC512、/CS = D6） | 本体だけでのコピー・比較の一時置き場（カード ⇄ SPI SRAM、SPI SRAM ⇄ SD） | `USE_SPI_SRAM`（既定 1。起動時に自動検出） |
 | 配線 | カードの検出（F37 /CARD DET → D2） | カードが入っているか。無ければカードを使う操作を止める（§6.1） | `USE_CARD_DET`（既定 1） |
 | 配線 | 電池電圧（F2 BATT-DET → A2、A2 と GND の間に 1 MΩ） | カードの電池電圧を表示し、1.70 V 以下で「少ない」、0.50 V 以下で「電池なし」と警告（§6.1） | `USE_BATT_DET`（既定 1） |
@@ -42,7 +43,7 @@
 
 - Arduino UNO R4 が SPI マスタです。PC とは USB シリアル（115200 bps）でつながり、Web アプリ（`webapp/FSRAM-Utility.html`）やシリアル端末から操作します。
 - カードのアドレス・データ・制御線は **MCP23S17 を 2 個**（ch6 = アドレス、ch7 = データ + 制御）使った GPIO エキスパンダ経由で駆動します。
-- MCP23S17 × 2（U1 = ch6、U2 = ch7）、SPI SRAM（U3）、SD・LCD・Grove のヘッダ（J2・J3・J4）、SD 用のレベル変換（U4）と 3.3 V（U5）、カードをつなぐ J1 は、Arduino に重ねるシールド基板 rev 2.1（§2.3）に載ります。カードはスロットユニット（§12.2）を J1 に直接挿してつなぎます。スロットユニットはリボンケーブルで U-BOX にもつなげます。
+- MCP23S17 × 2（U1 = ch6、U2 = ch7）、SPI SRAM（U3）、SD・5 V SPI・Grove のコネクタ（J2・J5・J4）、SD 用のレベル変換（U4）と 3.3 V（U5）、カードをつなぐ J1 は、Arduino に重ねるシールド基板 rev 2.2（§2.3）に載ります。カードはスロットユニット（§12.2）を J1 に直接挿してつなぎます。スロットユニットはリボンケーブルで U-BOX にもつなげます。
 - 破線の箱（SD カード、LCD、SPI SRAM、U-BOX）はオプションか、代わりのつなぎ先です。v1 の TFT（ILI9341）とタッチ（XPT2046）は使いません。
 
 ### 2.1 電源と信号レベル
@@ -50,9 +51,9 @@
 | 項目 | 内容 |
 |---|---|
 | 電源電圧 | **5 V**（単一電源） |
-| レベル変換 | SD カードの線だけ。Arduino UNO R4、MCP23S17、カード、SPI SRAM（23LC512 は 2.5〜5.5 V）、LCD、Grove（J4）は 5 V 系で変換しない |
+| レベル変換 | SD カードの線だけ。Arduino UNO R4、MCP23S17、カード、SPI SRAM（23LC512 は 2.5〜5.5 V）、LCD、Grove（J4）、5 V の SPI ピンヘッダ（J5）は 5 V 系で変換しない |
 | カードの電源ピン | F3・F36 が Vcc（5 V）、F1・F38 が GND。それぞれカードの内部でつながっている（§5） |
-| SD カード（オプション） | SD のポート J2（JST XH 7 ピン L 型: 1 3V3、2 MISO = D12、3 MOSI = D11、4 SCK = D13、5 /CS = Arduino D7、6 GND、7 5V）につなぐ。信号は 3.3 V。電源は 3V3 と 5V の両方を出すので、3.3 V 用のモジュールは 3V3、5 V 用のモジュール（レギュレータ付き）は 5V から取る。3.3 V はシールドの U5（DROK 降圧コンバーター、4.5〜20 V → 3.3 V 固定、3 A）で 5 V から作る（Arduino の 3.3V ピンは使わない）。MISO・MOSI・SCK・/CS は U4（秋月 129507 AE-TXS0104E-BO、TI TXS0104E）でレベルを変換する。U4 の OE はモジュールの 10 kΩ でプルダウンされているので、スケッチが D8 で High にする（`USE_SD` が 0 なら Low のまま = SD を切り離す）。SD の SPI は `SD_SPI_HZ`（既定 4 MHz）。v2.8 までの作者の基板は 5 V 用のモジュール（レギュレータとレベル変換付き）を使っていた |
+| SD カード（オプション） | SD のポート J2（JST XH 7 ピン L 型: 1 3V3、2 MISO = D12、3 MOSI = D11、4 SCK = D13、5 /CS = Arduino D7、6 GND、7 5V）につなぐ。信号は 3.3 V。電源は 3V3 と 5V の両方を出すので、3.3 V 用のモジュールは 3V3、5 V 用のモジュール（レギュレータ付き）は 5V から取る。3.3 V はシールドの U5（DROK 降圧コンバーター、4.5〜20 V → 3.3 V 固定、3 A）で 5 V から作る（Arduino の 3.3V ピンは使わない）。MISO・MOSI・SCK・/CS は U4（秋月 129507 AE-TXS0104E-BO、TI TXS0104E）でレベルを変換する。U4 の OE はモジュールの 10 kΩ でプルダウンされているので、スケッチが D8 で High にする（`USE_SD` が 0 なら Low のまま = SD を切り離す）。SD の SPI は `SD_SPI_HZ`（既定 4 MHz）。5 V 用のモジュール（レギュレータとレベル変換付き）は、5 V の SPI ピンヘッダ J5 の 1〜6 番にもそのままつなげる（CS は同じ D7 なので、J2 と J5 は同時に使わない）。v2.8 までの作者の基板は 5 V 用のモジュールを使っていた |
 
 ### 2.2 回路図（KiCad）
 
@@ -62,7 +63,7 @@
 
 ### 2.3 シールド基板（KiCad、ガーバー付き）
 
-Arduino UNO R4 に重ねるシールド基板 rev 2.1（2 層、86.36 × 53.34 mm = UNO の右に 17.78 mm 広げた形、厚さ 1.6 mm、部品はすべてスルーホール・DIP）が [hardware/kicad/shield/](../hardware/kicad/shield/) にあります。MCP23S17 × 2、23LC512（オプション）、BATT-DET のプルダウン、SD・LCD 用のピンヘッダが載り、62256 は載せていません。カードは、スロットユニット（U-BOX から外したスロット + 変換基板 + L 型ボックスヘッダ、§12.2）を J1 のキー付き MIL メスソケットに直接挿してつなぎます。ソケットのキーは奥（U1 側）で、逆向きには挿さりません。部品表と注文のしかたは [hardware/kicad/README.md](../hardware/kicad/README.md#シールド基板arduino-uno-r4-用) を見てください。基板の銅のつながりは `check_netlist.py --shield` でこの文書の表と照らし合わせてあります。
+Arduino UNO R4 に重ねるシールド基板 rev 2.2（2 層、86.36 × 53.34 mm = UNO の右に 17.78 mm 広げた形、厚さ 1.6 mm、部品はすべてスルーホール・DIP）が [hardware/kicad/shield/](../hardware/kicad/shield/) にあります。MCP23S17 × 2、23LC512（オプション）、BATT-DET のプルダウン、SD の XH（J2）、5 V の SPI ピンヘッダ（J5）、Grove（J4、LCD もここ）が載り、62256 は載せていません。カードは、スロットユニット（U-BOX から外したスロット + 変換基板 + L 型ボックスヘッダ、§12.2）を J1 のキー付き MIL メスソケットに直接挿してつなぎます。ソケットのキーは奥（U1 側）で、逆向きには挿さりません。部品表と注文のしかたは [hardware/kicad/README.md](../hardware/kicad/README.md#シールド基板arduino-uno-r4-用) を見てください。基板の銅のつながりは `check_netlist.py --shield` でこの文書の表と照らし合わせてあります。
 
 ![シールド基板（表）](../hardware/kicad/shield/FSU_Shield_top.png)
 
@@ -71,7 +72,7 @@ Arduino UNO R4 に重ねるシールド基板 rev 2.1（2 層、86.36 × 53.34 m
 | ピン | 定義名 | 接続先 | 備考 |
 |---|---|---|---|
 | D13 / D12 / D11 | - | SCK / MISO / MOSI（MCP23S17・SPI SRAM・SD で共用） | アクセスごとに `SPI.beginTransaction()`（4 MHz、モード 0） |
-| A4 / A5 | - | LCD の SDA / SCL（PCF8574 バックパック、オプション） | `Wire`、I2C アドレス `LCD_I2C_ADDR`（既定 `0x27`） |
+| A4 / A5 | - | LCD の SDA / SCL（PCF8574 バックパック、オプション。シールドでは Grove の J4） | `Wire`、I2C アドレス `LCD_I2C_ADDR`（既定 `0x27`） |
 | D7 | `PIN_CS_SD` | SD カード /CS（オプション）。シールドでは U4 の B4 → A4 → J2 の 5 番 |
 | D8 | `PIN_SD_OE` | SD 用レベル変換（U4、TXS0104E）の OE。`USE_SD` が 1 なら起動の途中で High（通す）、0 なら Low（SD を切り離す） | モジュールの 10 kΩ でプルダウン。電源が安定してから High にする | SD を使う処理のたびにマウントし直す（§10）。`USE_SD` が 0 でも High にしておく（SD モジュールを付けたままでも SPI を邪魔しない） |
 | D6 | `PIN_CS_SPI_SRAM` | SPI SRAM /CS（オプション） | SPI SRAM の /CS はここだけ（§9.1）。`USE_SPI_SRAM` が 0 でも High にしておく |
@@ -80,7 +81,8 @@ Arduino UNO R4 に重ねるシールド基板 rev 2.1（2 層、86.36 × 53.34 m
 | D3 | `PIN_MCP_INT` | 未接続 | 入力にしているだけ。MCP23S17 の INT はつながず、割り込みは使わない |
 | D2 | `PIN_CARD_DET` | カードの /CARD DET（F37） | 内蔵プルアップの入力。カードが入ると Low（§6.1） |
 | A2 | `PIN_BATT_DET` | カードの BATT-DET（F2）。A2 と GND の間に 1 MΩ | アナログ入力（12 ビット、0〜5 V）。電池電圧を測る（§6.1） |
-| D0、D1、D9、D10、A0、A1、A3 | - | 空き | D8〜D10 は v1 では TFT とタッチに使っていた（D8 は今は U4 の OE） |
+| D10 | `PIN_SPI_CS2` | J5（5 V の SPI ピンヘッダ）の 7 番 CS2。ほかの SPI 機器用の /CS | 起動時に High（非選択）にするだけ。スケッチはほかには使わない |
+| D0、D1、D9、A0、A1、A3 | - | 空き | D8〜D10 は v1 では TFT とタッチに使っていた（今は D8 = U4 の OE、D10 = J5 の CS2） |
 
 v2.2 まで定義だけあった D1（`CS_FSRAM_512`、未使用）は削除しました。
 
@@ -405,6 +407,7 @@ v2.8 までは、動作確認用の並列 SRAM 62256 をカードと同じバス
 | 接続 | 5V、GND、SDA = A4、SCL = A5 |
 | I2C アドレス | `LCD_I2C_ADDR`（既定 `0x27`。作者の基板はこの値で動作確認済み。ほかのバックパックでは `0x3F` のこともある） |
 | ライブラリ | LiquidCrystal I2C（Frank de Brabander）。`USE_LCD` が 0 なら不要 |
+| つなぐ所 | シールドの J4（Grove: 1 SCL、2 SDA、3 VCC 5 V、4 GND）。Grove ↔ ジャンパ（メス）のケーブルでバックパックの GND・VCC・SDA・SCL へ |
 | 設定 | `USE_LCD`（既定 1）、`LCD_I2C_ADDR` |
 
 - 起動時に `LCD_I2C_ADDR` へ I2C で呼びかけ、応答がなければ LCD は無いものとして、以後 LCD には何も送りません（UNO R4 の Wire は応答がなくても最大 0.1 秒で戻るので、起動は止まりません）。
@@ -478,7 +481,7 @@ FUJISOKU のカードスロットは製造中止で手に入らないため、U-
 | データ線 | D0〜D7 = ch7 GPA0〜GPA7（D2 = GPA2、D3 = GPA3）。スケッチどおりで、記事の配線表の D2/D3 は誤記 |
 | ch7 ポート B | B0 CE2、B1 /OE、B2 /CE1、B3 /WE、B4〜B7 A16〜A19（v3.0。§7） |
 | SPI SRAM | Microchip 23LC512（64 KB）。/CS は Arduino D6（MCP23S17 にはつながない） |
-| SD カードモジュール | シールド rev 2.1 の J2（JST XH 7 ピン L 型: 1 3V3、2 MISO = D12、3 MOSI = D11、4 SCK = D13、5 /CS = Arduino D7、6 GND、7 5V）。信号は U4（TXS0104E、OE = D8）で 3.3 V、電源は 3.3 V（U5 DROK 降圧コンバーター）と 5 V。SPI は 4 MHz（`SD_SPI_HZ`）。/CS は D7 |
+| SD カードモジュール | シールド rev 2.2 の J2（JST XH 7 ピン L 型: 1 3V3、2 MISO = D12、3 MOSI = D11、4 SCK = D13、5 /CS = Arduino D7、6 GND、7 5V）。信号は U4（TXS0104E、OE = D8）で 3.3 V、電源は 3.3 V（U5 DROK 降圧コンバーター）と 5 V。SPI は 4 MHz（`SD_SPI_HZ`）。/CS は D7 |
 | Grove | J4（I2C、5 V。1 SCL、2 SDA、3 VCC、4 GND） |
 | LCD | 20×4 キャラクタ LCD（I2C、オプション）。I2C アドレスは `0x27`（スケッチの既定値で動作確認済み）。TFT とタッチは使わない |
 | 部品の区分 | 必須は MCP23S17 × 2 とスロット。SD カード、LCD、SPI SRAM はオプション（§1）。62256 は v3.0 では使わない |

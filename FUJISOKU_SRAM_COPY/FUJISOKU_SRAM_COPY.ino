@@ -60,9 +60,11 @@ void setup() {
   pinMode(PIN_CS_SD, OUTPUT);
   pinMode(PIN_CS_SPI_SRAM, OUTPUT);
   pinMode(PIN_CS_MCP, OUTPUT);
+  pinMode(PIN_SPI_CS2, OUTPUT);  // J5 の CS2 (つないだ機器を選ばないように High)
   digitalWrite(PIN_CS_SD, HIGH);
   digitalWrite(PIN_CS_SPI_SRAM, HIGH);
   digitalWrite(PIN_CS_MCP, HIGH);
+  digitalWrite(PIN_SPI_CS2, HIGH);
   pinMode(PIN_MCP_INT, INPUT);
   // SD 用レベル変換 (TXS0104E) の OE は、電源が安定するまで Low (モジュールの 10 kΩ でもプルダウンされている)
   pinMode(PIN_SD_OE, OUTPUT);
