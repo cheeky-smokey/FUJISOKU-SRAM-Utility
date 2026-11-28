@@ -45,15 +45,16 @@ Web アプリの詳しい説明は [docs/webapp.md](docs/webapp.md)、シリア�
 | 区分 | 部品 | `config.h` |
 |---|---|---|
 | 必須 | Arduino UNO R4（Minima / WiFi） | - |
-| 必須 | [シールド基板](#シールド基板) rev 2.0（MCP23S17 × 2 などを載せる。ユニバーサル基板で同じ結線にしてもよい） | - |
+| 必須 | [シールド基板](#シールド基板) rev 2.1（MCP23S17 × 2 などを載せる。ユニバーサル基板で同じ結線にしてもよい） | - |
 | 必須 | [スロットユニット](#スロットユニット)（U-BOX から外したスロット + 変換基板 + L 型のキー付きボックスヘッダ） | - |
 | オプション | 20 × 4 キャラクタ LCD（HD44780 + PCF8574 の I2C バックパック。5V・GND・SDA = A4・SCL = A5） | `USE_LCD`（既定 1） |
-| オプション | SD カードモジュール（5 V で使えるもの。/CS は D7） | `USE_SD`（既定 0） |
+| オプション | SD カードモジュール（シールドの J2 = JST XH 7 ピンにつなぐ。信号は 3.3 V（レベル変換 U4、秋月 113837）、電源は 3.3 V（U5）と 5 V の両方。/CS は D7） | `USE_SD`（既定 0）、`SD_SPI_HZ`（既定 1 MHz） |
+| オプション | Grove の I2C 機器（5 V で使えるもの。シールドの J4） | - |
 | オプション | SPI SRAM（23LC512。本体だけでのコピー・比較の一時置き場。/CS は D6） | `USE_SPI_SRAM`（既定 1。起動時に自動検出） |
 | 配線 | カードの検出（カードの F37 /CARD DET → D2。シールド基板は配線済み） | `USE_CARD_DET`（既定 1） |
 | 配線 | 電池電圧（カードの F2 BATT-DET → A2。A2 と GND の間に 1 MΩ。シールド基板は配線済み） | `USE_BATT_DET`（既定 1） |
 
-カードの吸い出し・書き込み・比較は Web アプリでできるので、必須なのは Arduino UNO R4、シールド基板（MCP23S17 × 2）、スロットユニットだけです。電源は 5 V で、部品はすべて 5 V 系なのでレベル変換は要りません。
+カードの吸い出し・書き込み・比較は Web アプリでできるので、必須なのは Arduino UNO R4、シールド基板（MCP23S17 × 2）、スロットユニットだけです。電源は Arduino の 5 V です。SD カードだけは 3.3 V で、シールドの U5 で 3.3 V を作り、U4 でレベルを変換します。
 
 ### シールド基板
 
@@ -61,9 +62,9 @@ Web アプリの詳しい説明は [docs/webapp.md](docs/webapp.md)、シリア�
 
 | 項目 | 内容 |
 |---|---|
-| 大きさ | 68.58 × 53.34 mm（Arduino UNO と同じ形。右側の角が斜め） |
+| 大きさ | **86.36 × 53.34 mm**（Arduino UNO の右に 17.78 mm 広げた長方形。広げた部分に Grove・SD 用のレベル変換・SD のヘッダ・3.3 V） |
 | 層・厚さ | 2 層、1.6 mm |
-| 部品 | すべてスルーホール、IC は DIP（MCP23S17 × 2、23LC512、カードの電源のコンデンサ、BATT-DET のプルダウン、SD・LCD 用のピンヘッダ） |
+| 部品 | すべてスルーホール、IC は DIP（MCP23S17 × 2、23LC512、カードの電源のコンデンサ、BATT-DET のプルダウン、SD・LCD 用のピンヘッダ、Grove、SD 用のレベル変換モジュール（秋月 113837）と 3.3 V の LDO（MCP1700）） |
 | 取り付け穴 | φ3.2 mm × 4（UNO と同じ位置） |
 | カードの接続 | J1 = キー付き MIL メスソケット 40P（1 番ピン = F2 は左上、キーは奥 = U1 側）。スロットユニットを直接挿す |
 | データ | [hardware/kicad/shield/](hardware/kicad/shield/)（`.kicad_pcb`、ガーバー zip、原寸 PDF） |
@@ -89,6 +90,11 @@ FUJISOKU のカードスロットは製造中止なので、U-BOX から外し�
 | CE2 / /OE / /CE1 / /WE | F5 / F7 / F4 / F6 | ch7（U2）の GPB0 / GPB1 / GPB2 / GPB3 |
 | A16〜A19 | F32〜F35 | ch7（U2）の GPB4〜GPB7 |
 | BATT-DET / /CARD DET | F2 / F37 | Arduino の A2 / D2 |
+
+| SD・I2C | つなぐ先 |
+|---|---|
+| SD（J2、JST XH 7 ピン L 型） | 1 /CS = **Arduino D7**、2 SCK = D13、3 3V3、4 GND、5 MOSI = D11、6 MISO = D12、7 5V（信号は U4 で 3.3 V に変換）。電源は U5 の 3.3 V と 5 V の両方 |
+| LCD（J3）・Grove（J4） | SDA = A4、SCL = A5（5 V）。Grove は 1 SCL、2 SDA、3 VCC（5 V）、4 GND |
 | Vcc / GND | F3・F36 / F1・F38 | 5 V / GND |
 
 詳しい結線表・ピン配置・アクセス手順は [docs/hardware.md](docs/hardware.md) にあります。KiCad の回路図（PDF 付き）は [hardware/kicad/](hardware/kicad/) にあります。
@@ -102,7 +108,9 @@ FUJISOKU のカードスロットは製造中止なので、U-BOX から外し�
 | カードの F34・F35（A18・A19） | GND に固定 | **U2 の GPB6・GPB7** |
 | カードの範囲（PC から） | 256KB（A0〜A17） | **1MB（A0〜A19）** |
 | 62256 | オプション（`USE_SRAM62256`） | **使わない** |
-| シールド基板 | rev 1.x | **rev 2.0**（U2 の GPB の配線が違う。ガーバーも別） |
+| シールド基板 | rev 1.x（68.6 × 53.3 mm） | **rev 2.1**（86.36 × 53.34 mm。U2 の GPB の配線が違う。ガーバーも別） |
+| SD カード | 5 V 用のモジュール | **3.3 V 用のモジュール**（U4 のレベル変換と U5 の 3.3 V を通す。SPI は 1 MHz） |
+| Grove | なし | **J4**（I2C、5 V） |
 
 v2.8 の基板を v3.0 で使うときは、ch7 の GPB2 と GPB4〜GPB7 の配線を上の表のとおりにやり直してください。
 
@@ -112,6 +120,7 @@ v2.8 の基板を v3.0 で使うときは、ch7 の GPB2 と GPB4〜GPB7 の配�
 
 ```c
 #define USE_SD 0          // SD カードをつないだら 1 (SdFat ライブラリが要る)
+#define SD_SPI_HZ 1000000UL  // SD の SPI クロック [Hz]。レベル変換 (BSS138) を通すので低め
 #define USE_LCD 1         // LCD をつながないなら 0 (LiquidCrystal I2C ライブラリも不要になる)
 #define USE_SPI_SRAM 1    // SPI SRAM をつながないなら 0 (1 のままでも、見つからなければ飛ばす)
 #define USE_CARD_DET 1    // D2 にカードの検出を配線していないなら 0
@@ -136,7 +145,7 @@ FUJISOKU_SRAM_COPY/         スケッチ (メイン、config.h、hardware / stor
 webapp/FSRAM-Utility.html   Web アプリ (1 ファイル、インストール不要)
 docs/                       hardware.md (配線)、specification.md (ソフト仕様)、protocol.md (通信)、webapp.md
 hardware/kicad/             KiCad の回路図 (.kicad_sch、PDF)、作り直し・確認用のスクリプト
-hardware/kicad/shield/      UNO R4 用シールド基板 rev 2.0 (.kicad_pcb、ガーバー zip、原寸 PDF)
+hardware/kicad/shield/      UNO R4 用シールド基板 rev 2.1 (.kicad_pcb、ガーバー zip、原寸 PDF)
 test/                       PC 上でスケッチを動かすシミュレータと自動テスト (test/README.md)
 ```
 
@@ -144,4 +153,4 @@ test/                       PC 上でスケッチを動かすシミュレータ�
 
 スケッチをそのまま PC でビルドし、MCP23S17・カード・SPI SRAM・SD カード・LCD を再現したシミュレータで動かして、66 件の自動テスト（ファームウェア 30、表示 9、Web アプリ 27。SD・LCD・SPI SRAM・カード検出のあり・なしの構成と、1MB のカードの読み書きを含む）が通ることを確認しています。本物の SdFat と LiquidCrystal I2C のヘッダに対する型チェックも通っています。シールド基板は DRC（エラー 0、未配線 0）と、銅のつながりを [docs/hardware.md](docs/hardware.md) の結線表と照らし合わせて確かめています。変更点は [docs/specification.md §12](docs/specification.md#12-変更履歴)、テストは [test/README.md](test/README.md) にあります。
 
-**実機（Arduino UNO R4 と作者の基板）での動作は v2.8 まで確認済みです。v3.0 の新しい割り当てとシールド基板 rev 2.0 は、まだ実機で確かめていません。**
+**実機（Arduino UNO R4 と作者の基板）での動作は v2.8 まで確認済みです。v3.0 の新しい割り当てとシールド基板 rev 2.1 は、まだ実機で確かめていません。**

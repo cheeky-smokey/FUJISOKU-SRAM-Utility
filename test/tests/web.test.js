@@ -375,8 +375,14 @@ test('256KB・512KB・1MB: 1MB のカードを読み、書き込み、照合す�
     img.copy(expect, 0, 0, size);
     assert.ok((await fw.cardDump()).equals(expect), `${label} の書き込み後のカードが違う`);
   }
-  // LCD: 1MB の進捗は KB で出る
-  assert.ok((await lcdText(page)).some((row) => /Written & verified|1024\/1024K/.test(row)), (await lcdText(page)).join('|'));
+  // LCD: 1MB の進捗は KB で出る (結果画面に変わるまで少し待つ)
+  let rows = [];
+  for (let i = 0; i < 40; i++) {
+    rows = await lcdText(page);
+    if (rows.some((row) => /Written & verified|1024\/1024K/.test(row))) break;
+    await page.waitForTimeout(250);
+  }
+  assert.ok(rows.some((row) => /Written & verified|1024\/1024K/.test(row)), rows.join('|'));
   noErrors(page);
   await app.close();
 });

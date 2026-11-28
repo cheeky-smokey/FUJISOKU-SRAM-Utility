@@ -80,7 +80,10 @@ def uid(tag=''):
 # 原点は Arduino の基板の左下の角。パッド番号は標準のまま (シンボル MCU_Module:Arduino_UNO_R3 と一致)。
 UNO_HOLES = [(13.97, 2.54), (15.24, 50.8), (66.04, 7.62), (66.04, 35.56)]
 UNO_OUTLINE = [(0, 0), (66.04, 0), (66.04, 2.54), (68.58, 5.08), (68.58, 37.85), (66.04, 40.39),
-               (66.04, 51.82), (64.52, 53.34), (0, 53.34)]
+               (66.04, 51.82), (64.52, 53.34), (0, 53.34)]     # Arduino UNO の外形 (参考)
+# シールドの外形: UNO (幅 68.58) の右に 17.78 mm 広げ、Grove・SD 用のレベル変換・SD のヘッダ・3.3 V を置く
+BOARD_W, BOARD_H = 86.36, 53.34
+OUTLINE = [(0, 0), (BOARD_W, 0), (BOARD_W, BOARD_H), (0, BOARD_H)]
 FP_ARDUINO = 'Arduino_UNO_R4_Shield'
 
 def make_arduino_footprint():
@@ -166,6 +169,59 @@ def make_socket_footprint():
     with open(os.path.join(SH, 'FSU.pretty', FP_SOCKET + '.kicad_mod'), 'w', encoding='utf-8') as f:
         f.write(dump(out) + '\n')
 
+def _fp_head(name, descr, tags, ref_at, val_at):
+    font = [A('effects'), [A('font'), [A('size'), 1, 1], [A('thickness'), 0.15]]]
+    return [A('footprint'), name, [A('version'), A('20221018')], [A('generator'), A('pcbnew')], [A('layer'), 'F.Cu'],
+            [A('descr'), descr], [A('tags'), tags], [A('attr'), A('through_hole')],
+            [A('fp_text'), A('reference'), 'REF**', [A('at')] + list(ref_at), [A('layer'), 'F.SilkS'], font, [A('tstamp'), uid('fp')]],
+            [A('fp_text'), A('value'), name, [A('at')] + list(val_at), [A('layer'), 'F.Fab'], font, [A('tstamp'), uid('fp')]]]
+def _fp_rect(x0, y0, x1, y1, layer, w):
+    return [A('fp_rect'), [A('start'), x0, y0], [A('end'), x1, y1], [A('stroke'), [A('width'), w], [A('type'), A('solid')]],
+            [A('fill'), A('none')], [A('layer'), layer], [A('tstamp'), uid('fp')]]
+def _fp_line(x0, y0, x1, y1, layer, w):
+    return [A('fp_line'), [A('start'), x0, y0], [A('end'), x1, y1], [A('stroke'), [A('width'), w], [A('type'), A('solid')]],
+            [A('layer'), layer], [A('tstamp'), uid('fp')]]
+def _fp_pad(n, x, y, size, drill, square=False):
+    pad = [A('pad'), str(n), A('thru_hole'), A('rect') if square else A('circle'), [A('at'), x, y],
+           [A('size'), size, size], [A('drill'), drill], [A('layers'), '*.Cu', '*.Mask'], [A('tstamp'), uid('fp')]]
+    return pad
+def _fp_write(name, node):
+    with open(os.path.join(SH, 'FSU.pretty', name + '.kicad_mod'), 'w', encoding='utf-8') as f:
+        f.write(dump(node) + '\n')
+
+FP_LCNV4 = 'AE-LCNV4-MOSFET'
+def make_lcnv4_footprint():
+    """秋月 113837 (AE-LCNV4-MOSFET) 4 ビット双方向レベル変換モジュール。基板 17 x 14 mm、2 列 x 6 ピン、列の間 10.16 mm。
+    ピン名の面を上にして LV の列を上に置いたとき (モジュールの写真と同じ向き):
+      下の列 (HV) 左から HV1 HV2 GND HV HV3 HV4 = 1-6 番 (1 番 HV1 が四角いパッド)
+      上の列 (LV) 左から LV1 LV2 GND LV LV3 LV4 = 12-7 番 (DIP と同じく反時計回りの番号)
+    モジュールはピンヘッダで浮くので、コートヤードは基板の外形とほぼ同じ"""
+    out = _fp_head(FP_LCNV4, 'Akizuki 113837 AE-LCNV4-MOSFET 4-bit bidirectional level converter module (BSS138), '
+                   '2x6 pins 2.54 mm, rows 10.16 mm apart, board 17 x 14 mm. Pin names facing up, LV row on top: '
+                   'HV row HV1 HV2 GND HV HV3 HV4 (1-6, left to right), LV row LV1 LV2 GND LV LV3 LV4 (12-7).',
+                   'level shifter BSS138 module', (6.35, -13.4), (6.35, 3.2))
+    bx0, by0, bx1, by1 = -2.15, -10.16 - 1.92, 12.7 + 2.15, 1.92
+    out += [_fp_rect(bx0, by0, bx1, by1, 'F.Fab', 0.1), _fp_rect(bx0 - 0.11, by0 - 0.11, bx1 + 0.11, by1 + 0.11, 'F.SilkS', 0.12),
+            _fp_rect(bx0 - 0.1, by0 - 0.1, bx1 + 0.1, by1 + 0.1, 'F.CrtYd', 0.05)]
+    for k in range(6):
+        out.append(_fp_pad(1 + k, k * 2.54, 0, 1.7, 1.0, square=(k == 0)))        # HV の列 (下)
+        out.append(_fp_pad(12 - k, k * 2.54, -10.16, 1.7, 1.0))                    # LV の列 (上)
+    _fp_write(FP_LCNV4, out)
+
+FP_GROVE = 'Grove_4P_2.0mm_Horizontal'
+def make_grove_footprint():
+    """Grove 4 ピン L 型 (Seeed 110990037、秋月 112634)。2.0 mm ピッチ。本体 10 x 9.8 mm、口は -y 側。
+    1 SCL, 2 SDA, 3 VCC, 4 GND (Seeed の GROVE-HW4-2.0-90D と同じ並び)。口の側は基板の端に合わせるのでシルクを描かない"""
+    out = _fp_head(FP_GROVE, 'Grove 4-pin 2.0 mm right-angle THT connector (Seeed 110990037 / Akizuki 112634). '
+                   'Pads as Seeed GROVE-HW4-2.0-90D. Opening on the -y side.', 'Grove connector 4P 2.0mm 90D',
+                   (0, -6.2), (0, 6.6))
+    out += [_fp_rect(-5, -4.9, 5, 4.9, 'F.Fab', 0.1), _fp_rect(-5.25, -5.15, 5.25, 5.15, 'F.CrtYd', 0.05),
+            _fp_line(-5.11, -3.6, -5.11, 5.01, 'F.SilkS', 0.12), _fp_line(-5.11, 5.01, 5.11, 5.01, 'F.SilkS', 0.12),
+            _fp_line(5.11, 5.01, 5.11, -3.6, 'F.SilkS', 0.12)]
+    for i, x in enumerate((-3.0, -1.0, 1.0, 3.0)):
+        out.append(_fp_pad(1 + i, x, 3.2, 1.4, 0.8, square=(i == 0)))
+    _fp_write(FP_GROVE, out)
+
 # ---------------------------------------------------------------------------------------------
 # 2. ネットリスト
 # ---------------------------------------------------------------------------------------------
@@ -213,7 +269,7 @@ def write_project():
     base.update({'name': 'Default', 'clearance': CLEAR, 'track_width': TRACK, 'via_diameter': VIA, 'via_drill': VIA_DRILL})
     power = dict(base); power.update({'name': 'Power', 'track_width': POWER_TRACK})
     pro['net_settings']['classes'] = [base, power]
-    pro['net_settings']['netclass_patterns'] = [{'netclass': 'Power', 'pattern': '+5V'}, {'netclass': 'Power', 'pattern': 'GND'}]
+    pro['net_settings']['netclass_patterns'] = [{'netclass': 'Power', 'pattern': '+5V'}, {'netclass': 'Power', 'pattern': '+3V3'}, {'netclass': 'Power', 'pattern': 'GND'}]
     pro['meta']['filename'] = NAME + '.kicad_pro'
     with open(PRO, 'w') as f: json.dump(pro, f, indent=2); f.write('\n')
     os.remove(PCB)
@@ -224,14 +280,21 @@ def write_project():
 # 置き方 (部品の 1 番ピンの位置と向き)。向きは KiCad の回転 (反時計回り、度)。
 #   DIP を 90 度: 1 番ピンが左下、1-14 番が下の列を右へ。270 度: 1 番ピンが右上、1-14 番が上の列を左へ。
 #   ボックスヘッダを 270 度: 1 番ピンが右端、奇数ピンが上の列、偶数ピンが下の列。
-# 避ける場所: DC ジャックの上 (x < 13.5, y < 13.5)、ICSP の上 (x > 61.5, 22 < y < 34)、取り付け穴の周り
+# 避ける場所: DC ジャックの上 (x < 13.5, y < 13.5)、ICSP の上 (61.5 < x < 68.58, 22 < y < 34)、取り付け穴の周り
+# x > 68.58 は Arduino の外 (広げた部分): Grove・SD 用レベル変換 (U4)・SD のヘッダ (J2)・3.3 V (U5) を置く
 LAYOUT = {
     'A1': (0, 0, 0),
     'J1': (7.62, 26.67, 90),       # カード用 40 ピンのメスソケット。1 番 (F2) が左上、2 番 (F1) が左下、キーは奥 (U1 側)
     'U1': (17.78, 36.83, 90),      # MCP23S17 ch6 (アドレス)。1 番ピンが左下 (VDD / VSS が J1 側の列)
     'U2': (58.42, 15.24, 270),     # MCP23S17 ch7 (データ・制御)。1 番ピンが右上 (VDD / VSS が J1 側の列)
     'U3': (5.08, 36.83, 90),       # 23LC512
-    'J2': (58.42, 46.99, 0),       # SD カードモジュール (1 番 GND が上)
+    'J2': (83.4, 43.64, 180),      # SD (SPI) 用 XH 7 ピン L 型。口を上の端に向ける。1 番が右端。
+                                   # 左から 5V MISO MOSI GND 3V3 SCK CS(D7): U4 の LV の列 (LV1 LV2 GND LV LV3 LV4) の真上に並べ、5V は空きのある左端
+    'U4': (71.32, 28.45, 0),       # 秋月 113837 (ピン名が上)。1 番 HV1 が左下。上の列 = LV (3.3 V)、下の列 = HV (5 V)
+    'U5': (70.87, 20.6, 0),        # MCP1700-3302E/TO (左から GND, VIN, VOUT)
+    'C5': (78.74, 17.0, 0),        # U5 の入力 1u
+    'C6': (78.74, 23.5, 0),        # U5 の出力 1u
+    'J4': (BOARD_W - 4.9, 8.0, 270),   # Grove (I2C、5 V)。口を右の端に向ける
     'J3': (65.41, 20.32, 0),       # LCD (1 番 GND が上)
     'R1': (13.97, 17.78, 0),       # BATT-DET のプルダウン
     'C4': (17.00, 10.16, 0),       # 10u (カードの電源)
@@ -316,22 +379,35 @@ def finish_text(board):
     # 部品番号: IC はソケットの中、他は部品の横
     ref_at('U1', 34.29, 40.64); ref_at('U2', 41.91, 11.43); ref_at('U3', 8.89, 40.64)
     ref_at('A1', 2.5, 51.3, 0.8)
-    ref_at('J1', 62.6, 30.6); ref_at('J2', 55.4, 46.99); ref_at('J3', 65.41, 10.5)
+    ref_at('J1', 62.6, 30.6); ref_at('J2', 61.6, 48.6, 0.8); ref_at('J3', 65.41, 10.5)
+    ref_at('U4', 70.6, 25.7, 0.8); ref_at('U5', 78.3, 20.25, 0.8); ref_at('J4', 73.5, 11.4, 0.8)
+    ref_at('C5', 85.45, 17.0, 0.8); ref_at('C6', 85.45, 23.5, 0.8)
     ref_at('C3', 3.2, 47.7); ref_at('C4', 18.0, 13.9); ref_at('R1', 17.78, 17.78, 0.8)
     for ref in ('C1', 'C2'):        # パスコンの番号は左のパッドのさらに左
         pads = [to_real(p.GetPosition()) for p in board.FindFootprintByReference(ref).Pads()]
         x, y = min(pads)
         ref_at(ref, x - 1.9, y)
-    for ref in ('J1', 'J2', 'J3', 'R1', 'C1', 'C2', 'C3', 'C4'):
+    for ref in ('J1', 'J2', 'J3', 'J4', 'R1', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'U4', 'U5'):
         board.FindFootprintByReference(ref).Value().SetVisible(False)
     # 中身の説明 (IC の中)
     silk('MCP23S17 ch6 ADDR', 34.29, 39.0, 0.8)
     silk('MCP23S17 ch7 DATA', 41.91, 9.8, 0.8)
     silk('23LC512', 8.89, 39.0, 0.8)
     # コネクタのピン名
-    for i, s in enumerate(['GND', '5V', 'MISO', 'MOSI', 'SCK', 'CS']):
-        silk(s, 60.2, 46.99 - 2.54 * i, 0.8, just='left')
-    silk('SD', 55.4, 45.4, 0.8)
+    # SD (J2、XH): 表は J2 の左に名前、裏に各ピンの名前 (J2 の本体で表には書く場所が無い)
+    silk('SD  CS=D7', 61.6, 47.1, 0.8)
+    jx = LAYOUT['J2'][0]
+    for i, s in enumerate(['CS=D7', 'SCK', '3V3', 'GND', 'MOSI', 'MISO', '5V']):   # 1 番 (右端) から左へ
+        silk(s, jx - 2.5 * i, 47.6, 0.8, pcbnew.B_SilkS, angle=90)
+    # U4: 2 列の間にピン名を縦書きで
+    x0 = LAYOUT['U4'][0]; yh = LAYOUT['U4'][1]
+    for i, (lv, hv) in enumerate([('LV1', 'HV1'), ('LV2', 'HV2'), ('GND', 'GND'), ('LV', 'HV'), ('LV3', 'HV3'), ('LV4', 'HV4')]):
+        silk(lv, x0 + 2.54 * i, yh + 7.51, 0.8, angle=90)
+        silk(hv, x0 + 2.54 * i, yh + 2.61, 0.8, angle=90)
+    silk('113837 names up', 79.5, 25.7, 0.8)
+    silk('3V3', 81.2, 20.25, 0.8)
+    silk('GROVE', 73.5, 9.6, 0.8)
+    silk('I2C 5V', 73.5, 8.1, 0.8)
     for i, s in enumerate(['GND', '5V', 'SDA', 'SCL']):
         silk(s, 63.6, 20.32 - 2.54 * i, 0.8, just='right')
     silk('LCD', 65.41, 22.3, 0.8)
@@ -342,14 +418,14 @@ def finish_text(board):
     silk('Powered by\nCheeky-Smokey', 1.6, 6.4, 1.0, just='left')   # 左下 (取り付け穴の上、C4 の左)
     # 裏面: 名前と説明 (パッドの列の間のすき間に書く)
     B = pcbnew.B_SilkS
-    silk('FUJISOKU SRAM Utility shield rev 2.0', 34.3, 31.5, 1.0, B, bold=True)   # C1 のパッド (y 33.3) の下
+    silk('FUJISOKU SRAM Utility shield rev 2.1', 34.3, 31.5, 1.0, B, bold=True)   # C1 のパッド (y 33.3) の下
     silk('github.com/cheeky-smokey/FUJISOKU-SRAM-Utility', 34.3, 29.7, 0.8, B)
     silk('J1: slot unit plugs in directly (keyed, key = U1 side)', 40.6, 21.45, 0.8, B)
     silk('pin 1=F2 2=F1 3=F4 4=F3 ... 37=F38 38=F37, 39/40 NC', 40.6, 20.0, 0.8, B)
 
 def edge_cuts(board):
     import pcbnew
-    pts = UNO_OUTLINE + [UNO_OUTLINE[0]]
+    pts = OUTLINE + [OUTLINE[0]]
     for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
         s = pcbnew.PCB_SHAPE(board)
         s.SetShape(pcbnew.SHAPE_T_SEGMENT)
@@ -372,7 +448,7 @@ def gnd_zones(board, nets):
         z.SetAssignedPriority(0)
         z.SetZoneName('GND_' + ('top' if layer == pcbnew.F_Cu else 'bottom'))
         ol = z.Outline(); ol.NewOutline()
-        for (x, y) in UNO_OUTLINE: ol.Append(P(x, y))
+        for (x, y) in OUTLINE: ol.Append(P(x, y))
         board.Add(z)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
@@ -519,11 +595,11 @@ def render_png(board, width=1600):
         fill = Image.new('L', (W + 2, H + 2), 0); fill.paste(edge, (1, 1))
         ImageDraw.floodfill(fill, (0, 0), 128)
         board_m = fill.crop((1, 1, W + 1, H + 1)).point(lambda v: 0 if v == 128 else 255)
-        bb = edge.getbbox()                         # 外形の線の範囲 = 0..68.58 mm, 0..53.34 mm
-        sx = (bb[2] - bb[0]) / 68.58; sy = (bb[3] - bb[1]) / 53.34
+        bb = edge.getbbox()                         # 外形の線の範囲 = 0..BOARD_W, 0..BOARD_H
+        sx = (bb[2] - bb[0]) / BOARD_W; sy = (bb[3] - bb[1]) / BOARD_H
         def px(x, y):
-            if mirror: x = 68.58 - x
-            return bb[0] + x * sx, bb[1] + (53.34 - y) * sy
+            if mirror: x = BOARD_W - x
+            return bb[0] + x * sx, bb[1] + (BOARD_H - y) * sy
         cu_m, mask_m, silk_m = raster(cu, mirror), raster(mask, mirror), raster(silk, mirror)
         img = Image.new('RGB', (W, H), (255, 255, 255))
         img.paste((22, 92, 50), mask=board_m)                                   # レジスト (緑)
@@ -570,6 +646,8 @@ def main():
         return
     make_arduino_footprint()
     make_socket_footprint()
+    make_lcnv4_footprint()
+    make_grove_footprint()
     comps, pinnet = read_netlist()
     write_project()
     # Freerouting は実行ごとに結果が少し変わり、まれに 1 本残すことがあるので、全部つながるまでやり直す

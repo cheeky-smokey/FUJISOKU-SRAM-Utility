@@ -30,13 +30,18 @@ FP = {
     'U2': 'Package_DIP:DIP-28_W7.62mm_Socket',
     'U3': 'Package_DIP:DIP-8_W7.62mm_Socket',
     'J1': 'FSU:MIL_Socket_2x20_P2.54mm_Vertical',   # shield/FSU.pretty (gen_pcb.py が作る)
-    'J2': 'Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical',
+    'J2': 'Connector_JST:JST_XH_S7B-XH-A_1x07_P2.50mm_Horizontal',   # SD (SPI) 用 XH 7 ピン L 型
     'J3': 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
     'R1': 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal',
     'C1': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # 足の間隔 5 mm
     'C2': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # 足の間隔 5 mm
     'C3': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # 足の間隔 5 mm
     'C4': 'Capacitor_THT:CP_Radial_D5.0mm_P2.50mm',      # 直径 5 mm、足の間隔 2.5 mm
+    'C5': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # U5 の入力 1u
+    'C6': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # U5 の出力 1u
+    'U4': 'FSU:AE-LCNV4-MOSFET',                          # 秋月 113837 (gen_pcb.py が作る)
+    'U5': 'Package_TO_SOT_THT:TO-92_Inline_Wide',         # MCP1700-3302E/TO (足の間隔 2.54 mm)
+    'J4': 'FSU:Grove_4P_2.0mm_Horizontal',                # Grove 4 ピン L 型 (gen_pcb.py が作る)
 } if SHIELD else {}
 
 # ---------------------------------------------------------------------------------------------
@@ -117,7 +122,46 @@ def custom_23lc512():
              pin('input', -10.16, -2.54, 0, '~{HOLD}', '7'),
              pin('power_in', 0, 10.16, 270, 'VCC', '8')]]
 
-CUSTOM = {'FSU:23LC512': custom_23lc512()}
+def _pin(typ, x, y, ang, name, number, length=2.54):
+    return [A('pin'), A(typ), A('line'), [A('at'), x, y, ang], [A('length'), length],
+            [A('name'), name, [A('effects'), [A('font'), [A('size'), 1.27, 1.27]]]],
+            [A('number'), number, [A('effects'), [A('font'), [A('size'), 1.27, 1.27]]]]]
+def _prop(k, v, y, hide=False):
+    p = [A('property'), k, v, [A('at'), 0, y, 0], [A('effects'), [A('font'), [A('size'), 1.27, 1.27]]]]
+    if hide: p[-1].append(A('hide'))
+    return p
+def _box(name, x0, y0, x1, y1):
+    return [A('symbol'), name + '_0_1', [A('rectangle'), [A('start'), x0, y0], [A('end'), x1, y1],
+            [A('stroke'), [A('width'), 0.254], [A('type'), A('default')]], [A('fill'), [A('type'), A('background')]]]]
+
+def custom_lcnv4():
+    """秋月 113837 (AE-LCNV4-MOSFET) 4 ビット双方向レベル変換モジュール (BSS138、10k プルアップ付き)。
+    1-6 = HV の列 (HV1 HV2 GND HV HV3 HV4)、7-12 = LV の列 (LV4 LV3 LV GND LV2 LV1)。LVn と HVn がつながる"""
+    n = 'AE-LCNV4-MOSFET'
+    lv = [('GND', '10', -7.62), ('LV', '9', 7.62), ('LV1', '12', 5.08), ('LV2', '11', 2.54), ('LV3', '8', 0), ('LV4', '7', -2.54)]
+    hv = [('GND', '3', -7.62), ('HV', '4', 7.62), ('HV1', '1', 5.08), ('HV2', '2', 2.54), ('HV3', '5', 0), ('HV4', '6', -2.54)]
+    pins = [_pin('power_in' if nm in ('GND', 'LV') else 'bidirectional', -12.7, y, 0, nm, no) for nm, no, y in lv]
+    pins += [_pin('power_in' if nm in ('GND', 'HV') else 'bidirectional', 12.7, y, 180, nm, no) for nm, no, y in hv]
+    return [A('symbol'), n, [A('in_bom'), A('yes')], [A('on_board'), A('yes')],
+            _prop('Reference', 'U', 12.7), _prop('Value', n, -12.7),
+            _prop('Footprint', 'FSU:AE-LCNV4-MOSFET', 0, True),
+            _prop('Datasheet', 'https://akizukidenshi.com/catalog/g/g113837/', 0, True),
+            _prop('ki_description', '4-bit bidirectional logic level converter module, BSS138 (Akizuki 113837)', 0, True),
+            _box(n, -10.16, 10.16, 10.16, -10.16), [A('symbol'), n + '_1_1'] + pins]
+
+def custom_mcp1700():
+    """3.3 V LDO MCP1700-3302E/TO (TO-92)。1 GND, 2 VIN, 3 VOUT"""
+    n = 'MCP1700-3302E_TO'
+    return [A('symbol'), n, [A('in_bom'), A('yes')], [A('on_board'), A('yes')],
+            _prop('Reference', 'U', 7.62), _prop('Value', 'MCP1700-3302E/TO', -10.16),
+            _prop('Footprint', 'Package_TO_SOT_THT:TO-92_Inline_Wide', 0, True),
+            _prop('Datasheet', 'https://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf', 0, True),
+            _prop('ki_description', '250 mA 3.3 V low dropout regulator, TO-92', 0, True),
+            _box(n, -7.62, 5.08, 7.62, -5.08),
+            [A('symbol'), n + '_1_1', _pin('power_in', 0, -7.62, 90, 'GND', '1'),
+             _pin('power_in', -10.16, 0, 0, 'VIN', '2'), _pin('power_out', 10.16, 0, 180, 'VOUT', '3')]]
+
+CUSTOM = {'FSU:23LC512': custom_23lc512(), 'FSU:AE-LCNV4-MOSFET': custom_lcnv4(), 'FSU:MCP1700-3302E_TO': custom_mcp1700()}
 def get_def(lib_id):
     return CUSTOM[lib_id] if lib_id in CUSTOM else libsym(lib_id)
 
@@ -228,7 +272,7 @@ def power(kind, x, y, d=(0, -1)):
         rot = {(0, 1): 0, (-1, 0): 270, (1, 0): 90, (0, -1): 180}[d]
     else:
         rot = {(0, -1): 0, (-1, 0): 90, (1, 0): 270, (0, 1): 180}[d]
-    lib_id = 'power:' + ('GND' if kind == 'GND' else '+5V')
+    lib_id = 'power:' + kind
     sdef = get_def(lib_id); used_libs[lib_id] = sdef
     off = 3.81 if kind == 'GND' else 3.556
     vx, vy = x + d[0] * (off + 1.0), y + d[1] * off
@@ -246,7 +290,7 @@ def connect(sdef, x, y, conns, rot=0, stub=2.54):
             no_connect(px, py); continue
         ex, ey = px + d[0] * stub, py + d[1] * stub
         wire(px, py, ex, ey)
-        if net in ('+5V', 'GND'): power(net, ex, ey, d)
+        if net in ('+5V', '+3V3', 'GND'): power(net, ex, ey, d)
         else: label(net, ex, ey, d)
 
 def strap(sdef, x, y, conns, stub=5.08):
@@ -403,13 +447,46 @@ ic('FSU:23LC512', 'U3', '23LC512 SPI SRAM (optional)', 70, 175, {
    note='USE_SPI_SRAM (auto-detected)')
 
 # SD カードモジュール (オプション、/CS = D7)
-sdef6 = get_def('Connector_Generic:Conn_01x06')
-SX, SY = 75, 222
-symbol('Connector_Generic:Conn_01x06', 'J2', 'SD card module, 5 V type (optional)', SX, SY,
-       ref_at=(SX - 3, SY - 8.89, 'left'), val_at=(SX + 4, SY - 1.27, 'left'))
-connect(sdef6, SX, SY, {'1': 'GND', '2': '+5V', '3': 'MISO', '4': 'MOSI', '5': 'SCK', '6': '~{CS_SD}'})
-text('USE_SD. 3.3 V regulator + level shifter on module', SX + 4, SY + 2.54)
-text('(pin order differs by module)', SX + 4, SY + 5.08)
+sdef7 = get_def('Connector_Generic:Conn_01x07')
+SX, SY = 75, 220
+symbol('Connector_Generic:Conn_01x07', 'J2', 'SD (SPI) port, JST XH 7P, CS = D7 (optional)', SX, SY,
+       ref_at=(SX - 3, SY - 10.16, 'left'), val_at=(SX - 3, SY + 11.43, 'left'))
+# ピンの並びは基板の上で U4 の LV の列 (LV1 LV2 GND LV LV3 LV4) に合わせる。1 番 = /CS (Arduino D7、U4 の LV4/HV4 経由)
+connect(sdef7, SX, SY, {'1': '~{SD_CS}', '2': 'SD_SCK', '3': '+3V3', '4': 'GND', '5': 'SD_MOSI', '6': 'SD_MISO', '7': '+5V'})
+text('USE_SD. 3.3 V signals via U4. CS = D7', SX - 3, SY + 15.24)
+text('3.3 V and 5 V supply pins', SX - 3, SY + 17.78)
+
+# SD カード用の 4 ビット双方向レベル変換 (秋月 113837、BSS138)。HV = 5 V のバス、LV = 3.3 V の SD
+ldef = get_def('FSU:AE-LCNV4-MOSFET')
+UX4, UY4 = 128, 222
+symbol('FSU:AE-LCNV4-MOSFET', 'U4', 'Akizuki 113837 AE-LCNV4-MOSFET (BSS138)', UX4, UY4,
+       ref_at=(UX4 - 10.16, UY4 - 11.43, 'left'), val_at=(UX4 - 10.16, UY4 + 13.97, 'left'))
+connect(ldef, UX4, UY4, {'12': 'SD_MISO', '11': 'SD_MOSI', '10': 'GND', '9': '+3V3', '8': 'SD_SCK', '7': '~{SD_CS}',
+                         '1': 'MISO', '2': 'MOSI', '3': 'GND', '4': '+5V', '5': 'SCK', '6': '~{CS_SD}'})
+for i, line in enumerate(['SD level shifter: LV 3.3 V, HV 5 V', 'BSS138, 10k pull-ups. SD_SPI_HZ',
+                          'Module pin names facing up']):
+    text(line, UX4 - 10.16, UY4 + 17.78 + i * 2.54)
+
+# 3.3 V レギュレータ (SD カード用)
+rdef5 = get_def('FSU:MCP1700-3302E_TO')
+UX5, UY5 = 330, 55
+symbol('FSU:MCP1700-3302E_TO', 'U5', 'MCP1700-3302E/TO', UX5, UY5,
+       ref_at=(UX5 - 7.62, UY5 - 6.35, 'left'), val_at=(UX5 - 7.62, UY5 + 17.78, 'left'))
+connect(rdef5, UX5, UY5, {'1': 'GND', '2': '+5V', '3': '+3V3'})
+for ref, net, cx in (('C5', '+5V', 352), ('C6', '+3V3', 364)):
+    symbol('Device:C', ref, '1u', cx, UY5 + 2.54, ref_at=(cx + 2.54, UY5 + 1.27, 'left'), val_at=(cx + 2.54, UY5 + 3.81, 'left'))
+    connect(get_def('Device:C'), cx, UY5 + 2.54, {'1': net, '2': 'GND'})
+text('3.3 V for U4 (LV) and the SD module', UX5 - 7.62, UY5 + 21.59)
+text('C5 in, C6 out: 1u ceramic', UX5 - 7.62, UY5 + 24.13)
+
+# Grove 4 ピン (I2C、5 V)。LCD (J3) と同じ I2C につなぐ
+gdef = get_def('Connector_Generic:Conn_01x04')
+GX, GY = 392, 55
+symbol('Connector_Generic:Conn_01x04', 'J4', 'Grove I2C (5 V)', GX, GY,
+       ref_at=(GX - 3, GY - 6.35, 'left'), val_at=(GX - 12, GY + 8.89, 'left'))
+connect(gdef, GX, GY, {'1': 'SCL', '2': 'SDA', '3': '+5V', '4': 'GND'})
+text('1 SCL 2 SDA 3 VCC 4 GND', GX - 12, GY + 12.7)
+text('5 V Grove modules only', GX - 12, GY + 15.24)
 
 # LCD 20x4 + PCF8574 (オプション、I2C 0x27)
 sdef4 = get_def('Connector_Generic:Conn_01x04')
@@ -436,8 +513,9 @@ wire(225, 250, 225, 252.54)
 power('GND', 225, 252.54, (0, 1))
 
 # 全体の注記
-notes = ['Single 5 V supply from the Arduino 5V pin. All parts are 5 V, no level shifting.',
-         'SPI (D13 SCK, D12 MISO, D11 MOSI) is shared by both MCP23S17, the SPI SRAM and the SD card module.',
+notes = ['5 V supply from the Arduino 5V pin. U5 makes 3.3 V for the SD card module, which connects through the U4 level shifter.',
+         'SPI (D13 SCK, D12 MISO, D11 MOSI) is shared by both MCP23S17, the SPI SRAM and the SD card module (via U4).',
+         'I2C (A4 SDA, A5 SCL) at 5 V goes to the LCD header J3 and the Grove connector J4.',
          'Labels with the same name are connected. Source: docs/hardware.md, FUJISOKU_SRAM_COPY/config.h (v3.0).']
 if SHIELD:
     notes.append('Shield board: DIP parts in sockets. The card slot unit plugs into J1 (keyed MIL socket).')
@@ -455,7 +533,7 @@ def lib_entry(lib_id, sdef):
 sch = [A('kicad_sch'), [A('version'), A('20230121')], [A('generator'), A('eeschema')], [A('uuid'), ROOT],
        [A('paper'), 'A3'],
        [A('title_block'), [A('title'), 'FUJISOKU SRAM Utility' + (' - UNO R4 shield' if SHIELD else '')],
-        [A('date'), '2026-11-14'], [A('rev'), 'shield 2.0' if SHIELD else '3.0'],
+        [A('date'), '2026-11-28'], [A('rev'), 'shield 2.1' if SHIELD else '3.0'],
         [A('company'), 'github.com/cheeky-smokey/FUJISOKU-SRAM-Utility'],
         [A('comment'), 1, 'Arduino UNO R4 + MCP23S17 x 2 reader / writer for FUJISOKU SRAM memory cards'],
         [A('comment'), 2, 'Generated by hardware/kicad/gen_schematic.py%s from docs/hardware.md' % (' --shield' if SHIELD else '')]],

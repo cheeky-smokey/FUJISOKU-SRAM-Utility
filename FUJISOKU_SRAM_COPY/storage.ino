@@ -32,7 +32,8 @@ bool sd_mount() {
     SD.end();
     spi_revive();
   }
-  bool ok = SD.begin(PIN_CS_SD);
+  // SD はレベル変換 (BSS138) の先にあり、ほかの SPI 部品とバスを共用するので、クロックを SD_SPI_HZ に抑える
+  bool ok = SD.begin(SdSpiConfig(PIN_CS_SD, SHARED_SPI, SD_SCK_HZ(SD_SPI_HZ)));
   sd_checked_ms = millis();
   sd_set_state(ok ? SD_STATE_READY : SD_STATE_ABSENT);
   return ok;

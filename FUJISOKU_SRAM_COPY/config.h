@@ -84,6 +84,12 @@
 #define SPI_BUS_HZ 4000000
 #endif
 
+// SD カードの SPI クロックの上限 [Hz]。SD カードはレベル変換 (秋月 113837: BSS138 と 10 kΩ のプルアップ) を
+// 通して 3.3 V でつなぐ。プルアップで立ち上がる分だけ信号が遅いので、SdFat の既定 (50 MHz) より大幅に下げる
+#ifndef SD_SPI_HZ
+#define SD_SPI_HZ 1000000UL
+#endif
+
 // /CARD DET の向き: 1 = カードが入ると Low (D2 は内蔵プルアップ)
 #ifndef CARD_DET_ACTIVE_LOW
 #define CARD_DET_ACTIVE_LOW 1

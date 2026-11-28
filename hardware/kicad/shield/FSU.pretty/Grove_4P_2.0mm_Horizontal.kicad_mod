@@ -1,0 +1,89 @@
+(footprint "Grove_4P_2.0mm_Horizontal"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Grove 4-pin 2.0 mm right-angle THT connector (Seeed 110990037 / Akizuki 112634). Pads as Seeed GROVE-HW4-2.0-90D. Opening on the -y side.")
+  (tags "Grove connector 4P 2.0mm 90D")
+  (attr through_hole)
+  (fp_text reference "REF**"
+    (at 0 -6.2)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp "e023ee31-e6d4-5c51-b0e2-1961f23f40c6"))
+  (fp_text value "Grove_4P_2.0mm_Horizontal"
+    (at 0 6.6)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp "cb658b64-b40b-585b-86c3-e2fac8ca3f49"))
+  (fp_rect
+    (start -5 -4.9)
+    (end 5 4.9)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill none)
+    (layer "F.Fab")
+    (tstamp "3bad3eeb-53b5-549d-8668-cd49c0fc028d"))
+  (fp_rect
+    (start -5.25 -5.15)
+    (end 5.25 5.15)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (fill none)
+    (layer "F.CrtYd")
+    (tstamp "5cb36f87-8621-572f-a74c-dd4b7f8168cd"))
+  (fp_line
+    (start -5.11 -3.6)
+    (end -5.11 5.01)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS")
+    (tstamp "de39dc2b-d241-5998-802c-26e710dead4f"))
+  (fp_line
+    (start -5.11 5.01)
+    (end 5.11 5.01)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS")
+    (tstamp "7bc5331f-24de-5289-9816-a2f768d743d1"))
+  (fp_line
+    (start 5.11 5.01)
+    (end 5.11 -3.6)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS")
+    (tstamp "8918932d-e962-53fb-8c4d-f13f1c4067a3"))
+  (pad "1" thru_hole rect
+    (at -3 3.2)
+    (size 1.4 1.4)
+    (drill 0.8)
+    (layers "*.Cu" "*.Mask")
+    (tstamp "1998c2be-3b78-5c89-bc9a-9c95f25f59ca"))
+  (pad "2" thru_hole circle
+    (at -1 3.2)
+    (size 1.4 1.4)
+    (drill 0.8)
+    (layers "*.Cu" "*.Mask")
+    (tstamp "bca23e3a-c392-59da-8ef2-48191062c83b"))
+  (pad "3" thru_hole circle
+    (at 1 3.2)
+    (size 1.4 1.4)
+    (drill 0.8)
+    (layers "*.Cu" "*.Mask")
+    (tstamp "40d34061-a142-553c-9e70-af76637d3177"))
+  (pad "4" thru_hole circle
+    (at 3 3.2)
+    (size 1.4 1.4)
+    (drill 0.8)
+    (layers "*.Cu" "*.Mask")
+    (tstamp "de5090de-674c-59cc-98db-77e0a0283ad7")))

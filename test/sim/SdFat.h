@@ -31,9 +31,22 @@ private:
   void *dirp_ = nullptr;
 };
 
+// SdSpiConfig (SdFat v2 と同じ形)。maxSck は SPI クロックの上限 [Hz]
+#define SHARED_SPI 0
+#define DEDICATED_SPI 1
+#define SD_SCK_HZ(maxSpeed) (maxSpeed)
+#define SD_SCK_MHZ(maxMhz) (1000000UL * (maxMhz))
+struct SdSpiConfig {
+  SdSpiConfig(uint8_t cs, uint8_t opt, uint32_t maxSpeed) : csPin(cs), options(opt), maxSck(maxSpeed) {}
+  uint8_t csPin;
+  uint8_t options;
+  uint32_t maxSck;
+};
+
 class SdFat {
 public:
   bool begin(uint8_t csPin = 10);
+  bool begin(SdSpiConfig cfg);
   void end();
   SdCard *card();
   bool exists(const char *path);
