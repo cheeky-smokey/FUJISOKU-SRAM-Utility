@@ -189,24 +189,37 @@ def _fp_write(name, node):
     with open(os.path.join(SH, 'FSU.pretty', name + '.kicad_mod'), 'w', encoding='utf-8') as f:
         f.write(dump(node) + '\n')
 
-FP_LCNV4 = 'AE-LCNV4-MOSFET'
-def make_lcnv4_footprint():
-    """秋月 113837 (AE-LCNV4-MOSFET) 4 ビット双方向レベル変換モジュール。基板 17 x 14 mm、2 列 x 6 ピン、列の間 10.16 mm。
-    ピン名の面を上にして LV の列を上に置いたとき (モジュールの写真と同じ向き):
-      下の列 (HV) 左から HV1 HV2 GND HV HV3 HV4 = 1-6 番 (1 番 HV1 が四角いパッド)
-      上の列 (LV) 左から LV1 LV2 GND LV LV3 LV4 = 12-7 番 (DIP と同じく反時計回りの番号)
-    モジュールはピンヘッダで浮くので、コートヤードは基板の外形とほぼ同じ"""
-    out = _fp_head(FP_LCNV4, 'Akizuki 113837 AE-LCNV4-MOSFET 4-bit bidirectional level converter module (BSS138), '
-                   '2x6 pins 2.54 mm, rows 10.16 mm apart, board 17 x 14 mm. Pin names facing up, LV row on top: '
-                   'HV row HV1 HV2 GND HV HV3 HV4 (1-6, left to right), LV row LV1 LV2 GND LV LV3 LV4 (12-7).',
-                   'level shifter BSS138 module', (6.35, -13.4), (6.35, 3.2))
-    bx0, by0, bx1, by1 = -2.15, -10.16 - 1.92, 12.7 + 2.15, 1.92
+FP_TXS = 'AE-TXS0104E-BO'
+def make_txs_footprint():
+    """秋月 129507 (AE-TXS0104E-BO、TI TXS0104E) 4 ビット双方向レベル変換モジュール。DIP12 相当 (2.54 mm、列の間 7.62 mm)、
+    基板 約 15 x 10 mm。部品面 (ピン名) を上、A の列を下にしたとき:
+      下の列 左から 1 VA, 2 A1, 3 A2, 4 A3, 5 A4, 6 OE (1 番 VA が四角いパッド)
+      上の列 左から 12 VB, 11 B1, 10 B2, 9 B3, 8 B4, 7 GND
+    OE はモジュールの 10 kΩ でプルダウン (High で動く)。A = VCCA 1.65-3.6 V、B = VCCB 2.3-5.5 V (VCCA ≦ VCCB)"""
+    out = _fp_head(FP_TXS, 'Akizuki 129507 AE-TXS0104E-BO (TI TXS0104E) 4-bit bidirectional level translator module, '
+                   'DIP12 (2.54 mm, rows 7.62 mm), board about 15 x 10 mm. Names up, A row at the bottom: '
+                   '1 VA 2 A1 3 A2 4 A3 5 A4 6 OE (left to right), 12 VB 11 B1 10 B2 9 B3 8 B4 7 GND (top row).',
+                   'level translator TXS0104E module', (6.35, -10.0), (6.35, 2.4))
+    bx0, by0, bx1, by1 = -1.2, -7.62 - 1.1, 12.7 + 1.2, 1.1
     out += [_fp_rect(bx0, by0, bx1, by1, 'F.Fab', 0.1), _fp_rect(bx0 - 0.11, by0 - 0.11, bx1 + 0.11, by1 + 0.11, 'F.SilkS', 0.12),
             _fp_rect(bx0 - 0.1, by0 - 0.1, bx1 + 0.1, by1 + 0.1, 'F.CrtYd', 0.05)]
     for k in range(6):
-        out.append(_fp_pad(1 + k, k * 2.54, 0, 1.7, 1.0, square=(k == 0)))        # HV の列 (下)
-        out.append(_fp_pad(12 - k, k * 2.54, -10.16, 1.7, 1.0))                    # LV の列 (上)
-    _fp_write(FP_LCNV4, out)
+        out.append(_fp_pad(1 + k, k * 2.54, 0, 1.7, 1.0, square=(k == 0)))        # A の列 (VA A1-A4 OE)
+        out.append(_fp_pad(12 - k, k * 2.54, -7.62, 1.7, 1.0))                     # B の列 (VB B1-B4 GND)
+    _fp_write(FP_TXS, out)
+
+FP_DROK = 'DROK_Buck_Mini_1x05'
+def make_drok_footprint():
+    """DROK 降圧コンバーター (19.5 x 14 mm、5 ピン 2.54 mm: 1 EN, 2 IN+, 3 IN-, 4 OUT-, 5 OUT+) を
+    1x5 のピンヘッダで立てて付ける。モジュールの基板はピンの列の上に立ち、部品 (インダクタなど) は -y 側 (奥) に出る"""
+    out = _fp_head(FP_DROK, 'DROK mini buck converter module (19.5 x 14 mm, 4.5-20V in, 3A) standing on a 1x5 2.54 mm pin header. '
+                   'Pins 1 EN, 2 IN+, 3 IN-, 4 OUT-, 5 OUT+. Components face -y.', 'buck converter DROK module',
+                   (5.08, -6.6), (5.08, 2.6))
+    out += [_fp_rect(-1.92, -5.3, 12.08, 0.8, 'F.Fab', 0.1), _fp_rect(-2.03, -5.41, 12.19, 1.0, 'F.SilkS', 0.12),
+            _fp_rect(-2.2, -5.6, 12.4, 1.4, 'F.CrtYd', 0.05)]
+    for k in range(5):
+        out.append(_fp_pad(1 + k, k * 2.54, 0, 1.7, 1.0, square=(k == 0)))
+    _fp_write(FP_DROK, out)
 
 FP_GROVE = 'Grove_4P_2.0mm_Horizontal'
 def make_grove_footprint():
@@ -269,7 +282,7 @@ def write_project():
     base.update({'name': 'Default', 'clearance': CLEAR, 'track_width': TRACK, 'via_diameter': VIA, 'via_drill': VIA_DRILL})
     power = dict(base); power.update({'name': 'Power', 'track_width': POWER_TRACK})
     pro['net_settings']['classes'] = [base, power]
-    pro['net_settings']['netclass_patterns'] = [{'netclass': 'Power', 'pattern': '+5V'}, {'netclass': 'Power', 'pattern': '+3V3'}, {'netclass': 'Power', 'pattern': 'GND'}]
+    pro['net_settings']['netclass_patterns'] = [{'netclass': 'Power', 'pattern': '+5V'}, {'netclass': 'Power', 'pattern': 'GND'}]   # +3V3 (SD だけ、100 mA 程度) は 0.3 mm
     pro['meta']['filename'] = NAME + '.kicad_pro'
     with open(PRO, 'w') as f: json.dump(pro, f, indent=2); f.write('\n')
     os.remove(PCB)
@@ -281,7 +294,7 @@ def write_project():
 #   DIP を 90 度: 1 番ピンが左下、1-14 番が下の列を右へ。270 度: 1 番ピンが右上、1-14 番が上の列を左へ。
 #   ボックスヘッダを 270 度: 1 番ピンが右端、奇数ピンが上の列、偶数ピンが下の列。
 # 避ける場所: DC ジャックの上 (x < 13.5, y < 13.5)、ICSP の上 (61.5 < x < 68.58, 22 < y < 34)、取り付け穴の周り
-# x > 68.58 は Arduino の外 (広げた部分): Grove・SD 用レベル変換 (U4)・SD のヘッダ (J2)・3.3 V (U5) を置く
+# x > 68.58 は Arduino の外 (広げた部分): Grove・SD 用レベル変換 (U4)・SD の XH (J2)・3.3 V (U5、DROK 降圧コンバーター) を置く
 LAYOUT = {
     'A1': (0, 0, 0),
     'J1': (7.62, 26.67, 90),       # カード用 40 ピンのメスソケット。1 番 (F2) が左上、2 番 (F1) が左下、キーは奥 (U1 側)
@@ -289,11 +302,9 @@ LAYOUT = {
     'U2': (58.42, 15.24, 270),     # MCP23S17 ch7 (データ・制御)。1 番ピンが右上 (VDD / VSS が J1 側の列)
     'U3': (5.08, 36.83, 90),       # 23LC512
     'J2': (83.4, 43.64, 180),      # SD (SPI) 用 XH 7 ピン L 型。口を上の端に向ける。1 番が右端。
-                                   # 左から 5V MISO MOSI GND 3V3 SCK CS(D7): U4 の LV の列 (LV1 LV2 GND LV LV3 LV4) の真上に並べ、5V は空きのある左端
-    'U4': (71.32, 28.45, 0),       # 秋月 113837 (ピン名が上)。1 番 HV1 が左下。上の列 = LV (3.3 V)、下の列 = HV (5 V)
-    'U5': (70.87, 20.6, 0),        # MCP1700-3302E/TO (左から GND, VIN, VOUT)
-    'C5': (78.74, 17.0, 0),        # U5 の入力 1u
-    'C6': (78.74, 23.5, 0),        # U5 の出力 1u
+                                   # 左から 5V GND CS(D7) SCK MOSI MISO 3V3: U4 の A の列 (OE A4 A3 A2 A1 VA) の真上に並べ、5V は空きのある左端
+    'U4': (83.6, 39.37, 180),      # 秋月 129507 (ピン名が上、180 度)。1 番 VA が右上。上の列 = A (3.3 V、OE A4 A3 A2 A1 VA)、下の列 = B (5 V)
+    'U5': (71.12, 20.3, 0),        # DROK 降圧コンバーター (3.3 V)。1x5 ヘッダで立てる。左から EN IN+ IN- OUT- OUT+、部品は奥向き
     'J4': (BOARD_W - 4.9, 8.0, 270),   # Grove (I2C、5 V)。口を右の端に向ける
     'J3': (65.41, 20.32, 0),       # LCD (1 番 GND が上)
     'R1': (13.97, 17.78, 0),       # BATT-DET のプルダウン
@@ -380,14 +391,13 @@ def finish_text(board):
     ref_at('U1', 34.29, 40.64); ref_at('U2', 41.91, 11.43); ref_at('U3', 8.89, 40.64)
     ref_at('A1', 2.5, 51.3, 0.8)
     ref_at('J1', 62.6, 30.6); ref_at('J2', 61.6, 48.6, 0.8); ref_at('J3', 65.41, 10.5)
-    ref_at('U4', 70.6, 25.7, 0.8); ref_at('U5', 78.3, 20.25, 0.8); ref_at('J4', 73.5, 11.4, 0.8)
-    ref_at('C5', 85.45, 17.0, 0.8); ref_at('C6', 85.45, 23.5, 0.8)
+    ref_at('U4', 70.6, 28.2, 0.8); ref_at('U5', 84.6, 21.6, 0.8); ref_at('J4', 73.5, 11.4, 0.8)
     ref_at('C3', 3.2, 47.7); ref_at('C4', 18.0, 13.9); ref_at('R1', 17.78, 17.78, 0.8)
     for ref in ('C1', 'C2'):        # パスコンの番号は左のパッドのさらに左
         pads = [to_real(p.GetPosition()) for p in board.FindFootprintByReference(ref).Pads()]
         x, y = min(pads)
         ref_at(ref, x - 1.9, y)
-    for ref in ('J1', 'J2', 'J3', 'J4', 'R1', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'U4', 'U5'):
+    for ref in ('J1', 'J2', 'J3', 'J4', 'R1', 'C1', 'C2', 'C3', 'C4', 'U4', 'U5'):
         board.FindFootprintByReference(ref).Value().SetVisible(False)
     # 中身の説明 (IC の中)
     silk('MCP23S17 ch6 ADDR', 34.29, 39.0, 0.8)
@@ -397,15 +407,18 @@ def finish_text(board):
     # SD (J2、XH): 表は J2 の左に名前、裏に各ピンの名前 (J2 の本体で表には書く場所が無い)
     silk('SD  CS=D7', 61.6, 47.1, 0.8)
     jx = LAYOUT['J2'][0]
-    for i, s in enumerate(['CS=D7', 'SCK', '3V3', 'GND', 'MOSI', 'MISO', '5V']):   # 1 番 (右端) から左へ
+    for i, s in enumerate(['3V3', 'MISO', 'MOSI', 'SCK', 'CS=D7', 'GND', '5V']):   # 1 番 (右端) から左へ
         silk(s, jx - 2.5 * i, 47.6, 0.8, pcbnew.B_SilkS, angle=90)
-    # U4: 2 列の間にピン名を縦書きで
-    x0 = LAYOUT['U4'][0]; yh = LAYOUT['U4'][1]
-    for i, (lv, hv) in enumerate([('LV1', 'HV1'), ('LV2', 'HV2'), ('GND', 'GND'), ('LV', 'HV'), ('LV3', 'HV3'), ('LV4', 'HV4')]):
-        silk(lv, x0 + 2.54 * i, yh + 7.51, 0.8, angle=90)
-        silk(hv, x0 + 2.54 * i, yh + 2.61, 0.8, angle=90)
-    silk('113837 names up', 79.5, 25.7, 0.8)
-    silk('3V3', 81.2, 20.25, 0.8)
+    # U4: 2 列の間にピン名を縦書きで (180 度なので左端が OE / GND)
+    xa = LAYOUT['U4'][0] - 12.7; ya = LAYOUT['U4'][1]
+    for i, (a, b) in enumerate([('OE', 'GND'), ('A4', 'B4'), ('A3', 'B3'), ('A2', 'B2'), ('A1', 'B1'), ('VA', 'VB')]):
+        silk(a, xa + 2.54 * i, ya - 2.45, 0.8, angle=90)
+        silk(b, xa + 2.54 * i, ya - 5.45, 0.8, angle=90)
+    silk('129507 OE=D8', 79.6, 28.2, 0.8)
+    ux = LAYOUT['U5'][0]
+    for i, s in enumerate(['EN', 'IN+', 'IN-', 'OUT-', 'OUT+']):
+        silk(s, ux + 2.54 * i, 17.3, 0.8, angle=90)
+    silk('3V3', 84.6, 20.1, 0.8)
     silk('GROVE', 73.5, 9.6, 0.8)
     silk('I2C 5V', 73.5, 8.1, 0.8)
     for i, s in enumerate(['GND', '5V', 'SDA', 'SCL']):
@@ -455,8 +468,24 @@ def gnd_zones(board, nets):
 # ---------------------------------------------------------------------------------------------
 # 5. 自動配線 (Freerouting) とその結果の取り込み
 # ---------------------------------------------------------------------------------------------
+def edge_keepout(board, w=0.3):
+    """基板の端に沿って幅 w の配線・ビア禁止の帯を置く (Freerouting が端との間隔 0.5 mm を守るように)。
+    帯の内側にクリアランス 0.25 mm が加わるので、配線もビアも端から 0.5 mm 以上離れる"""
+    import pcbnew
+    ls = pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu)
+    for (x0, y0, x1, y1) in ((0, 0, BOARD_W, w), (0, BOARD_H - w, BOARD_W, BOARD_H),
+                             (0, 0, w, BOARD_H), (BOARD_W - w, 0, BOARD_W, BOARD_H)):
+        z = pcbnew.ZONE(board)
+        z.SetIsRuleArea(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True)
+        z.SetDoNotAllowCopperPour(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+        z.SetLayerSet(ls)
+        ol = z.Outline(); ol.NewOutline()
+        for (x, y) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)): ol.Append(P(x, y))
+        board.Add(z)
+
 def autoroute(board, passes=60):
     import pcbnew, tempfile
+    if not any(z.GetIsRuleArea() for z in board.Zones()): edge_keepout(board)
     work = tempfile.mkdtemp(prefix='fsu_route_')    # Freerouting はログなどを作業フォルダに作るので別の場所で動かす
     dsn = os.path.join(work, NAME + '.dsn'); ses = os.path.join(work, NAME + '.ses')
     assert pcbnew.ExportSpecctraDSN(board, dsn), 'DSN export failed'
@@ -646,8 +675,9 @@ def main():
         return
     make_arduino_footprint()
     make_socket_footprint()
-    make_lcnv4_footprint()
+    make_txs_footprint()
     make_grove_footprint()
+    make_drok_footprint()
     comps, pinnet = read_netlist()
     write_project()
     # Freerouting は実行ごとに結果が少し変わり、まれに 1 本残すことがあるので、全部つながるまでやり直す

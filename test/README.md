@@ -57,7 +57,7 @@ test/realhdr/       本物のライブラリのヘッダで型チェックする
 
 環境変数 `FSU_SIM_TRACE=1` を付けると、MCP23S17 のレジスタアクセスを 1 回ずつ標準エラーに出します（`docs/hardware.md` §8 の表はこれで記録）。
 
-制御チャンネル（fd 3 にコマンド、fd 4 に応答）で、SD の抜き差し（`sd remove` / `sd insert` / `sd swap`）、最後の `SD.begin()` の SPI の設定（`sd spi` → `sck=1000000 opt=0`）、カードの中身の読み書き（`card load` / `card dump` / `poke`）、カードの抜き差し（`cardpresent 0` / `cardpresent 1`）、電池電圧の変更（`batt 900`）、読み値を 1 回化けさせる（`glitch`）、PC からのバイトの注入（`inject 21` = `!`）、LCD の取り出し（`lcd` / `snap`）、決まった出力行が出たときに操作する（`trigger P>=16384 => sd remove`）などができます。
+制御チャンネル（fd 3 にコマンド、fd 4 に応答）で、SD の抜き差し（`sd remove` / `sd insert` / `sd swap`）、最後の `SD.begin()` の SPI の設定（`sd spi` → `sck=4000000 opt=0 oe=1`。oe はレベル変換の OE = D8。Low なら SD は見えない）、カードの中身の読み書き（`card load` / `card dump` / `poke`）、カードの抜き差し（`cardpresent 0` / `cardpresent 1`）、電池電圧の変更（`batt 900`）、読み値を 1 回化けさせる（`glitch`）、PC からのバイトの注入（`inject 21` = `!`）、LCD の取り出し（`lcd` / `snap`）、決まった出力行が出たときに操作する（`trigger P>=16384 => sd remove`）などができます。
 
 ## 限界
 

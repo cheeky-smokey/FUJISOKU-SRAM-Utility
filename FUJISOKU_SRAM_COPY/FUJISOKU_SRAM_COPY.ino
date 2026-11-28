@@ -64,6 +64,9 @@ void setup() {
   digitalWrite(PIN_CS_SPI_SRAM, HIGH);
   digitalWrite(PIN_CS_MCP, HIGH);
   pinMode(PIN_MCP_INT, INPUT);
+  // SD 用レベル変換 (TXS0104E) の OE は、電源が安定するまで Low (モジュールの 10 kΩ でもプルダウンされている)
+  pinMode(PIN_SD_OE, OUTPUT);
+  digitalWrite(PIN_SD_OE, LOW);
   SPI.begin();
 
   // MCP23S17 をリセットする (/RESET を 1 ms Low)
@@ -83,6 +86,8 @@ void setup() {
   card_begin();  // カードの有無と電池電圧
 
 #if USE_SD
+  digitalWrite(PIN_SD_OE, HIGH);  // 電源は安定している (ここまでに数十 ms 以上たっている): レベル変換を通す
+  delay(1);
   // SD カードが無くても止まらない (無ければ SD:NONE と表示するだけ)
   ui_splash_status("Checking SD...");
   sd_mount();

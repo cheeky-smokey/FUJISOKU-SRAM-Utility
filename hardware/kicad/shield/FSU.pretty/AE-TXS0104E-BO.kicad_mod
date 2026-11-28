@@ -1,20 +1,20 @@
-(footprint "AE-LCNV4-MOSFET"
+(footprint "AE-TXS0104E-BO"
   (version 20221018)
   (generator pcbnew)
   (layer "F.Cu")
-  (descr "Akizuki 113837 AE-LCNV4-MOSFET 4-bit bidirectional level converter module (BSS138), 2x6 pins 2.54 mm, rows 10.16 mm apart, board 17 x 14 mm. Pin names facing up, LV row on top: HV row HV1 HV2 GND HV HV3 HV4 (1-6, left to right), LV row LV1 LV2 GND LV LV3 LV4 (12-7).")
-  (tags "level shifter BSS138 module")
+  (descr "Akizuki 129507 AE-TXS0104E-BO (TI TXS0104E) 4-bit bidirectional level translator module, DIP12 (2.54 mm, rows 7.62 mm), board about 15 x 10 mm. Names up, A row at the bottom: 1 VA 2 A1 3 A2 4 A3 5 A4 6 OE (left to right), 12 VB 11 B1 10 B2 9 B3 8 B4 7 GND (top row).")
+  (tags "level translator TXS0104E module")
   (attr through_hole)
   (fp_text reference "REF**"
-    (at 6.35 -13.4)
+    (at 6.35 -10)
     (layer "F.SilkS")
     (effects
       (font
         (size 1 1)
         (thickness 0.15)))
     (tstamp "af8c2d6b-499b-5f7f-aff2-9da3305a14ed"))
-  (fp_text value "AE-LCNV4-MOSFET"
-    (at 6.35 3.2)
+  (fp_text value "AE-TXS0104E-BO"
+    (at 6.35 2.4)
     (layer "F.Fab")
     (effects
       (font
@@ -22,8 +22,8 @@
         (thickness 0.15)))
     (tstamp "51c943ea-9f39-5abb-a435-0639b6a11627"))
   (fp_rect
-    (start -2.15 -12.08)
-    (end 14.85 1.92)
+    (start -1.2 -8.72)
+    (end 13.9 1.1)
     (stroke
       (width 0.1)
       (type solid))
@@ -31,8 +31,8 @@
     (layer "F.Fab")
     (tstamp "07e5a11e-8683-55ff-90d2-e38913171b1f"))
   (fp_rect
-    (start -2.26 -12.19)
-    (end 14.96 2.03)
+    (start -1.31 -8.83)
+    (end 14.01 1.21)
     (stroke
       (width 0.12)
       (type solid))
@@ -40,8 +40,8 @@
     (layer "F.SilkS")
     (tstamp "157c3d13-08d0-5314-85e0-880af2d87351"))
   (fp_rect
-    (start -2.25 -12.18)
-    (end 14.95 2.02)
+    (start -1.3 -8.82)
+    (end 14 1.2)
     (stroke
       (width 0.05)
       (type solid))
@@ -55,7 +55,7 @@
     (layers "*.Cu" "*.Mask")
     (tstamp "7360553e-a92b-5881-b8cc-04ec527ecfba"))
   (pad "12" thru_hole circle
-    (at 0 -10.16)
+    (at 0 -7.62)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")
@@ -67,7 +67,7 @@
     (layers "*.Cu" "*.Mask")
     (tstamp "4824aa58-719a-5faf-b44f-7c130af5cf82"))
   (pad "11" thru_hole circle
-    (at 2.54 -10.16)
+    (at 2.54 -7.62)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")
@@ -79,7 +79,7 @@
     (layers "*.Cu" "*.Mask")
     (tstamp "7661001e-c4e9-52e8-bdd7-b9b4305a9065"))
   (pad "10" thru_hole circle
-    (at 5.08 -10.16)
+    (at 5.08 -7.62)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")
@@ -91,7 +91,7 @@
     (layers "*.Cu" "*.Mask")
     (tstamp "0c627cfa-ff4d-5062-978a-acd5df92687e"))
   (pad "9" thru_hole circle
-    (at 7.62 -10.16)
+    (at 7.62 -7.62)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")
@@ -103,7 +103,7 @@
     (layers "*.Cu" "*.Mask")
     (tstamp "9272e7dd-92ff-51ce-902c-9d93d14bc686"))
   (pad "8" thru_hole circle
-    (at 10.16 -10.16)
+    (at 10.16 -7.62)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")
@@ -115,7 +115,7 @@
     (layers "*.Cu" "*.Mask")
     (tstamp "a0629ff4-30e9-584a-8670-eb5304fd319b"))
   (pad "7" thru_hole circle
-    (at 12.7 -10.16)
+    (at 12.7 -7.62)
     (size 1.7 1.7)
     (drill 1)
     (layers "*.Cu" "*.Mask")

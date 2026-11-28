@@ -224,8 +224,8 @@ test('sd コマンド: 名前付き保存・一覧・書き込み後の照合・
   assert.match((await fw.cmd('sd verify f bad')).last, /^NG .*BADSIZE|^NG/);
   assert.match((await fw.cmd('sd load f nothing')).last, /^ERR NOFILE/);
   assert.match((await fw.cmd('sd load f bad/name')).last, /^ERR ARG/);
-  // SD はレベル変換 (BSS138) の先: SD.begin() は SPI を共用 (SHARED_SPI) し、クロックを 1 MHz に抑える
-  assert.equal(await fw.ctl('sd spi'), 'sck=1000000 opt=0');
+  // SD はレベル変換 (TXS0104E) の先: OE (D8) を High にし、SD.begin() は SPI を共用 (SHARED_SPI)、クロックは 4 MHz
+  assert.equal(await fw.ctl('sd spi'), 'sck=4000000 opt=0 oe=1');
   await fw.close();
 });
 

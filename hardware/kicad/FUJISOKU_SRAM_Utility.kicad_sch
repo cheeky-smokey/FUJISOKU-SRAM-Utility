@@ -1474,7 +1474,7 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
-    (symbol "FSU:AE-LCNV4-MOSFET"
+    (symbol "FSU:AE-TXS0104E-BO"
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -1482,27 +1482,27 @@
         (effects
           (font
             (size 1.27 1.27))))
-      (property "Value" "AE-LCNV4-MOSFET"
+      (property "Value" "AE-TXS0104E-BO"
         (at 0 -12.7 0)
         (effects
           (font
             (size 1.27 1.27))))
-      (property "Footprint" "FSU:AE-LCNV4-MOSFET"
+      (property "Footprint" "FSU:AE-TXS0104E-BO"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (property "Datasheet" "https://akizukidenshi.com/catalog/g/g113837/"
+      (property "Datasheet" "https://akizukidenshi.com/catalog/g/g129507/"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (property "ki_description" "4-bit bidirectional logic level converter module, BSS138 (Akizuki 113837)"
+      (property "ki_description" "4-bit bidirectional level translator module TXS0104E (Akizuki 129507)"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (symbol "AE-LCNV4-MOSFET_0_1"
+      (symbol "AE-TXS0104E-BO_0_1"
         (rectangle
           (start -10.16 10.16)
           (end 10.16 -10.16)
@@ -1511,33 +1511,77 @@
             (type default))
           (fill
             (type background))))
-      (symbol "AE-LCNV4-MOSFET_1_1"
-        (pin power_in line
-          (at -12.7 -7.62 0)
-          (length 2.54)
-          (name "GND"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "10"
-            (effects
-              (font
-                (size 1.27 1.27)))))
+      (symbol "AE-TXS0104E-BO_1_1"
         (pin power_in line
           (at -12.7 7.62 0)
           (length 2.54)
-          (name "LV"
+          (name "VA"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "9"
+          (number "1"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin bidirectional line
           (at -12.7 5.08 0)
           (length 2.54)
-          (name "LV1"
+          (name "A1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -12.7 2.54 0)
+          (length 2.54)
+          (name "A2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -12.7 0 0)
+          (length 2.54)
+          (name "A3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -12.7 -2.54 0)
+          (length 2.54)
+          (name "A4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -12.7 -7.62 0)
+          (length 2.54)
+          (name "OE"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 12.7 7.62 180)
+          (length 2.54)
+          (name "VB"
             (effects
               (font
                 (size 1.27 1.27))))
@@ -1546,9 +1590,9 @@
               (font
                 (size 1.27 1.27)))))
         (pin bidirectional line
-          (at -12.7 2.54 0)
+          (at 12.7 5.08 180)
           (length 2.54)
-          (name "LV2"
+          (name "B1"
             (effects
               (font
                 (size 1.27 1.27))))
@@ -1557,24 +1601,35 @@
               (font
                 (size 1.27 1.27)))))
         (pin bidirectional line
-          (at -12.7 0 0)
+          (at 12.7 2.54 180)
           (length 2.54)
-          (name "LV3"
+          (name "B2"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "8"
+          (number "10"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin bidirectional line
-          (at -12.7 -2.54 0)
+          (at 12.7 0 180)
           (length 2.54)
-          (name "LV4"
+          (name "B3"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "7"
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 12.7 -2.54 180)
+          (length 2.54)
+          (name "B4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -1585,107 +1640,52 @@
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin power_in line
-          (at 12.7 7.62 180)
-          (length 2.54)
-          (name "HV"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "4"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin bidirectional line
-          (at 12.7 5.08 180)
-          (length 2.54)
-          (name "HV1"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin bidirectional line
-          (at 12.7 2.54 180)
-          (length 2.54)
-          (name "HV2"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin bidirectional line
-          (at 12.7 0 180)
-          (length 2.54)
-          (name "HV3"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "5"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin bidirectional line
-          (at 12.7 -2.54 180)
-          (length 2.54)
-          (name "HV4"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "6"
+          (number "7"
             (effects
               (font
                 (size 1.27 1.27)))))))
-    (symbol "FSU:MCP1700-3302E_TO"
+    (symbol "FSU:DROK_Buck_Mini"
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
-        (at 0 7.62 0)
+        (at 0 8.89 0)
         (effects
           (font
             (size 1.27 1.27))))
-      (property "Value" "MCP1700-3302E/TO"
-        (at 0 -10.16 0)
+      (property "Value" "DROK buck converter 3.3V"
+        (at 0 -8.89 0)
         (effects
           (font
             (size 1.27 1.27))))
-      (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
+      (property "Footprint" "FSU:DROK_Buck_Mini_1x05"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf"
+      (property "Datasheet" "https://www.droking.com/10pcs-dc-buck-converter-5v-voltage-regulator"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (property "ki_description" "250 mA 3.3 V low dropout regulator, TO-92"
+      (property "ki_description" "DROK mini buck converter module 4.5-20V in, fixed 3.3V out (pad A cut, 3.3V pad bridged), 3A"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (symbol "MCP1700-3302E_TO_0_1"
+      (symbol "DROK_Buck_Mini_0_1"
         (rectangle
-          (start -7.62 5.08)
-          (end 7.62 -5.08)
+          (start -7.62 6.35)
+          (end 7.62 -6.35)
           (stroke
             (width 0.254)
             (type default))
           (fill
             (type background))))
-      (symbol "MCP1700-3302E_TO_1_1"
-        (pin power_in line
-          (at 0 -7.62 90)
+      (symbol "DROK_Buck_Mini_1_1"
+        (pin input line
+          (at -10.16 5.08 0)
           (length 2.54)
-          (name "GND"
+          (name "EN"
             (effects
               (font
                 (size 1.27 1.27))))
@@ -1696,7 +1696,7 @@
         (pin power_in line
           (at -10.16 0 0)
           (length 2.54)
-          (name "VIN"
+          (name "IN+"
             (effects
               (font
                 (size 1.27 1.27))))
@@ -1704,14 +1704,36 @@
             (effects
               (font
                 (size 1.27 1.27)))))
-        (pin power_out line
-          (at 10.16 0 180)
+        (pin power_in line
+          (at -10.16 -5.08 0)
           (length 2.54)
-          (name "VOUT"
+          (name "IN-"
             (effects
               (font
                 (size 1.27 1.27))))
           (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 10.16 -5.08 180)
+          (length 2.54)
+          (name "OUT-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_out line
+          (at 10.16 0 180)
+          (length 2.54)
+          (name "OUT+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
             (effects
               (font
                 (size 1.27 1.27)))))))
@@ -2933,14 +2955,14 @@
     (uuid "616c727e-730c-56ca-b403-6c47c98f6171"))
   (wire
     (pts
-      (xy 57.3 107.7)
-      (xy 54.76 107.7))
+      (xy 57.3 100.08)
+      (xy 54.76 100.08))
     (stroke
       (width 0)
       (type default))
     (uuid "302e0fb2-c6d1-5c0d-902e-ab14d4e55ea0"))
-  (label "MOSI"
-    (at 54.76 107.7 180)
+  (label "SD_OE"
+    (at 54.76 100.08 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -2948,14 +2970,14 @@
     (uuid "4615c03f-b98f-57fb-b263-d8e311357f23"))
   (wire
     (pts
-      (xy 57.3 110.24)
-      (xy 54.76 110.24))
+      (xy 57.3 107.7)
+      (xy 54.76 107.7))
     (stroke
       (width 0)
       (type default))
     (uuid "bdd2a397-605d-5d50-b703-f3966d9e8a5d"))
-  (label "MISO"
-    (at 54.76 110.24 180)
+  (label "MOSI"
+    (at 54.76 107.7 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -2963,14 +2985,14 @@
     (uuid "dfea185a-1f53-5981-9fbd-4acaa72cbf2c"))
   (wire
     (pts
-      (xy 57.3 112.78)
-      (xy 54.76 112.78))
+      (xy 57.3 110.24)
+      (xy 54.76 110.24))
     (stroke
       (width 0)
       (type default))
     (uuid "773d5546-c205-5531-a169-c4098015428b"))
-  (label "SCK"
-    (at 54.76 112.78 180)
+  (label "MISO"
+    (at 54.76 110.24 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -2978,29 +3000,29 @@
     (uuid "ec15cb0e-9ee9-586d-b0dd-bda8fbcf6478"))
   (wire
     (pts
+      (xy 57.3 112.78)
+      (xy 54.76 112.78))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a6c33dc7-aba1-57af-95ae-1444df876f22"))
+  (label "SCK"
+    (at 54.76 112.78 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "d60fdaeb-7184-57eb-9fd6-3e5970438d40"))
+  (wire
+    (pts
       (xy 82.7 100.08)
       (xy 85.24 100.08))
     (stroke
       (width 0)
       (type default))
-    (uuid "a6c33dc7-aba1-57af-95ae-1444df876f22"))
+    (uuid "3e99ffa4-e582-5d6d-8d5f-f8d6937fcb4f"))
   (label "BATT_DET"
     (at 85.24 100.08 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "d60fdaeb-7184-57eb-9fd6-3e5970438d40"))
-  (wire
-    (pts
-      (xy 82.7 105.16)
-      (xy 85.24 105.16))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "3e99ffa4-e582-5d6d-8d5f-f8d6937fcb4f"))
-  (label "SDA"
-    (at 85.24 105.16 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3008,14 +3030,14 @@
     (uuid "1414f4b5-cd52-5eae-9ac1-3b250f6c45ec"))
   (wire
     (pts
-      (xy 82.7 107.7)
-      (xy 85.24 107.7))
+      (xy 82.7 105.16)
+      (xy 85.24 105.16))
     (stroke
       (width 0)
       (type default))
     (uuid "452effae-cfa1-5151-acee-1f19d409b94f"))
-  (label "SCL"
-    (at 85.24 107.7 0)
+  (label "SDA"
+    (at 85.24 105.16 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3023,12 +3045,27 @@
     (uuid "29b350c0-6641-5b45-b4ae-80759be5080b"))
   (wire
     (pts
+      (xy 82.7 107.7)
+      (xy 85.24 107.7))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "85eb0a24-928d-5110-b44d-1f2a699751f3"))
+  (label "SCL"
+    (at 85.24 107.7 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "6127d469-7c2c-5ab9-ba8c-432c1678af5d"))
+  (wire
+    (pts
       (xy 75.08 69.6)
       (xy 75.08 67.06))
     (stroke
       (width 0)
       (type default))
-    (uuid "85eb0a24-928d-5110-b44d-1f2a699751f3"))
+    (uuid "ad96b59d-176c-5cd9-90c8-6b0f5389c1a9"))
   (symbol
     (lib_id "power:+5V")
     (at 75.08 67.06 0)
@@ -3036,7 +3073,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "a2906fe9-ba5d-5bfd-b107-300d7865929c")
+    (uuid "076ec85b-0882-5bca-9f10-c642df056b26")
     (property "Reference" "#PWR001"
       (at 75.08 67.06 0)
       (effects
@@ -3058,7 +3095,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "a6e4ede0-dca2-519a-9308-d8b6ba3b6e62"))
+      (uuid "d21dd715-f3c2-507f-8eae-a532790e8e81"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3066,70 +3103,74 @@
           (unit 1)))))
   (no_connect
     (at 82.7 84.84)
-    (uuid "e016dcbd-bf72-5b8f-9fd8-3f0b35d992c2"))
-  (no_connect
-    (at 82.7 79.76)
-    (uuid "0b62e9e5-c2e9-5c05-8dc9-090a12d10e21"))
-  (no_connect
-    (at 72.54 69.6)
     (uuid "c8a09a27-e88f-5c93-9c81-76d30771a34a"))
   (no_connect
-    (at 67.46 69.6)
+    (at 82.7 79.76)
     (uuid "213b01b4-4fe4-5140-a24d-0dfd0a1f34ac"))
   (no_connect
-    (at 82.7 95)
+    (at 72.54 69.6)
     (uuid "4d7b110d-a248-57d1-a880-aa35534a6ac3"))
   (no_connect
-    (at 82.7 97.54)
+    (at 67.46 69.6)
     (uuid "466efc31-886d-54cc-8bc2-4050cf6407c3"))
   (no_connect
-    (at 82.7 102.62)
+    (at 82.7 95)
     (uuid "9fab20fe-cc0f-5532-bc7d-11e281aa10bd"))
   (no_connect
-    (at 57.3 79.76)
+    (at 82.7 97.54)
     (uuid "8ed7ddf3-ee81-5cbb-865c-86ab45e5785e"))
   (no_connect
-    (at 57.3 82.3)
+    (at 82.7 102.62)
     (uuid "7fec78e2-026d-57a0-9ab8-96b1a202db8e"))
   (no_connect
-    (at 57.3 100.08)
+    (at 57.3 79.76)
     (uuid "2c56f7a7-57e4-581e-8bbc-f41872b56233"))
   (no_connect
-    (at 57.3 102.62)
+    (at 57.3 82.3)
     (uuid "749d50ed-3e29-564c-a33d-65e538e3fed3"))
   (no_connect
-    (at 57.3 105.16)
+    (at 57.3 102.62)
     (uuid "dff0e2cc-b1fa-5210-9e05-032089575640"))
   (no_connect
-    (at 82.7 89.92)
+    (at 57.3 105.16)
     (uuid "4b94761c-a3bb-57e3-af80-8d50f2b22313"))
   (no_connect
-    (at 82.7 112.78)
+    (at 82.7 89.92)
     (uuid "6d9c7bad-713e-540c-af60-fd3e248d8e29"))
   (no_connect
-    (at 82.7 115.32)
+    (at 82.7 112.78)
     (uuid "1a506c9e-c90f-52b0-b569-b41223f00254"))
+  (no_connect
+    (at 82.7 115.32)
+    (uuid "722f66ca-550d-53eb-a5be-4913bbaa3837"))
   (text "D2 = /CARD DET (F37), INPUT_PULLUP, L = card in"
     (at 59.84 138.18 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "b7d1348f-dcc8-56fe-8d1d-72fdf8acdcf1"))
+    (uuid "b408cbc3-1d07-5173-8e02-6a5befd5f03f"))
   (text "A2 = BATT-DET (F2), analog in"
     (at 59.84 140.72 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "b408cbc3-1d07-5173-8e02-6a5befd5f03f"))
-  (text "D3, D8-D10, A0, A1, A3: not used"
+    (uuid "c843b565-11fb-5a27-a4e5-6a9284dd3d44"))
+  (text "D8 = OE of the SD level shifter (U4)"
     (at 59.84 143.26 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "c843b565-11fb-5a27-a4e5-6a9284dd3d44"))
+    (uuid "af0cdd48-71ac-5dc3-ad40-a0be001beb68"))
+  (text "D3, D9, D10, A0, A1, A3: not used"
+    (at 59.84 145.8 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "3456098d-7f92-543b-97c0-ff19aa6745db"))
   (wire
     (pts
       (xy 67.46 122.94)
@@ -3137,7 +3178,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "a3dfec42-2d59-579b-bdbd-bc1e76b24bea"))
+    (uuid "d66a6478-02e5-5cca-a3c0-5f284d24149b"))
   (wire
     (pts
       (xy 70 122.94)
@@ -3145,7 +3186,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "4c5b58ec-b7c8-5c4c-bb82-5b305a5ddbe6"))
+    (uuid "95a3d6c8-623f-57be-9055-339d29b880c7"))
   (wire
     (pts
       (xy 72.54 122.94)
@@ -3153,7 +3194,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "d66a6478-02e5-5cca-a3c0-5f284d24149b"))
+    (uuid "7bb2e6e7-d949-5478-a9ca-8b62a384c2da"))
   (wire
     (pts
       (xy 67.46 125.48)
@@ -3161,7 +3202,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "95a3d6c8-623f-57be-9055-339d29b880c7"))
+    (uuid "188145e4-0d2e-5f1f-be4d-8982eb39c799"))
   (wire
     (pts
       (xy 70 125.48)
@@ -3169,12 +3210,12 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "7bb2e6e7-d949-5478-a9ca-8b62a384c2da"))
+    (uuid "278c790c-7d85-5c5a-bd75-227541f56b66"))
   (junction
     (at 70 125.48)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid "c2b276f5-371d-553d-8d5b-8506178d58f4"))
+    (uuid "6231cf81-f6d1-5927-ad7b-5f8ef76ebf68"))
   (wire
     (pts
       (xy 70 125.48)
@@ -3182,7 +3223,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "278c790c-7d85-5c5a-bd75-227541f56b66"))
+    (uuid "1917006a-d471-5385-911e-de48449b748f"))
   (symbol
     (lib_id "power:GND")
     (at 70 128.02 0)
@@ -3190,7 +3231,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "574751a2-3ff6-538d-a1b8-38d6255bcbdf")
+    (uuid "30685281-c25d-5adb-910d-627fbb60de1c")
     (property "Reference" "#PWR002"
       (at 70 128.02 0)
       (effects
@@ -3212,7 +3253,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "50be5a1e-742a-5fec-947b-d6da9e1aca72"))
+      (uuid "50d556d0-969d-5b72-856f-d6cabd27929b"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3225,7 +3266,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "4ab29a73-33e6-558f-9fc7-9b33bc573bdd")
+    (uuid "a2d3d74e-cf03-576b-89a7-da1d2434c16e")
     (property "Reference" "U1"
       (at 167.3 55.87 0)
       (effects
@@ -3249,61 +3290,61 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "fbcb0638-207c-5608-86c4-fe9e74fc256c"))
+      (uuid "e2d3bcfd-3c2d-5404-82c0-91f8f3c0aab4"))
     (pin "2"
-      (uuid "67a40fca-1a8c-55f8-9d8e-278758541f42"))
+      (uuid "617a7d3b-5b75-5f1a-a5f5-4b88ffba00dd"))
     (pin "3"
-      (uuid "e39dcce5-e180-567a-99cc-562b06850188"))
+      (uuid "c8412cf0-dcf3-52a4-9f7f-904dc413dad8"))
     (pin "4"
-      (uuid "0d033280-904c-5e61-a0f3-df9cc8e33e51"))
+      (uuid "88dc11ac-5cc3-5491-bb29-19dc59af01db"))
     (pin "5"
-      (uuid "d48c907c-f0ec-5924-b109-37b522586f6c"))
+      (uuid "dbe51a54-2ee6-55b3-9ed5-f47bc7a65295"))
     (pin "6"
-      (uuid "c7fd6c79-7a56-5dcb-91d9-a6fa5704bc0f"))
+      (uuid "a592cbb8-e66e-52b8-934f-fcc6fd07ad4c"))
     (pin "7"
-      (uuid "23ffda17-10aa-5bed-b6e9-17f63d26d6ee"))
+      (uuid "0697ba26-d790-51e4-8843-6f89ad2dfdf4"))
     (pin "8"
-      (uuid "e7bda6ab-3765-5a9c-8c63-0645e39d6c15"))
+      (uuid "01c261d0-ac7a-5eee-bb0c-396557e9769a"))
     (pin "9"
-      (uuid "82af37b8-9370-5a6e-8992-1e9d6070c769"))
+      (uuid "642b4200-e15b-5207-a4c9-81dff40ad959"))
     (pin "10"
-      (uuid "f1d611c3-7b28-5eba-af4b-f5aaf7f69558"))
+      (uuid "b6a23cbf-ea40-59bb-baf8-bc01972b80b6"))
     (pin "11"
-      (uuid "f3793272-07a5-5d42-be0f-f05319608975"))
+      (uuid "f3469337-4aea-51ba-ab18-bebdf0dfdda6"))
     (pin "12"
-      (uuid "a4d6ffb1-8ac4-5be6-8feb-edded2da0a17"))
+      (uuid "9ad58337-4e78-5de9-8f67-1f6cab2d2c43"))
     (pin "13"
-      (uuid "1a7d5be2-0ee3-520d-bac6-3dfcfa80622b"))
+      (uuid "9755cc1a-ef31-57f8-ad43-f900dcd95ecb"))
     (pin "14"
-      (uuid "03c92af0-a91c-5d4a-8a57-0fa67d7afa2c"))
+      (uuid "b16b8982-96f1-5962-8197-1136c1ca6ede"))
     (pin "15"
-      (uuid "50a2ae3a-89d2-52b7-991b-c6c6d7646494"))
+      (uuid "f33e6f8e-49ca-5f5a-81fb-f14a0bfec722"))
     (pin "16"
-      (uuid "a111603e-8fa4-5505-b5b3-b8ad3647df7f"))
+      (uuid "600aa2aa-52a1-550c-8c51-0473386fb810"))
     (pin "17"
-      (uuid "0d7360aa-037e-551f-a43e-551f83fb2583"))
+      (uuid "fef2362b-7528-5f74-97f0-6e07f1bf941c"))
     (pin "18"
-      (uuid "283e7712-83da-5754-ae83-b1e94a569b45"))
+      (uuid "2b6315ba-07ea-5986-bbd4-45dd824ffd7d"))
     (pin "19"
-      (uuid "2eb77e8d-2f8e-5594-8c80-383b37981f2c"))
+      (uuid "c80b9555-75b0-5505-b771-78dabcfa86f4"))
     (pin "20"
-      (uuid "f09b6a1f-2b6d-59df-a244-2dab1ab95012"))
+      (uuid "3ed32df0-ffa3-5ae5-861d-1b703641c7f2"))
     (pin "21"
-      (uuid "4fad3e58-af8f-540b-a5f6-459a2c7190a9"))
+      (uuid "9405c588-56e0-53ff-a683-6ca9854960a4"))
     (pin "22"
-      (uuid "ce257786-725f-5233-a8df-6cddd7536919"))
+      (uuid "836886cd-eafc-5987-a8d1-bdb121d4676c"))
     (pin "23"
-      (uuid "5f0395ba-e3ad-5bbd-a28d-0dbfc018b6a1"))
+      (uuid "8708af2d-2982-5610-baf6-f9e105e2c4a6"))
     (pin "24"
-      (uuid "d0b47b38-325a-5a1c-a14f-74312cbf82ea"))
+      (uuid "5a6b7f8b-bcfa-5d2c-a7c8-110598de1303"))
     (pin "25"
-      (uuid "8f03e031-0822-5dd3-b079-d3c1bb4ebcd3"))
+      (uuid "aa8e6874-dfdc-5a8c-8792-1f5496182da4"))
     (pin "26"
-      (uuid "803dbc97-077a-5b6a-ae88-639932cbf53f"))
+      (uuid "996eec80-4fa9-51f9-bef5-cc2779c13f75"))
     (pin "27"
-      (uuid "34daeace-3ccc-588c-aae9-76e568cd5c96"))
+      (uuid "8197fd47-326c-50e7-a168-be41d81de8f4"))
     (pin "28"
-      (uuid "4887be2f-e09a-5ed0-92dc-b4714f876b69"))
+      (uuid "7784629e-86a4-5d5e-a743-ba46629ae21b"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3316,7 +3357,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "f332be86-a30b-566a-aca7-219e77f23e34"))
+    (uuid "72650e6e-63cb-53a5-a510-4a9ae27ac3df"))
   (symbol
     (lib_id "power:+5V")
     (at 180 49.52 0)
@@ -3324,7 +3365,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "f6761475-2324-596c-929f-a86cba77aaae")
+    (uuid "e72dbd16-4163-5ad0-952a-241137e8f71c")
     (property "Reference" "#PWR003"
       (at 180 49.52 0)
       (effects
@@ -3346,7 +3387,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "dcaabde4-2b63-5789-aa75-11e5e69c66d8"))
+      (uuid "dfa2c343-748a-52fd-8765-a2b6d98b7dd2"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3359,7 +3400,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "15387356-373a-5eed-aef4-68af01825054"))
+    (uuid "70dc7317-e8ec-5028-8df4-4bc20b475392"))
   (symbol
     (lib_id "power:GND")
     (at 180 110.48 0)
@@ -3367,7 +3408,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "aa63a651-50d2-5812-9ad7-0ca0bf11430a")
+    (uuid "1dd8b343-dbae-53f0-a032-51e015e719b5")
     (property "Reference" "#PWR004"
       (at 180 110.48 0)
       (effects
@@ -3389,7 +3430,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "5d4f5500-ccf9-5e02-bcac-76da32b3d868"))
+      (uuid "68b69e0a-d892-5d07-b78b-b84c70208b0c"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3402,24 +3443,9 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b07fdddf-54bf-5e13-9f82-11831256a631"))
+    (uuid "6ab986b3-22ef-5784-a209-09d50a06125f"))
   (label "~{CS_MCP}"
     (at 159.68 59.68 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "f082791f-22aa-5883-a964-6164d49d7f6d"))
-  (wire
-    (pts
-      (xy 162.22 62.22)
-      (xy 159.68 62.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "6ab986b3-22ef-5784-a209-09d50a06125f"))
-  (label "SCK"
-    (at 159.68 62.22 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -3427,14 +3453,14 @@
     (uuid "5d035201-4f22-570b-a09d-14a037c83b96"))
   (wire
     (pts
-      (xy 162.22 64.76)
-      (xy 159.68 64.76))
+      (xy 162.22 62.22)
+      (xy 159.68 62.22))
     (stroke
       (width 0)
       (type default))
     (uuid "450d5691-6e93-5a25-9855-f375d2b071f7"))
-  (label "MOSI"
-    (at 159.68 64.76 180)
+  (label "SCK"
+    (at 159.68 62.22 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -3442,14 +3468,14 @@
     (uuid "0ceb51fc-c189-5a54-a3eb-b53ee2e6fa73"))
   (wire
     (pts
-      (xy 162.22 67.3)
-      (xy 159.68 67.3))
+      (xy 162.22 64.76)
+      (xy 159.68 64.76))
     (stroke
       (width 0)
       (type default))
     (uuid "4a2f4cb2-69b4-5ef8-a3cc-41671a167e4f"))
-  (label "MISO"
-    (at 159.68 67.3 180)
+  (label "MOSI"
+    (at 159.68 64.76 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -3457,25 +3483,40 @@
     (uuid "ee46b41c-f38a-5c57-a777-abe0705ccdc4"))
   (wire
     (pts
+      (xy 162.22 67.3)
+      (xy 159.68 67.3))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "85ae8821-f8a8-5dbd-bfa5-0382ab51c1e7"))
+  (label "MISO"
+    (at 159.68 67.3 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "09b16564-5767-5c63-8ad9-c462b2d97dbe"))
+  (wire
+    (pts
       (xy 162.22 82.54)
       (xy 159.68 82.54))
     (stroke
       (width 0)
       (type default))
-    (uuid "85ae8821-f8a8-5dbd-bfa5-0382ab51c1e7"))
+    (uuid "c9094cc6-30cc-500d-8ecd-723c67ba23cc"))
   (label "~{RESET_MCP}"
     (at 159.68 82.54 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "09b16564-5767-5c63-8ad9-c462b2d97dbe"))
+    (uuid "632fb0e3-a43b-5c1a-b9b6-5a88ed1d56e0"))
   (no_connect
     (at 162.22 74.92)
-    (uuid "22bdb1cc-10ef-5716-8d86-5642325b5d7c"))
+    (uuid "09db74bf-3084-5185-974d-ae4266a21643"))
   (no_connect
     (at 162.22 77.46)
-    (uuid "187bbb9a-d947-5b84-8c55-5ebf41a40e98"))
+    (uuid "32136e52-38d8-585e-b881-165bdf5aaa26"))
   (wire
     (pts
       (xy 197.78 82.54)
@@ -3483,24 +3524,9 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "9abd2d7b-55a4-5a9c-96ab-acd75d898066"))
+    (uuid "84d0a094-b2e9-531a-b66f-6fa2772692b7"))
   (label "ADDR0"
     (at 200.32 82.54 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "bf61cbf8-4a25-568d-a7a0-2eb261dda6ef"))
-  (wire
-    (pts
-      (xy 197.78 85.08)
-      (xy 200.32 85.08))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "84d0a094-b2e9-531a-b66f-6fa2772692b7"))
-  (label "ADDR1"
-    (at 200.32 85.08 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3508,14 +3534,14 @@
     (uuid "a680ae52-2d4c-52cc-85d4-4956372e5c5a"))
   (wire
     (pts
-      (xy 197.78 87.62)
-      (xy 200.32 87.62))
+      (xy 197.78 85.08)
+      (xy 200.32 85.08))
     (stroke
       (width 0)
       (type default))
     (uuid "ff70dada-a0eb-5e65-873f-4513291c8093"))
-  (label "ADDR2"
-    (at 200.32 87.62 0)
+  (label "ADDR1"
+    (at 200.32 85.08 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3523,14 +3549,14 @@
     (uuid "671c11ba-55ec-5d54-b47e-f7c2fce9baa1"))
   (wire
     (pts
-      (xy 197.78 90.16)
-      (xy 200.32 90.16))
+      (xy 197.78 87.62)
+      (xy 200.32 87.62))
     (stroke
       (width 0)
       (type default))
     (uuid "33141815-aef9-528e-be90-1bf31c5440b7"))
-  (label "ADDR3"
-    (at 200.32 90.16 0)
+  (label "ADDR2"
+    (at 200.32 87.62 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3538,14 +3564,14 @@
     (uuid "76d0038c-daa9-5803-b01d-e33887973cab"))
   (wire
     (pts
-      (xy 197.78 92.7)
-      (xy 200.32 92.7))
+      (xy 197.78 90.16)
+      (xy 200.32 90.16))
     (stroke
       (width 0)
       (type default))
     (uuid "fdda918c-6a7c-5f1e-a843-5ac252785049"))
-  (label "ADDR4"
-    (at 200.32 92.7 0)
+  (label "ADDR3"
+    (at 200.32 90.16 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3553,14 +3579,14 @@
     (uuid "85ce6572-19f5-567b-8751-af7b05accd8f"))
   (wire
     (pts
-      (xy 197.78 95.24)
-      (xy 200.32 95.24))
+      (xy 197.78 92.7)
+      (xy 200.32 92.7))
     (stroke
       (width 0)
       (type default))
     (uuid "bfb005ed-0108-5363-9fd0-0edb05e27e7b"))
-  (label "ADDR5"
-    (at 200.32 95.24 0)
+  (label "ADDR4"
+    (at 200.32 92.7 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3568,14 +3594,14 @@
     (uuid "eeb347a5-1003-574a-89b9-4624b9255c69"))
   (wire
     (pts
-      (xy 197.78 97.78)
-      (xy 200.32 97.78))
+      (xy 197.78 95.24)
+      (xy 200.32 95.24))
     (stroke
       (width 0)
       (type default))
     (uuid "c11583bf-6e05-508f-97c0-527a43d691d9"))
-  (label "ADDR6"
-    (at 200.32 97.78 0)
+  (label "ADDR5"
+    (at 200.32 95.24 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3583,14 +3609,14 @@
     (uuid "4e6e8280-2a74-59f8-87d8-30be4c978953"))
   (wire
     (pts
-      (xy 197.78 100.32)
-      (xy 200.32 100.32))
+      (xy 197.78 97.78)
+      (xy 200.32 97.78))
     (stroke
       (width 0)
       (type default))
     (uuid "d91c2667-7322-562c-8efc-824ef51eadb8"))
-  (label "ADDR7"
-    (at 200.32 100.32 0)
+  (label "ADDR6"
+    (at 200.32 97.78 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3598,14 +3624,14 @@
     (uuid "b20e92c4-e76b-5f9d-867a-4665a796f11b"))
   (wire
     (pts
-      (xy 197.78 59.68)
-      (xy 200.32 59.68))
+      (xy 197.78 100.32)
+      (xy 200.32 100.32))
     (stroke
       (width 0)
       (type default))
     (uuid "9514a6c9-2cac-5c95-8a00-7b0bf467abf6"))
-  (label "ADDR8"
-    (at 200.32 59.68 0)
+  (label "ADDR7"
+    (at 200.32 100.32 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3613,14 +3639,14 @@
     (uuid "05998869-a7e8-5577-9e79-9b2064090d7a"))
   (wire
     (pts
-      (xy 197.78 62.22)
-      (xy 200.32 62.22))
+      (xy 197.78 59.68)
+      (xy 200.32 59.68))
     (stroke
       (width 0)
       (type default))
     (uuid "b525dcdd-9cae-58a4-9d61-de9db305cccc"))
-  (label "ADDR9"
-    (at 200.32 62.22 0)
+  (label "ADDR8"
+    (at 200.32 59.68 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3628,14 +3654,14 @@
     (uuid "22b755af-9ae6-562e-823c-ec223dcd45e1"))
   (wire
     (pts
-      (xy 197.78 64.76)
-      (xy 200.32 64.76))
+      (xy 197.78 62.22)
+      (xy 200.32 62.22))
     (stroke
       (width 0)
       (type default))
     (uuid "b2503505-e1fa-5868-9dc3-a98c901f52a5"))
-  (label "ADDR10"
-    (at 200.32 64.76 0)
+  (label "ADDR9"
+    (at 200.32 62.22 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3643,14 +3669,14 @@
     (uuid "06949aff-891e-5029-9950-c1cb9d8de5ac"))
   (wire
     (pts
-      (xy 197.78 67.3)
-      (xy 200.32 67.3))
+      (xy 197.78 64.76)
+      (xy 200.32 64.76))
     (stroke
       (width 0)
       (type default))
     (uuid "60c94991-cb62-563d-83ae-de7f83705d33"))
-  (label "ADDR11"
-    (at 200.32 67.3 0)
+  (label "ADDR10"
+    (at 200.32 64.76 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3658,14 +3684,14 @@
     (uuid "21a83932-0b5a-5c4f-b8d3-eabc7dc5690e"))
   (wire
     (pts
-      (xy 197.78 69.84)
-      (xy 200.32 69.84))
+      (xy 197.78 67.3)
+      (xy 200.32 67.3))
     (stroke
       (width 0)
       (type default))
     (uuid "aa9e7b91-d4dd-5a1d-8f83-ae8c505531ee"))
-  (label "ADDR12"
-    (at 200.32 69.84 0)
+  (label "ADDR11"
+    (at 200.32 67.3 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3673,14 +3699,14 @@
     (uuid "5dd16a85-b86f-57ed-89fb-89a810ea656b"))
   (wire
     (pts
-      (xy 197.78 72.38)
-      (xy 200.32 72.38))
+      (xy 197.78 69.84)
+      (xy 200.32 69.84))
     (stroke
       (width 0)
       (type default))
     (uuid "7beefcb8-6a72-59f6-a5e9-407dabebae23"))
-  (label "ADDR13"
-    (at 200.32 72.38 0)
+  (label "ADDR12"
+    (at 200.32 69.84 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3688,14 +3714,14 @@
     (uuid "192fc356-6a6d-5cb7-847d-6fdf0ca34e15"))
   (wire
     (pts
-      (xy 197.78 74.92)
-      (xy 200.32 74.92))
+      (xy 197.78 72.38)
+      (xy 200.32 72.38))
     (stroke
       (width 0)
       (type default))
     (uuid "c118e061-1984-577f-8ac5-9b8f37a1a944"))
-  (label "ADDR14"
-    (at 200.32 74.92 0)
+  (label "ADDR13"
+    (at 200.32 72.38 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -3703,33 +3729,48 @@
     (uuid "94cefe84-1b09-5937-8918-c6ee2340722c"))
   (wire
     (pts
+      (xy 197.78 74.92)
+      (xy 200.32 74.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "24789785-0c38-540e-bea2-61ccfe7d737f"))
+  (label "ADDR14"
+    (at 200.32 74.92 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "b98a7b6f-72ae-5b93-a47f-b7d890e71cfd"))
+  (wire
+    (pts
       (xy 197.78 77.46)
       (xy 200.32 77.46))
     (stroke
       (width 0)
       (type default))
-    (uuid "24789785-0c38-540e-bea2-61ccfe7d737f"))
+    (uuid "cdb598eb-202b-57bc-8b30-96aded2d1900"))
   (label "ADDR15"
     (at 200.32 77.46 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "b98a7b6f-72ae-5b93-a47f-b7d890e71cfd"))
+    (uuid "c42469d8-ac6f-521c-bd1c-d1aa4dafe432"))
   (text "Hardware address A2:A0 = 110 (ch6)"
     (at 167.3 120.64 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "8fbe3c8c-84c3-50a9-8848-97a5fd55e7a4"))
+    (uuid "0c0c1486-40bd-5f40-87e5-8971626719f5"))
   (text "GPA = A0-A7, GPB = A8-A15"
     (at 167.3 123.18 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "e8e76169-65e7-5bea-9179-7e29567a34c2"))
+    (uuid "647ddc29-3e7f-5698-b71b-c540ee7317d0"))
   (wire
     (pts
       (xy 162.22 100.32)
@@ -3737,7 +3778,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "7e4d70e2-ab89-5444-85c4-7ee75d88432b"))
+    (uuid "0f5fad89-3370-59a3-a94b-f6edfc6f1fa6"))
   (wire
     (pts
       (xy 162.22 97.78)
@@ -3745,7 +3786,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "61e8e72c-23c4-54cd-a679-9d444a6814a9"))
+    (uuid "e02c1597-2b9d-5859-ace8-b29a01954096"))
   (wire
     (pts
       (xy 162.22 95.24)
@@ -3753,7 +3794,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "0f5fad89-3370-59a3-a94b-f6edfc6f1fa6"))
+    (uuid "dffb84cb-7dd9-5dfb-8e9e-fbe7db2fbf28"))
   (wire
     (pts
       (xy 157.14 100.32)
@@ -3761,7 +3802,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e02c1597-2b9d-5859-ace8-b29a01954096"))
+    (uuid "80d03b40-e817-5f6d-85fa-85b5db906a42"))
   (symbol
     (lib_id "power:GND")
     (at 157.14 102.86 0)
@@ -3769,7 +3810,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "e9c7d954-aaad-5061-883b-3d1b10437290")
+    (uuid "67e7b226-1ab1-5bf5-8ebd-9f870e2d3096")
     (property "Reference" "#PWR005"
       (at 157.14 102.86 0)
       (effects
@@ -3791,7 +3832,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "d69d9f43-4872-5b64-889f-fd61f9f5aca4"))
+      (uuid "62f8b341-9b88-559e-b998-2a74080686d6"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3804,7 +3845,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "ab60a630-fc15-5c32-babf-3fdbd6c4d412"))
+    (uuid "9b7dd985-3cd7-5110-85a0-5ca310009811"))
   (wire
     (pts
       (xy 157.14 95.24)
@@ -3812,7 +3853,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "2266f1f9-9a7f-5850-a3ff-c5486ac71ba6"))
+    (uuid "20c9afa3-b805-5729-ae25-444bb90085a7"))
   (symbol
     (lib_id "power:+5V")
     (at 157.14 92.7 0)
@@ -3820,7 +3861,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "6692a3c6-f503-51ad-a8a0-36f7a53096a5")
+    (uuid "c5745194-90e7-565e-9a74-cc957918696d")
     (property "Reference" "#PWR006"
       (at 157.14 92.7 0)
       (effects
@@ -3842,7 +3883,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "444c816c-1a15-5aef-bb5f-eaaaf565034f"))
+      (uuid "9365a6d5-5a98-595a-aef9-2738d8ccb1aa"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3852,7 +3893,7 @@
     (at 157.14 95.24)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid "eb5b5c73-6d4f-595b-b22f-0cd8e3a47ca9"))
+    (uuid "c70a3919-0bcf-5dc2-9c33-30c7080e5bdf"))
   (symbol
     (lib_id "Interface_Expansion:MCP23S17_SP")
     (at 180 185 0)
@@ -3860,7 +3901,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "fd43bc73-0023-592e-ba22-deeeafed4187")
+    (uuid "08bcd68e-b67f-5c5f-bed1-8672fa594639")
     (property "Reference" "U2"
       (at 167.3 160.87 0)
       (effects
@@ -3884,61 +3925,61 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "8e449909-f4dd-5c51-a489-8df8733f108c"))
+      (uuid "083dc649-4b89-556a-9045-6e5a61192b72"))
     (pin "2"
-      (uuid "13324989-5912-54b7-86a1-80b8f81f4293"))
+      (uuid "fedd4379-c029-5d16-9a80-2bab87948152"))
     (pin "3"
-      (uuid "b08af2e8-b3a9-5588-8c33-64a74eb24eda"))
+      (uuid "f5cebc54-899b-5698-a5d4-d9ab4fdc47af"))
     (pin "4"
-      (uuid "ee1b4b88-69fb-5e4e-a942-81db328acdec"))
+      (uuid "0163555a-51c7-5e68-95e1-1c98427be3ea"))
     (pin "5"
-      (uuid "8bfacd20-3f46-5f1d-9706-87009ae319f4"))
+      (uuid "99fee704-92d2-5f7a-bf6f-285f4a81d26a"))
     (pin "6"
-      (uuid "a1482f7e-9ac1-5ea1-af4f-73fa82754247"))
+      (uuid "6491cd98-29d3-50f0-a28b-3243a70b3edd"))
     (pin "7"
-      (uuid "2381ad83-3967-5255-8f0f-e2bc61af9ebe"))
+      (uuid "482ac89c-0d51-59c7-a00b-468d0c812b36"))
     (pin "8"
-      (uuid "8fc6c442-6c4b-5a54-a272-709982b4ce6b"))
+      (uuid "239acff2-847f-59b0-a74d-fc536cd4f7d1"))
     (pin "9"
-      (uuid "f1e8bb2e-5d00-5e6e-b633-b6a21ecce55f"))
+      (uuid "93cbefb4-94df-582e-a58e-e5615dc6fd2e"))
     (pin "10"
-      (uuid "fcbfb894-9000-5055-8adb-c9a3b796ccbc"))
+      (uuid "6bd5503f-caad-59c3-81a8-4f9f4e5cacec"))
     (pin "11"
-      (uuid "fd4d6f88-ac91-5759-b227-22edf98fe64b"))
+      (uuid "f408b3e6-7db1-5d24-9625-cebe964cd291"))
     (pin "12"
-      (uuid "dadbceb2-306e-57f9-aef3-20ee0265e177"))
+      (uuid "cb2de162-be45-5ba1-87f6-82c0b9fcf2ba"))
     (pin "13"
-      (uuid "a94eb96d-3f25-57b8-a130-548621224bc4"))
+      (uuid "d4d7239b-3403-5aec-8d3c-02e534401569"))
     (pin "14"
-      (uuid "afcadaee-5701-5d2d-a280-66d9908d64e9"))
+      (uuid "a6fc4365-4059-51bb-aadb-15d64d21248b"))
     (pin "15"
-      (uuid "fa102bce-8cd1-511b-af89-d71f21a5f508"))
+      (uuid "e4387ec3-d24a-51a6-9d21-14e9a12a86b1"))
     (pin "16"
-      (uuid "835939a1-bb13-59c8-820d-85e8c698bb4c"))
+      (uuid "a858eb9a-dca3-5ca6-9c59-4ef8c9f1bdbf"))
     (pin "17"
-      (uuid "c641b074-3916-513b-b892-697d76f7e142"))
+      (uuid "11354d44-c695-55ef-9f1f-30e7333e64ad"))
     (pin "18"
-      (uuid "ff0a1788-9791-5fdd-b471-ac1edf59c2ff"))
+      (uuid "dd33546a-43a1-53d8-b5a3-bf93d62c7bc4"))
     (pin "19"
-      (uuid "bced6bbf-dcd9-585c-904a-c2f0f6a02382"))
+      (uuid "21c18952-26f5-57f3-a522-deaa9eda43df"))
     (pin "20"
-      (uuid "2b62b14b-39e5-5ca6-9a56-1d1facca4786"))
+      (uuid "5573a348-c607-5835-8b61-18f46eaa7306"))
     (pin "21"
-      (uuid "ccc19917-a5e3-5dea-81d7-cecab9523b1e"))
+      (uuid "9ed56c7f-54c0-505a-b708-e832104fb19a"))
     (pin "22"
-      (uuid "f56c9fca-11a7-5296-a411-3ffb2f729f66"))
+      (uuid "9c93d1ed-01f7-5344-a442-e40e85df1737"))
     (pin "23"
-      (uuid "43c7b2ff-15a9-54b7-9cd8-b0acd8212211"))
+      (uuid "6d1dfde3-a4e8-5a8d-b7b3-0253f353b0db"))
     (pin "24"
-      (uuid "b2cd7eb9-ec37-512d-b9df-52868ea80386"))
+      (uuid "525bd079-c019-5aa3-91a6-fd4a56e52e79"))
     (pin "25"
-      (uuid "62aa8d0e-084e-52c1-ab49-43a3da498f79"))
+      (uuid "8ef7b0cf-673b-5d64-b29e-91aa368b883a"))
     (pin "26"
-      (uuid "d5007c8d-4e4d-513c-aab2-784ef0c8a004"))
+      (uuid "b750b1a3-0728-585a-be2c-18a619444163"))
     (pin "27"
-      (uuid "4cfbdcca-5747-543b-b173-e2b5c7b628ba"))
+      (uuid "5c551747-8a1c-57e5-93f0-a6ff7064e1f7"))
     (pin "28"
-      (uuid "72c24c7f-f80b-5b11-b6e8-4f181093d5a9"))
+      (uuid "6b40ed82-beec-5447-bc0a-6d3d799ed960"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3951,7 +3992,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "a7b4fa01-a3db-508a-8af5-ad7ae9be4f21"))
+    (uuid "0fe3ba9e-155a-5561-a7ba-3914d519d580"))
   (symbol
     (lib_id "power:+5V")
     (at 180 154.52 0)
@@ -3959,7 +4000,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "1b062d4e-1145-5778-adbc-bab3b175b6d8")
+    (uuid "4770e2c9-e48a-5f9f-9991-7515133e6ba6")
     (property "Reference" "#PWR007"
       (at 180 154.52 0)
       (effects
@@ -3981,7 +4022,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "78c12e84-4102-5337-801d-ffe792962078"))
+      (uuid "6173f6f6-3b98-5a27-9d88-cf0aecff75b3"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -3994,7 +4035,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e5247458-6222-5e5b-8ea0-1e3c58c1017a"))
+    (uuid "95ee5f40-0779-5849-a02a-545af606fd89"))
   (symbol
     (lib_id "power:GND")
     (at 180 215.48 0)
@@ -4002,7 +4043,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "0c9feb2d-5f46-5ecd-ad91-e376197ddde2")
+    (uuid "9af94ad4-6337-590c-982e-5e138092b655")
     (property "Reference" "#PWR008"
       (at 180 215.48 0)
       (effects
@@ -4024,7 +4065,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "7889e2c3-b933-52d1-8cfb-f44c5a1fc270"))
+      (uuid "c6195c0a-d5c1-5a5e-8c66-6d2c10d125bb"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -4037,24 +4078,9 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "de758e4e-239b-59e0-b2a1-304d954f9d08"))
+    (uuid "1b5061b2-7375-59b4-9fc3-8c9766c7fe9d"))
   (label "~{CS_MCP}"
     (at 159.68 164.68 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "008bfbbf-adf1-57cd-9f5b-e9b9743aff4a"))
-  (wire
-    (pts
-      (xy 162.22 167.22)
-      (xy 159.68 167.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "1b5061b2-7375-59b4-9fc3-8c9766c7fe9d"))
-  (label "SCK"
-    (at 159.68 167.22 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4062,14 +4088,14 @@
     (uuid "dda0dfc8-cc0d-58b4-bf57-31b618ef63ef"))
   (wire
     (pts
-      (xy 162.22 169.76)
-      (xy 159.68 169.76))
+      (xy 162.22 167.22)
+      (xy 159.68 167.22))
     (stroke
       (width 0)
       (type default))
     (uuid "28a0bdca-c242-5519-a150-faaf19de8b71"))
-  (label "MOSI"
-    (at 159.68 169.76 180)
+  (label "SCK"
+    (at 159.68 167.22 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4077,14 +4103,14 @@
     (uuid "59099c86-e918-5f02-8d01-59e4b7d38f85"))
   (wire
     (pts
-      (xy 162.22 172.3)
-      (xy 159.68 172.3))
+      (xy 162.22 169.76)
+      (xy 159.68 169.76))
     (stroke
       (width 0)
       (type default))
     (uuid "2177f198-7f0c-59cf-a3ae-809cc190f6b2"))
-  (label "MISO"
-    (at 159.68 172.3 180)
+  (label "MOSI"
+    (at 159.68 169.76 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4092,25 +4118,40 @@
     (uuid "064bb5e5-05ce-5e60-9df5-542049541b96"))
   (wire
     (pts
+      (xy 162.22 172.3)
+      (xy 159.68 172.3))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ac4b9c90-5259-5b15-b5d1-3bae4269ae34"))
+  (label "MISO"
+    (at 159.68 172.3 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "65443e1b-a68f-5b3c-b2a0-6936ecf649e1"))
+  (wire
+    (pts
       (xy 162.22 187.54)
       (xy 159.68 187.54))
     (stroke
       (width 0)
       (type default))
-    (uuid "ac4b9c90-5259-5b15-b5d1-3bae4269ae34"))
+    (uuid "7837920c-7f4b-559e-a7ce-779911272fa3"))
   (label "~{RESET_MCP}"
     (at 159.68 187.54 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "65443e1b-a68f-5b3c-b2a0-6936ecf649e1"))
+    (uuid "93f6cd53-432d-54c4-aa95-4b5f1e734cf8"))
   (no_connect
     (at 162.22 179.92)
-    (uuid "87a69ff0-9d69-5c7d-b08c-dd90ac5e9ba1"))
+    (uuid "07eef7a9-27dd-54c7-8b16-bfcad6465fec"))
   (no_connect
     (at 162.22 182.46)
-    (uuid "91550211-3554-58af-b12c-fe0e418a4afe"))
+    (uuid "e968eaf2-b68b-5d4d-b236-2539abfcebd2"))
   (wire
     (pts
       (xy 197.78 187.54)
@@ -4118,24 +4159,9 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "14064458-e28a-52bf-a67b-0c8d49b7b436"))
+    (uuid "844a5d6f-7c00-5c7b-9f98-f3135e3eccf3"))
   (label "DATA0"
     (at 200.32 187.54 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "a6b4629f-224b-5801-858d-86a810497324"))
-  (wire
-    (pts
-      (xy 197.78 190.08)
-      (xy 200.32 190.08))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "844a5d6f-7c00-5c7b-9f98-f3135e3eccf3"))
-  (label "DATA1"
-    (at 200.32 190.08 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4143,14 +4169,14 @@
     (uuid "9274e7a1-da69-5706-8557-37063244eb7f"))
   (wire
     (pts
-      (xy 197.78 192.62)
-      (xy 200.32 192.62))
+      (xy 197.78 190.08)
+      (xy 200.32 190.08))
     (stroke
       (width 0)
       (type default))
     (uuid "4d8e4be6-f4c4-5f80-91ba-46ce2b5c0807"))
-  (label "DATA2"
-    (at 200.32 192.62 0)
+  (label "DATA1"
+    (at 200.32 190.08 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4158,14 +4184,14 @@
     (uuid "5d74cb19-4a91-5466-988c-790aafa2c42f"))
   (wire
     (pts
-      (xy 197.78 195.16)
-      (xy 200.32 195.16))
+      (xy 197.78 192.62)
+      (xy 200.32 192.62))
     (stroke
       (width 0)
       (type default))
     (uuid "b2569326-f34a-5edc-b220-e1be48594117"))
-  (label "DATA3"
-    (at 200.32 195.16 0)
+  (label "DATA2"
+    (at 200.32 192.62 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4173,14 +4199,14 @@
     (uuid "61732765-a042-527e-87cd-01eafe6720fd"))
   (wire
     (pts
-      (xy 197.78 197.7)
-      (xy 200.32 197.7))
+      (xy 197.78 195.16)
+      (xy 200.32 195.16))
     (stroke
       (width 0)
       (type default))
     (uuid "6ddd7bd2-ed96-5fc3-96be-bacb6d32059b"))
-  (label "DATA4"
-    (at 200.32 197.7 0)
+  (label "DATA3"
+    (at 200.32 195.16 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4188,14 +4214,14 @@
     (uuid "f5d40de4-7a2e-57ba-9b6d-ad942208b007"))
   (wire
     (pts
-      (xy 197.78 200.24)
-      (xy 200.32 200.24))
+      (xy 197.78 197.7)
+      (xy 200.32 197.7))
     (stroke
       (width 0)
       (type default))
     (uuid "47bbfa73-9e5d-571c-b706-3f3b3ec0c0ea"))
-  (label "DATA5"
-    (at 200.32 200.24 0)
+  (label "DATA4"
+    (at 200.32 197.7 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4203,14 +4229,14 @@
     (uuid "99b0dfbb-f426-520f-bb1f-4b40178f13c7"))
   (wire
     (pts
-      (xy 197.78 202.78)
-      (xy 200.32 202.78))
+      (xy 197.78 200.24)
+      (xy 200.32 200.24))
     (stroke
       (width 0)
       (type default))
     (uuid "1a593fa6-b1b1-5c36-a91c-0c721ddc5744"))
-  (label "DATA6"
-    (at 200.32 202.78 0)
+  (label "DATA5"
+    (at 200.32 200.24 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4218,14 +4244,14 @@
     (uuid "b41764f6-5df9-5513-a247-1126a80030dd"))
   (wire
     (pts
-      (xy 197.78 205.32)
-      (xy 200.32 205.32))
+      (xy 197.78 202.78)
+      (xy 200.32 202.78))
     (stroke
       (width 0)
       (type default))
     (uuid "917f68ff-4f34-5882-a5e6-b971002ff1e2"))
-  (label "DATA7"
-    (at 200.32 205.32 0)
+  (label "DATA6"
+    (at 200.32 202.78 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4233,14 +4259,14 @@
     (uuid "1ea20bfe-38de-58dd-ab13-49d68bfec1e8"))
   (wire
     (pts
-      (xy 197.78 164.68)
-      (xy 200.32 164.68))
+      (xy 197.78 205.32)
+      (xy 200.32 205.32))
     (stroke
       (width 0)
       (type default))
     (uuid "0bcc97d1-33c7-501d-8612-2772a1bdb2f5"))
-  (label "CE2"
-    (at 200.32 164.68 0)
+  (label "DATA7"
+    (at 200.32 205.32 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4248,14 +4274,14 @@
     (uuid "8085d05e-eb71-561b-b22e-01b11c4dcb1b"))
   (wire
     (pts
-      (xy 197.78 167.22)
-      (xy 200.32 167.22))
+      (xy 197.78 164.68)
+      (xy 200.32 164.68))
     (stroke
       (width 0)
       (type default))
     (uuid "6e67d88a-3376-56d3-a776-b3a7bdd913d5"))
-  (label "~{OE_CARD}"
-    (at 200.32 167.22 0)
+  (label "CE2"
+    (at 200.32 164.68 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4263,14 +4289,14 @@
     (uuid "40a55168-8609-5e2c-b7a0-0f0429893c05"))
   (wire
     (pts
-      (xy 197.78 169.76)
-      (xy 200.32 169.76))
+      (xy 197.78 167.22)
+      (xy 200.32 167.22))
     (stroke
       (width 0)
       (type default))
     (uuid "e78aaa75-d692-530f-9b33-21bafd492145"))
-  (label "~{CE1}"
-    (at 200.32 169.76 0)
+  (label "~{OE_CARD}"
+    (at 200.32 167.22 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4278,14 +4304,14 @@
     (uuid "77741681-dc9c-51aa-acf5-56b69db1f89c"))
   (wire
     (pts
-      (xy 197.78 172.3)
-      (xy 200.32 172.3))
+      (xy 197.78 169.76)
+      (xy 200.32 169.76))
     (stroke
       (width 0)
       (type default))
     (uuid "42f5973c-34aa-50ad-af0a-004f170e8093"))
-  (label "~{WE}"
-    (at 200.32 172.3 0)
+  (label "~{CE1}"
+    (at 200.32 169.76 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4293,14 +4319,14 @@
     (uuid "fb7af5b8-b4cc-566c-b1dd-3b0eaea13088"))
   (wire
     (pts
-      (xy 197.78 174.84)
-      (xy 200.32 174.84))
+      (xy 197.78 172.3)
+      (xy 200.32 172.3))
     (stroke
       (width 0)
       (type default))
     (uuid "3bec1dfc-c93e-55c8-88a7-4db5cf0cb485"))
-  (label "ADDR16"
-    (at 200.32 174.84 0)
+  (label "~{WE}"
+    (at 200.32 172.3 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4308,14 +4334,14 @@
     (uuid "8f4782e3-08f2-50c2-a8ed-fb8fab219942"))
   (wire
     (pts
-      (xy 197.78 177.38)
-      (xy 200.32 177.38))
+      (xy 197.78 174.84)
+      (xy 200.32 174.84))
     (stroke
       (width 0)
       (type default))
     (uuid "a73e0824-b2d6-582d-86ce-4bfc4bde2ddf"))
-  (label "ADDR17"
-    (at 200.32 177.38 0)
+  (label "ADDR16"
+    (at 200.32 174.84 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4323,14 +4349,14 @@
     (uuid "cbdf239a-7782-55f3-9193-4adc50857f37"))
   (wire
     (pts
-      (xy 197.78 179.92)
-      (xy 200.32 179.92))
+      (xy 197.78 177.38)
+      (xy 200.32 177.38))
     (stroke
       (width 0)
       (type default))
     (uuid "c2474fee-8b48-55f2-8fad-ca67f4e65f88"))
-  (label "ADDR18"
-    (at 200.32 179.92 0)
+  (label "ADDR17"
+    (at 200.32 177.38 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -4338,40 +4364,55 @@
     (uuid "0c192de1-00e5-53d4-9115-a2cf6788946a"))
   (wire
     (pts
+      (xy 197.78 179.92)
+      (xy 200.32 179.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "91b65eeb-72b1-5788-b067-3795830a7d2d"))
+  (label "ADDR18"
+    (at 200.32 179.92 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "1672e021-8059-5670-9df9-4604423b9d48"))
+  (wire
+    (pts
       (xy 197.78 182.46)
       (xy 200.32 182.46))
     (stroke
       (width 0)
       (type default))
-    (uuid "91b65eeb-72b1-5788-b067-3795830a7d2d"))
+    (uuid "260ad5e1-15f7-539e-8238-efcd02f65d0e"))
   (label "ADDR19"
     (at 200.32 182.46 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "1672e021-8059-5670-9df9-4604423b9d48"))
+    (uuid "6a36794c-9e78-527b-a675-18d9fee4c76b"))
   (text "Hardware address A2:A0 = 111 (ch7)"
     (at 167.3 225.64 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "bc5eea25-c33e-5421-833c-6c29d511e8b6"))
+    (uuid "7ce0532d-9580-57a4-9049-2f23c542017e"))
   (text "GPA = D0-D7, GPB0 CE2, GPB1 /OE, GPB2 /CE1, GPB3 /WE,"
     (at 167.3 228.18 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "463c53b3-905a-504f-ab4d-11a5c6ef24eb"))
+    (uuid "c9c319af-38e9-56c8-b56e-4f73cd516d39"))
   (text "GPB4 A16, GPB5 A17, GPB6 A18, GPB7 A19"
     (at 167.3 230.72 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "7ce0532d-9580-57a4-9049-2f23c542017e"))
+    (uuid "73dd3fa4-75b4-5259-8682-b80bc078f9c4"))
   (wire
     (pts
       (xy 162.22 205.32)
@@ -4379,7 +4420,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "2ecdceca-e83c-52d1-aee4-5cfd30a44aeb"))
+    (uuid "185a1b78-96a9-569e-a1fd-7c2d37b669b8"))
   (wire
     (pts
       (xy 162.22 202.78)
@@ -4387,7 +4428,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "fc39b5d4-69dd-57ff-9df5-85c194fe42db"))
+    (uuid "d7ff70e0-a75e-5300-8575-c5509c4015fb"))
   (wire
     (pts
       (xy 162.22 200.24)
@@ -4395,7 +4436,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "185a1b78-96a9-569e-a1fd-7c2d37b669b8"))
+    (uuid "5915a2ac-5a1b-5391-b637-8c1a20b93c9e"))
   (wire
     (pts
       (xy 157.14 200.24)
@@ -4403,7 +4444,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "d7ff70e0-a75e-5300-8575-c5509c4015fb"))
+    (uuid "68e989e3-99d0-5f3d-9931-2665779857b5"))
   (wire
     (pts
       (xy 157.14 202.78)
@@ -4411,12 +4452,12 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "5915a2ac-5a1b-5391-b637-8c1a20b93c9e"))
+    (uuid "94e628a1-8de1-5c2a-b89d-75ac3083cdf0"))
   (junction
     (at 157.14 202.78)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid "f3382b6e-0a0f-5ee2-9374-15b5c6ce412f"))
+    (uuid "d722ac8b-847b-5d5d-b58d-0555ad932537"))
   (wire
     (pts
       (xy 157.14 200.24)
@@ -4424,7 +4465,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "94e628a1-8de1-5c2a-b89d-75ac3083cdf0"))
+    (uuid "269ec123-3743-587e-b0c4-ed02939a6d3c"))
   (symbol
     (lib_id "power:+5V")
     (at 157.14 197.7 0)
@@ -4432,7 +4473,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "938dacaf-ba35-5738-a6cd-091d58a891fd")
+    (uuid "c5da702c-6708-5be4-adbc-8f3d9315e0ae")
     (property "Reference" "#PWR009"
       (at 157.14 197.7 0)
       (effects
@@ -4454,7 +4495,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "20898199-6c7a-5900-ba62-120b2046096c"))
+      (uuid "70051d27-419c-5a34-941e-1ff74580cdf4"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -4464,7 +4505,7 @@
     (at 157.14 200.24)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid "eff1ed8f-d2f7-519c-8f28-16424ff36aaf"))
+    (uuid "042be93c-b8e6-519f-8407-271afcd98564"))
   (symbol
     (lib_id "Connector_Generic:Conn_01x38")
     (at 300 128 0)
@@ -4472,7 +4513,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "3e732dd4-e357-52b9-9794-ce55a02595a9")
+    (uuid "90846e79-b192-5ee2-ba57-eb4d74b2d87d")
     (property "Reference" "J1"
       (at 297 77.2 0)
       (effects
@@ -4496,81 +4537,81 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "c7a85efd-85a7-58cb-b4ba-2f782218e898"))
+      (uuid "2b8e5e1d-7c75-57eb-b024-ce21d70929e1"))
     (pin "2"
-      (uuid "f6829d24-7888-52a0-bbab-b1cbbf383103"))
+      (uuid "065e8d4c-deee-5605-938b-f008e404f361"))
     (pin "3"
-      (uuid "b95c1024-f09c-528e-9842-92b53563785f"))
+      (uuid "e17a4e26-72c7-5b23-b444-100c02433acb"))
     (pin "4"
-      (uuid "daa19476-ab70-5e13-854c-e29093e424a2"))
+      (uuid "1970254b-e7c7-50e9-a852-f787c5733ef8"))
     (pin "5"
-      (uuid "ff0356ab-439a-58d2-9ce4-a47a6033e785"))
+      (uuid "3a4226db-c6f6-5892-9a64-983fdb3f6667"))
     (pin "6"
-      (uuid "e0593793-8338-5f2e-b4a3-31e4b1b3b23a"))
+      (uuid "a8bc6447-cbf7-5d40-9498-eb327e425210"))
     (pin "7"
-      (uuid "43cc7f75-d300-5249-b87f-eeccbc54b2c3"))
+      (uuid "f7f014a1-fd4d-5f36-aece-2d597da97333"))
     (pin "8"
-      (uuid "e4bd77ad-142c-52d3-b3ba-0f8ab2a33fe2"))
+      (uuid "1dc58d6e-50fe-5935-b471-6e5a7b0a21b6"))
     (pin "9"
-      (uuid "0e95d74b-6db9-5d56-97f3-5fdb72b93bdd"))
+      (uuid "b53024c4-5de6-53f0-981c-d91b447ec1bb"))
     (pin "10"
-      (uuid "69fbd25b-2684-547a-a4e7-a18e105935c8"))
+      (uuid "669baa05-b110-50da-92d0-fd5806e5c643"))
     (pin "11"
-      (uuid "7077d7b4-8050-5d50-bb9e-cfbcd0f2d94f"))
+      (uuid "dfee9dbb-62b8-5055-9e1f-97d586a4e8d2"))
     (pin "12"
-      (uuid "49fc8ba7-5bf5-5546-a71f-6e50a5b777c4"))
+      (uuid "e9f1ac9f-d696-5369-8e93-3c30fd744e00"))
     (pin "13"
-      (uuid "122dd5aa-094a-5780-a1c6-9b60e99a0d9b"))
+      (uuid "c341aaf1-d4a9-5494-9f88-1a60475b5358"))
     (pin "14"
-      (uuid "73490dbc-f895-5456-82ad-115419b955af"))
+      (uuid "df1a14df-8614-5d79-9359-e17a1443da39"))
     (pin "15"
-      (uuid "c8e25c35-08ba-5f14-9baf-721dc89206b1"))
+      (uuid "f3748084-40c6-5e07-9821-e2c6744b865c"))
     (pin "16"
-      (uuid "7b801390-d6a9-5493-9e68-a693e27f2205"))
+      (uuid "9f48c2b2-6e60-5fae-9286-aa74ecf71c6b"))
     (pin "17"
-      (uuid "388c8586-82cd-5387-8ecd-a6609c99eb6f"))
+      (uuid "2063a177-be3c-5662-afb0-df98f81aaa06"))
     (pin "18"
-      (uuid "f3765893-ce39-5633-bcf0-34a595210e61"))
+      (uuid "951ae073-0afb-5062-b32b-473258e85b0c"))
     (pin "19"
-      (uuid "9a283d92-d2ce-5fe8-bc0c-9a8e5eb120a6"))
+      (uuid "596bfa30-f696-5478-b6dd-185d217dc18f"))
     (pin "20"
-      (uuid "b564e444-fe90-571c-ae44-656cf2709bbc"))
+      (uuid "5da98f85-e947-511a-80c6-6a2cb77f268a"))
     (pin "21"
-      (uuid "dde251c3-426e-5a9b-b319-c32f453b81da"))
+      (uuid "a1a9c719-ead9-5c3d-af5e-dc9bcea4f3db"))
     (pin "22"
-      (uuid "1a1746f3-7605-557b-bd87-fb9ef48f8f95"))
+      (uuid "7d79c278-2895-55e0-aa2d-c0956ee5bb9a"))
     (pin "23"
-      (uuid "1ae208fe-76ab-5b93-bc72-b5afd61faa10"))
+      (uuid "9f07c96e-57b1-5a1d-b40f-95687d7e0559"))
     (pin "24"
-      (uuid "a6a45979-c960-5470-aaea-81a839896e5b"))
+      (uuid "a0fa98c9-4a25-50df-91f4-ad6fe72fe1cc"))
     (pin "25"
-      (uuid "eda7a5e5-b456-5acb-beb6-1c82a06a6cf7"))
+      (uuid "38240492-eaa2-5410-981c-6e21b2f507b9"))
     (pin "26"
-      (uuid "e76635b4-17c4-5e4d-8675-e80bc58b6f8e"))
+      (uuid "0ead9cda-83ee-5283-ade3-6d5a3c9a9b6d"))
     (pin "27"
-      (uuid "2cdff4b6-13f6-56d4-b415-4ef58b730727"))
+      (uuid "c75efca3-fc64-5600-8b9a-166b8cd4cdef"))
     (pin "28"
-      (uuid "af474675-45be-585b-8df7-a18d0eb471c0"))
+      (uuid "eff749a3-415f-5c35-90e3-9b8c15ad26dd"))
     (pin "29"
-      (uuid "06d9a09f-7a02-500d-8a2e-0a5fdff306f6"))
+      (uuid "8fc323a5-e44c-5b44-b743-ef218308cb45"))
     (pin "30"
-      (uuid "d8be1ee3-b1da-5003-ab92-960cea4c4fb8"))
+      (uuid "90a02f75-603f-5fb0-aa6c-fdc7951db260"))
     (pin "31"
-      (uuid "350d874b-79b8-57a8-a0b0-e161d348c31d"))
+      (uuid "fc83f9ef-a72c-5277-9837-3464be576184"))
     (pin "32"
-      (uuid "b261948f-b827-53af-a36e-c676f9e6aac5"))
+      (uuid "0870b375-151b-5b7a-b701-95463a9a8a12"))
     (pin "33"
-      (uuid "b9c82d73-e94a-52e4-be8e-d6228e4f6205"))
+      (uuid "9caa1797-a6c6-5879-97f8-e184e37014a7"))
     (pin "34"
-      (uuid "13f1b01c-9a43-5331-8b10-857d7230b9c8"))
+      (uuid "34bbc4c2-45eb-574b-9a71-ed2cc0627d30"))
     (pin "35"
-      (uuid "8aa86aa1-2f0c-5d13-9d59-9e855e0d340a"))
+      (uuid "b38ae1e3-380d-5abc-94ac-4c3c85fb46dc"))
     (pin "36"
-      (uuid "a48624d3-82d8-542c-999e-096578beed29"))
+      (uuid "c3d9e1c7-7194-5df5-b361-a46e69346abc"))
     (pin "37"
-      (uuid "6fdaff94-b8b5-5996-8870-1c5b80b39c80"))
+      (uuid "19ca15f8-0777-5df3-95f6-72a235a3a137"))
     (pin "38"
-      (uuid "9a3485ed-8e72-59e4-b8ff-22b5c1aafec2"))
+      (uuid "0ca8dc6e-aabb-5923-9eac-c50ed0ea8c5c"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -4583,7 +4624,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "206d43ae-f381-525d-920d-95c9348bad1e"))
+    (uuid "06ff6917-43a4-508d-b28c-d28220060c31"))
   (symbol
     (lib_id "power:GND")
     (at 292.38 82.28 270)
@@ -4591,7 +4632,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "d812cf71-34af-5262-8580-b3834f80856d")
+    (uuid "50092beb-3f75-5ae4-86bb-391797efd670")
     (property "Reference" "#PWR010"
       (at 292.38 82.28 0)
       (effects
@@ -4614,7 +4655,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "03a01cf9-f736-5459-ac7d-660c41f61873"))
+      (uuid "9301ed84-3d93-5322-a98b-2a9f8d3188c7"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -4627,14 +4668,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "5ed58eaa-5316-55f8-9e13-48f5053e12c5"))
+    (uuid "748b8d9a-1916-50e2-94b0-a13b38dee0c4"))
   (label "BATT_DET"
     (at 292.38 84.82 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "984d89ee-b51b-511e-89b6-6fa403e94ab0"))
+    (uuid "5e826aca-2f0c-587c-97a1-2d6b04c79a85"))
   (wire
     (pts
       (xy 294.92 87.36)
@@ -4642,7 +4683,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "748b8d9a-1916-50e2-94b0-a13b38dee0c4"))
+    (uuid "d2a0a291-e219-5c1e-b081-460ff29aa204"))
   (symbol
     (lib_id "power:+5V")
     (at 292.38 87.36 90)
@@ -4650,7 +4691,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "3e7d3ac1-18b0-5df6-9ed7-11d8ae242b45")
+    (uuid "48d8a3fe-d619-5d80-819f-b725884e647b")
     (property "Reference" "#PWR011"
       (at 292.38 87.36 0)
       (effects
@@ -4673,7 +4714,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "ebcd59d7-551d-548c-9a68-4a6c06e1effb"))
+      (uuid "2bd690ce-e5d4-5940-bb11-38e51dedafe1"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -4686,24 +4727,9 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "65f7d6dc-138d-59ad-b93e-b559bff0c709"))
+    (uuid "e5a3e544-d21a-5ce6-b06d-fb9f5dcb51d5"))
   (label "~{CE1}"
     (at 292.38 89.9 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "6f901cfb-1913-5158-b5b0-a73e0466b138"))
-  (wire
-    (pts
-      (xy 294.92 92.44)
-      (xy 292.38 92.44))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "e5a3e544-d21a-5ce6-b06d-fb9f5dcb51d5"))
-  (label "CE2"
-    (at 292.38 92.44 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4711,14 +4737,14 @@
     (uuid "991fa6ad-c876-5a3f-b66a-8cc76bf53beb"))
   (wire
     (pts
-      (xy 294.92 94.98)
-      (xy 292.38 94.98))
+      (xy 294.92 92.44)
+      (xy 292.38 92.44))
     (stroke
       (width 0)
       (type default))
     (uuid "d24c571d-13ad-555e-a2d1-e3ace5c11cac"))
-  (label "~{WE}"
-    (at 292.38 94.98 180)
+  (label "CE2"
+    (at 292.38 92.44 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4726,14 +4752,14 @@
     (uuid "81a138cb-f044-5d5b-8803-18dc050fd5f3"))
   (wire
     (pts
-      (xy 294.92 97.52)
-      (xy 292.38 97.52))
+      (xy 294.92 94.98)
+      (xy 292.38 94.98))
     (stroke
       (width 0)
       (type default))
     (uuid "32f5e844-0115-5a6c-87d0-b2b3df2b85e6"))
-  (label "~{OE_CARD}"
-    (at 292.38 97.52 180)
+  (label "~{WE}"
+    (at 292.38 94.98 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4741,14 +4767,14 @@
     (uuid "f0f5e2f4-8550-5f2e-8aca-fe9e2bbdebaf"))
   (wire
     (pts
-      (xy 294.92 100.06)
-      (xy 292.38 100.06))
+      (xy 294.92 97.52)
+      (xy 292.38 97.52))
     (stroke
       (width 0)
       (type default))
     (uuid "aef25a59-a095-5f0d-a645-6d52cdbbc2d3"))
-  (label "DATA0"
-    (at 292.38 100.06 180)
+  (label "~{OE_CARD}"
+    (at 292.38 97.52 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4756,14 +4782,14 @@
     (uuid "f81348f3-0f33-50b4-9859-3bced6f73042"))
   (wire
     (pts
-      (xy 294.92 102.6)
-      (xy 292.38 102.6))
+      (xy 294.92 100.06)
+      (xy 292.38 100.06))
     (stroke
       (width 0)
       (type default))
     (uuid "8cf37620-4730-598f-92d7-6ab314d8abca"))
-  (label "DATA1"
-    (at 292.38 102.6 180)
+  (label "DATA0"
+    (at 292.38 100.06 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4771,14 +4797,14 @@
     (uuid "b6b8faee-b38a-5769-a4d1-b0dab4540081"))
   (wire
     (pts
-      (xy 294.92 105.14)
-      (xy 292.38 105.14))
+      (xy 294.92 102.6)
+      (xy 292.38 102.6))
     (stroke
       (width 0)
       (type default))
     (uuid "7e5542a0-6b1e-59c3-94dc-5131a577b74b"))
-  (label "DATA2"
-    (at 292.38 105.14 180)
+  (label "DATA1"
+    (at 292.38 102.6 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4786,14 +4812,14 @@
     (uuid "5153fede-3971-5137-8d0a-009f5b49a34d"))
   (wire
     (pts
-      (xy 294.92 107.68)
-      (xy 292.38 107.68))
+      (xy 294.92 105.14)
+      (xy 292.38 105.14))
     (stroke
       (width 0)
       (type default))
     (uuid "1816020c-c308-542d-933b-f4b50bfa0aca"))
-  (label "DATA3"
-    (at 292.38 107.68 180)
+  (label "DATA2"
+    (at 292.38 105.14 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4801,14 +4827,14 @@
     (uuid "1c0fc71e-c13d-5c60-b110-3a1155d26cc2"))
   (wire
     (pts
-      (xy 294.92 110.22)
-      (xy 292.38 110.22))
+      (xy 294.92 107.68)
+      (xy 292.38 107.68))
     (stroke
       (width 0)
       (type default))
     (uuid "641a83bc-b1a9-5c95-9029-007a95c022f5"))
-  (label "DATA4"
-    (at 292.38 110.22 180)
+  (label "DATA3"
+    (at 292.38 107.68 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4816,14 +4842,14 @@
     (uuid "6d3e8c18-c677-521c-840b-e8817e114a40"))
   (wire
     (pts
-      (xy 294.92 112.76)
-      (xy 292.38 112.76))
+      (xy 294.92 110.22)
+      (xy 292.38 110.22))
     (stroke
       (width 0)
       (type default))
     (uuid "d1d80a65-542d-5a36-8888-092be0e86865"))
-  (label "DATA5"
-    (at 292.38 112.76 180)
+  (label "DATA4"
+    (at 292.38 110.22 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4831,14 +4857,14 @@
     (uuid "adfa6a7b-d0f0-5462-8e2d-531d0f5183dd"))
   (wire
     (pts
-      (xy 294.92 115.3)
-      (xy 292.38 115.3))
+      (xy 294.92 112.76)
+      (xy 292.38 112.76))
     (stroke
       (width 0)
       (type default))
     (uuid "d01eb813-d516-5121-b3d7-23904987ecc9"))
-  (label "DATA6"
-    (at 292.38 115.3 180)
+  (label "DATA5"
+    (at 292.38 112.76 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4846,14 +4872,14 @@
     (uuid "e7269478-b3c8-5c84-8519-a569237dd807"))
   (wire
     (pts
-      (xy 294.92 117.84)
-      (xy 292.38 117.84))
+      (xy 294.92 115.3)
+      (xy 292.38 115.3))
     (stroke
       (width 0)
       (type default))
     (uuid "21268f2f-00a7-58ce-bd46-a5a9a52be68e"))
-  (label "DATA7"
-    (at 292.38 117.84 180)
+  (label "DATA6"
+    (at 292.38 115.3 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4861,14 +4887,14 @@
     (uuid "32393651-8c8e-5b33-bd29-754dcc5bb0f9"))
   (wire
     (pts
-      (xy 294.92 120.38)
-      (xy 292.38 120.38))
+      (xy 294.92 117.84)
+      (xy 292.38 117.84))
     (stroke
       (width 0)
       (type default))
     (uuid "d3c7d4ea-26bd-5756-83fb-618662de23d6"))
-  (label "ADDR0"
-    (at 292.38 120.38 180)
+  (label "DATA7"
+    (at 292.38 117.84 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4876,14 +4902,14 @@
     (uuid "c2a0928d-8ea9-502b-9e37-6bb2e5fc67ec"))
   (wire
     (pts
-      (xy 294.92 122.92)
-      (xy 292.38 122.92))
+      (xy 294.92 120.38)
+      (xy 292.38 120.38))
     (stroke
       (width 0)
       (type default))
     (uuid "3dc6430d-a879-5c0c-87a0-e943af58111b"))
-  (label "ADDR1"
-    (at 292.38 122.92 180)
+  (label "ADDR0"
+    (at 292.38 120.38 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4891,14 +4917,14 @@
     (uuid "23c4b8da-5bee-57b4-a22a-cfd4e903d639"))
   (wire
     (pts
-      (xy 294.92 125.46)
-      (xy 292.38 125.46))
+      (xy 294.92 122.92)
+      (xy 292.38 122.92))
     (stroke
       (width 0)
       (type default))
     (uuid "5d8965e2-0681-5c3d-8d01-f5a4a1520528"))
-  (label "ADDR2"
-    (at 292.38 125.46 180)
+  (label "ADDR1"
+    (at 292.38 122.92 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4906,14 +4932,14 @@
     (uuid "12ccdd65-9c2b-504d-9963-9e39880fe6dd"))
   (wire
     (pts
-      (xy 294.92 128)
-      (xy 292.38 128))
+      (xy 294.92 125.46)
+      (xy 292.38 125.46))
     (stroke
       (width 0)
       (type default))
     (uuid "9c435a9f-1f89-5f49-afc4-fd7d94c15194"))
-  (label "ADDR3"
-    (at 292.38 128 180)
+  (label "ADDR2"
+    (at 292.38 125.46 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4921,14 +4947,14 @@
     (uuid "60f340d3-6a40-5d77-9035-3eb9e958db29"))
   (wire
     (pts
-      (xy 294.92 130.54)
-      (xy 292.38 130.54))
+      (xy 294.92 128)
+      (xy 292.38 128))
     (stroke
       (width 0)
       (type default))
     (uuid "b98a3e5e-ed61-5cfe-af01-600f68cf2d0e"))
-  (label "ADDR4"
-    (at 292.38 130.54 180)
+  (label "ADDR3"
+    (at 292.38 128 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4936,14 +4962,14 @@
     (uuid "cb5fccdc-9c56-5ebc-bb08-dfd387207d35"))
   (wire
     (pts
-      (xy 294.92 133.08)
-      (xy 292.38 133.08))
+      (xy 294.92 130.54)
+      (xy 292.38 130.54))
     (stroke
       (width 0)
       (type default))
     (uuid "bc407420-dae8-5628-92fa-4739d02fcf96"))
-  (label "ADDR5"
-    (at 292.38 133.08 180)
+  (label "ADDR4"
+    (at 292.38 130.54 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4951,14 +4977,14 @@
     (uuid "a5f4fdc2-db92-50d6-b975-5adedf6f6e57"))
   (wire
     (pts
-      (xy 294.92 135.62)
-      (xy 292.38 135.62))
+      (xy 294.92 133.08)
+      (xy 292.38 133.08))
     (stroke
       (width 0)
       (type default))
     (uuid "599f4746-42ae-5690-8248-6ad37200fb50"))
-  (label "ADDR6"
-    (at 292.38 135.62 180)
+  (label "ADDR5"
+    (at 292.38 133.08 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4966,14 +4992,14 @@
     (uuid "3dd2380d-862f-51e9-84be-016d71718816"))
   (wire
     (pts
-      (xy 294.92 138.16)
-      (xy 292.38 138.16))
+      (xy 294.92 135.62)
+      (xy 292.38 135.62))
     (stroke
       (width 0)
       (type default))
     (uuid "455c4b58-c248-5956-a63a-fa80a982cbe1"))
-  (label "ADDR7"
-    (at 292.38 138.16 180)
+  (label "ADDR6"
+    (at 292.38 135.62 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4981,14 +5007,14 @@
     (uuid "b6669865-b3e4-587a-b6de-5b2a6f167843"))
   (wire
     (pts
-      (xy 294.92 140.7)
-      (xy 292.38 140.7))
+      (xy 294.92 138.16)
+      (xy 292.38 138.16))
     (stroke
       (width 0)
       (type default))
     (uuid "8bcb20f2-cff9-5d5b-b699-7296a6a4c35a"))
-  (label "ADDR8"
-    (at 292.38 140.7 180)
+  (label "ADDR7"
+    (at 292.38 138.16 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -4996,14 +5022,14 @@
     (uuid "e747e574-a218-5ca4-b8e2-8af5fcf0fc1a"))
   (wire
     (pts
-      (xy 294.92 143.24)
-      (xy 292.38 143.24))
+      (xy 294.92 140.7)
+      (xy 292.38 140.7))
     (stroke
       (width 0)
       (type default))
     (uuid "5499865a-5bf2-512e-8d47-a77a31808656"))
-  (label "ADDR9"
-    (at 292.38 143.24 180)
+  (label "ADDR8"
+    (at 292.38 140.7 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5011,14 +5037,14 @@
     (uuid "79a80db5-22f0-55f3-b31c-a0fc78caf1f1"))
   (wire
     (pts
-      (xy 294.92 145.78)
-      (xy 292.38 145.78))
+      (xy 294.92 143.24)
+      (xy 292.38 143.24))
     (stroke
       (width 0)
       (type default))
     (uuid "2965985f-7418-5a7f-b073-08910b5806a9"))
-  (label "ADDR10"
-    (at 292.38 145.78 180)
+  (label "ADDR9"
+    (at 292.38 143.24 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5026,14 +5052,14 @@
     (uuid "a80764a5-3383-5fd3-bebc-3309410d59a2"))
   (wire
     (pts
-      (xy 294.92 148.32)
-      (xy 292.38 148.32))
+      (xy 294.92 145.78)
+      (xy 292.38 145.78))
     (stroke
       (width 0)
       (type default))
     (uuid "e7a74d5c-586f-5289-94ae-1f34806b1277"))
-  (label "ADDR11"
-    (at 292.38 148.32 180)
+  (label "ADDR10"
+    (at 292.38 145.78 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5041,14 +5067,14 @@
     (uuid "b0436ddc-0883-5d9c-92f2-2d22d705de2a"))
   (wire
     (pts
-      (xy 294.92 150.86)
-      (xy 292.38 150.86))
+      (xy 294.92 148.32)
+      (xy 292.38 148.32))
     (stroke
       (width 0)
       (type default))
     (uuid "763eeffd-422c-533e-834f-0131a59464fe"))
-  (label "ADDR12"
-    (at 292.38 150.86 180)
+  (label "ADDR11"
+    (at 292.38 148.32 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5056,14 +5082,14 @@
     (uuid "b2640c0c-d93c-5700-8180-875848f343a2"))
   (wire
     (pts
-      (xy 294.92 153.4)
-      (xy 292.38 153.4))
+      (xy 294.92 150.86)
+      (xy 292.38 150.86))
     (stroke
       (width 0)
       (type default))
     (uuid "cc7b10f8-f4a3-555b-beaf-f551dd04a29d"))
-  (label "ADDR13"
-    (at 292.38 153.4 180)
+  (label "ADDR12"
+    (at 292.38 150.86 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5071,14 +5097,14 @@
     (uuid "c7fd9a8a-7988-5b36-a8b5-727aa2f5a049"))
   (wire
     (pts
-      (xy 294.92 155.94)
-      (xy 292.38 155.94))
+      (xy 294.92 153.4)
+      (xy 292.38 153.4))
     (stroke
       (width 0)
       (type default))
     (uuid "99442ac3-957d-5325-b4f2-c152f979f745"))
-  (label "ADDR14"
-    (at 292.38 155.94 180)
+  (label "ADDR13"
+    (at 292.38 153.4 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5086,14 +5112,14 @@
     (uuid "16b4c8f7-84f3-5e05-bc56-14ea15889521"))
   (wire
     (pts
-      (xy 294.92 158.48)
-      (xy 292.38 158.48))
+      (xy 294.92 155.94)
+      (xy 292.38 155.94))
     (stroke
       (width 0)
       (type default))
     (uuid "437af0a4-652b-5d5a-8b53-eed3c022b217"))
-  (label "ADDR15"
-    (at 292.38 158.48 180)
+  (label "ADDR14"
+    (at 292.38 155.94 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5101,14 +5127,14 @@
     (uuid "82095b0e-24a6-5dd8-853d-2fd68107d9aa"))
   (wire
     (pts
-      (xy 294.92 161.02)
-      (xy 292.38 161.02))
+      (xy 294.92 158.48)
+      (xy 292.38 158.48))
     (stroke
       (width 0)
       (type default))
     (uuid "47863556-4b3e-509e-bf30-71d4e7ed6a18"))
-  (label "ADDR16"
-    (at 292.38 161.02 180)
+  (label "ADDR15"
+    (at 292.38 158.48 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5116,14 +5142,14 @@
     (uuid "e543cde1-3bae-5f17-a739-76155c655840"))
   (wire
     (pts
-      (xy 294.92 163.56)
-      (xy 292.38 163.56))
+      (xy 294.92 161.02)
+      (xy 292.38 161.02))
     (stroke
       (width 0)
       (type default))
     (uuid "995c036a-c366-5fdf-b9b9-69c5ebc5ce14"))
-  (label "ADDR17"
-    (at 292.38 163.56 180)
+  (label "ADDR16"
+    (at 292.38 161.02 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5131,14 +5157,14 @@
     (uuid "0f987d90-a4b4-5a01-b731-b3c2aae303c0"))
   (wire
     (pts
-      (xy 294.92 166.1)
-      (xy 292.38 166.1))
+      (xy 294.92 163.56)
+      (xy 292.38 163.56))
     (stroke
       (width 0)
       (type default))
     (uuid "49c30468-9d71-5a2d-afb6-596b7093af46"))
-  (label "ADDR18"
-    (at 292.38 166.1 180)
+  (label "ADDR17"
+    (at 292.38 163.56 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5146,14 +5172,14 @@
     (uuid "dc5b588f-2024-5405-a36b-76e3e3276493"))
   (wire
     (pts
-      (xy 294.92 168.64)
-      (xy 292.38 168.64))
+      (xy 294.92 166.1)
+      (xy 292.38 166.1))
     (stroke
       (width 0)
       (type default))
     (uuid "8407538b-4b3a-5f62-af4f-d9b1d6b82548"))
-  (label "ADDR19"
-    (at 292.38 168.64 180)
+  (label "ADDR18"
+    (at 292.38 166.1 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5161,12 +5187,27 @@
     (uuid "cb840175-f451-5cd7-a63b-143536fb5153"))
   (wire
     (pts
+      (xy 294.92 168.64)
+      (xy 292.38 168.64))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "34f2be2e-4a5a-5008-b1ca-8163b9beb0ea"))
+  (label "ADDR19"
+    (at 292.38 168.64 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "4ece5395-8b13-578c-bf54-745d9b17db86"))
+  (wire
+    (pts
       (xy 294.92 171.18)
       (xy 292.38 171.18))
     (stroke
       (width 0)
       (type default))
-    (uuid "34f2be2e-4a5a-5008-b1ca-8163b9beb0ea"))
+    (uuid "a4c6eae7-f27e-5e55-8524-f5084cfb9bab"))
   (symbol
     (lib_id "power:+5V")
     (at 292.38 171.18 90)
@@ -5174,7 +5215,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "0349c034-da46-5eea-b85a-e1542935518c")
+    (uuid "a8855c47-e71f-5ab4-9c21-bdd9087904c3")
     (property "Reference" "#PWR012"
       (at 292.38 171.18 0)
       (effects
@@ -5197,7 +5238,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "caae9bd7-2dff-5df4-9e50-69f4885d3b82"))
+      (uuid "8e45dfb3-f1b6-56cb-b0ba-ace914763d15"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5210,14 +5251,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "0a81bd3a-0fee-567f-b6c3-ddbe4368ef8d"))
+    (uuid "e4b354c6-02ec-5795-9c85-fd6e236e6741"))
   (label "~{CARD_DET}"
     (at 292.38 173.72 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "d6321dca-a857-5b3f-922c-2bdbc62ff499"))
+    (uuid "8ce36b3b-fee4-5795-bb5d-db277d3c5b22"))
   (wire
     (pts
       (xy 294.92 176.26)
@@ -5225,7 +5266,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e4b354c6-02ec-5795-9c85-fd6e236e6741"))
+    (uuid "acc1cd84-f90b-5847-b169-ebdcc36f617a"))
   (symbol
     (lib_id "power:GND")
     (at 292.38 176.26 270)
@@ -5233,7 +5274,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "e83fdacb-f7de-5620-b52e-d27820636303")
+    (uuid "7776a153-c70c-50ac-a098-761f74e7657c")
     (property "Reference" "#PWR013"
       (at 292.38 176.26 0)
       (effects
@@ -5256,7 +5297,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "f21fe575-7e04-5d6d-b71f-d9f11df585d2"))
+      (uuid "89664275-4b27-54bb-a7d9-283e09a35a18"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5268,21 +5309,21 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "de592a7e-dc6f-5dac-9e41-e21998fbd6f5"))
+    (uuid "21788056-31c9-5924-b013-bb0ebe17f29b"))
   (text "F3/F36 (Vcc) and F1/F38 (GND) are joined inside the card."
     (at 297 187.04 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "96731a86-bc6d-5819-b9f2-af4413368279"))
+    (uuid "aa92f40a-f877-53a8-9b9f-436b42b7aad3"))
   (text "Slot made with 2.54 mm <-> 1.27 mm adapters (docs/hardware.md 12.1)."
     (at 297 189.58 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "21788056-31c9-5924-b013-bb0ebe17f29b"))
+    (uuid "a234b319-e4bb-5902-a1fd-d326213998fb"))
   (symbol
     (lib_id "Device:R")
     (at 262 212 0)
@@ -5290,7 +5331,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "f8cf3dcb-4918-5df6-b253-5808eb5c01e0")
+    (uuid "b4976437-976b-56a8-acf3-ab3a50ff4d71")
     (property "Reference" "R1"
       (at 264.54 210.73 0)
       (effects
@@ -5314,9 +5355,9 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "20728ab1-cd18-5b61-bc2b-332dfee6cf1f"))
+      (uuid "8e428d6b-40ef-5bde-829a-f57bd3750bb1"))
     (pin "2"
-      (uuid "43148ec8-467c-59af-b9c4-c29c0591c9c0"))
+      (uuid "a9d5102f-e64b-5a95-a230-de08462d3522"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5329,14 +5370,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "8e97b90b-1ee2-510d-9bcc-42640966567a"))
+    (uuid "3fddb628-40ea-504f-b6b5-9a27b7176bd4"))
   (label "BATT_DET"
     (at 262 205.65 90)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "853f26ce-11da-5e9b-b286-2e71a1c77d11"))
+    (uuid "e6ca04a7-add2-5ce1-87e8-5d6862c7ce0e"))
   (wire
     (pts
       (xy 262 215.81)
@@ -5344,7 +5385,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "3fddb628-40ea-504f-b6b5-9a27b7176bd4"))
+    (uuid "e5b98d8f-21e6-5efa-bca1-7eacf7a9d91b"))
   (symbol
     (lib_id "power:GND")
     (at 262 218.35 0)
@@ -5352,7 +5393,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "a37e41b5-a325-5add-b92a-2c92a2bb18de")
+    (uuid "91d75482-9fa0-5227-a7a9-390fd2340aa4")
     (property "Reference" "#PWR014"
       (at 262 218.35 0)
       (effects
@@ -5374,7 +5415,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "e801cdbc-9d57-50aa-a70e-e01782fea8c6"))
+      (uuid "f500c95d-582f-540f-baa9-d23c99614988"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5386,7 +5427,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "83021150-52cd-501f-b88c-ecc2c4f0ab8a"))
+    (uuid "de0cdd6a-9848-548e-8016-c935e85c4c90"))
   (symbol
     (lib_id "FSU:23LC512")
     (at 70 175 0)
@@ -5394,7 +5435,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "35d4349f-0ce1-5166-87d9-2191d6994697")
+    (uuid "5c2e670f-e617-52a3-95b5-ed442d16eea3")
     (property "Reference" "U3"
       (at 62.38 166.11 0)
       (effects
@@ -5418,21 +5459,21 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "c4e3ac9f-e99e-56eb-bc85-b7dfaac68be8"))
+      (uuid "45af2fb2-c508-5775-814c-9f68030890ff"))
     (pin "2"
-      (uuid "10fc2324-abd9-58e0-abbf-f72d25b5d453"))
+      (uuid "2579d7d6-ec22-5dc6-8c83-878dba7bc157"))
     (pin "3"
-      (uuid "23817fbd-56a4-5dec-97db-492dc196ce02"))
+      (uuid "9bd93a36-ce47-5bcc-bf3d-7bbc71c467e7"))
     (pin "4"
-      (uuid "46e3e455-7818-5c34-80b6-c71e768beae9"))
+      (uuid "8c8316c0-9f71-5a4c-9915-8391656dca93"))
     (pin "5"
-      (uuid "059b5b6b-9399-5be5-a82f-f5d2b188db2a"))
+      (uuid "d5f8088a-b9c6-5773-b277-4c40a819b181"))
     (pin "6"
-      (uuid "bacc7142-873b-5d91-8108-0c1828e171e8"))
+      (uuid "854de021-facc-5ba0-9b78-8a63977ab58e"))
     (pin "7"
-      (uuid "7c7a7bf9-80b6-5b5d-a662-0d8feb5c9b79"))
+      (uuid "b647b699-8d58-5c11-925e-dde2f9df1f82"))
     (pin "8"
-      (uuid "6e431378-1ab8-57ce-be3b-91b81828d37a"))
+      (uuid "155c3ebb-b6a2-58fd-9dee-9402ff60ffd6"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5445,14 +5486,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "09dcd9f3-0683-5d07-95db-6c2b3775c656"))
+    (uuid "478f4dfe-1c6b-523d-b43d-b36be164d4da"))
   (label "~{CS_SRAM}"
     (at 57.3 169.92 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "fbe5e326-59e5-5906-a3d2-409cb0c84350"))
+    (uuid "5dee2f1c-ca90-5d0e-bf25-3aff37d5c64e"))
   (wire
     (pts
       (xy 80.16 169.92)
@@ -5460,17 +5501,17 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "478f4dfe-1c6b-523d-b43d-b36be164d4da"))
+    (uuid "9c54c56d-745b-5b17-94df-e548b6739d62"))
   (label "MISO"
     (at 82.7 169.92 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "5dee2f1c-ca90-5d0e-bf25-3aff37d5c64e"))
+    (uuid "729b8209-e433-5083-9404-3f18853768c3"))
   (no_connect
     (at 59.84 180.08)
-    (uuid "05a5146f-3295-56d7-b3b6-2f3f45ee87c6"))
+    (uuid "5331e3f5-2180-5873-b41e-94afb0535f0b"))
   (wire
     (pts
       (xy 70 185.16)
@@ -5478,7 +5519,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "ff0d58ee-1ec2-5fe4-8faa-f8b15be1feca"))
+    (uuid "1f245e67-de8e-5092-a4ba-14e4f63d035b"))
   (symbol
     (lib_id "power:GND")
     (at 70 187.7 0)
@@ -5486,7 +5527,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "0bcb79f8-185a-5f4f-ae35-529a8616308d")
+    (uuid "7d7ea56a-c1a1-51cf-8d46-cff4d0f4e6aa")
     (property "Reference" "#PWR015"
       (at 70 187.7 0)
       (effects
@@ -5508,7 +5549,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "720e6db3-52ff-510e-8922-9a48b9585832"))
+      (uuid "47c2fdbb-5cfd-5e81-a08a-49c395358a15"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5521,24 +5562,9 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "22f6ab8c-ce5a-5c4f-86be-1e3e3de689a4"))
+    (uuid "40267823-62fe-5324-ba6d-50f798e2bb94"))
   (label "MOSI"
     (at 57.3 175 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "29c40e8b-a65f-5785-932e-1056e14ecd10"))
-  (wire
-    (pts
-      (xy 59.84 172.46)
-      (xy 57.3 172.46))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "40267823-62fe-5324-ba6d-50f798e2bb94"))
-  (label "SCK"
-    (at 57.3 172.46 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -5546,12 +5572,27 @@
     (uuid "ab486166-db8b-509f-8a8c-4e98aef2a403"))
   (wire
     (pts
+      (xy 59.84 172.46)
+      (xy 57.3 172.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "581ae7a9-0c32-5082-817d-2315f8556e64"))
+  (label "SCK"
+    (at 57.3 172.46 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "636c7a9c-947b-5e70-9b38-3de1f799fdf8"))
+  (wire
+    (pts
       (xy 59.84 177.54)
       (xy 57.3 177.54))
     (stroke
       (width 0)
       (type default))
-    (uuid "581ae7a9-0c32-5082-817d-2315f8556e64"))
+    (uuid "02e84848-7674-5f12-a875-63b119d8ab9a"))
   (symbol
     (lib_id "power:+5V")
     (at 57.3 177.54 90)
@@ -5559,7 +5600,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "966335ef-64f0-5ecd-8f9c-fb1ea155f428")
+    (uuid "f9e5491f-355c-5ae6-b890-c1d88a333d70")
     (property "Reference" "#PWR016"
       (at 57.3 177.54 0)
       (effects
@@ -5582,7 +5623,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "388e6b1c-c5fb-52b2-935a-3ade457e204b"))
+      (uuid "6802ed62-e4c8-59fc-9bc6-f5ba8c725dee"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5595,7 +5636,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b07014bb-a75e-53b0-8ee6-0b21c8afd7fc"))
+    (uuid "1467c190-da53-5171-9971-3b3e6b972b5d"))
   (symbol
     (lib_id "power:+5V")
     (at 70 162.3 0)
@@ -5603,7 +5644,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "898ada1d-6b4a-53be-b34b-c170489c5b6f")
+    (uuid "ccb768e3-0c58-50de-85e6-b88263b20011")
     (property "Reference" "#PWR017"
       (at 70 162.3 0)
       (effects
@@ -5625,7 +5666,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "79f08dc6-cffc-556b-8cb7-ac03ffc00ead"))
+      (uuid "97292e2f-3106-5f61-afbe-9c691f92858d"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5637,7 +5678,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "11c5f6e2-3ea3-501b-949b-246a80db5a9a"))
+    (uuid "b42cace1-fcb7-586e-ba56-847494fc1089"))
   (symbol
     (lib_id "Connector_Generic:Conn_01x07")
     (at 75 220 0)
@@ -5645,7 +5686,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "26f5dd1d-bd05-547b-b677-2834c34795cc")
+    (uuid "69e370ea-bccd-53f1-8602-632fc2bdb676")
     (property "Reference" "J2"
       (at 72 209.84 0)
       (effects
@@ -5669,19 +5710,19 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "99f2ba22-6360-5e75-b0bc-8c4936a3f233"))
+      (uuid "9bc88033-fe5d-55fc-8a2a-b8c6eeb8da07"))
     (pin "2"
-      (uuid "837b99e5-6c82-5c53-a606-59a4dcd9d788"))
+      (uuid "a08e6e3c-e336-5cb4-afa3-335997d732c8"))
     (pin "3"
-      (uuid "63a33bad-50c3-5727-ba04-0636151045d9"))
+      (uuid "e7950602-1884-5bfb-bb5d-3091c0424fec"))
     (pin "4"
-      (uuid "d9545041-4b84-505b-8a74-17326c15951a"))
+      (uuid "b77bbb35-8fe2-53ad-94ca-b2e453b313f2"))
     (pin "5"
-      (uuid "bd4fb3b5-af45-56f7-a2e2-ab964411eec0"))
+      (uuid "4fcfa7b0-6123-54ef-a5b6-1dd56da658fd"))
     (pin "6"
-      (uuid "cc352340-622d-5cc8-bd4c-bb08d30cb751"))
+      (uuid "b7d8e831-8dcd-5b5a-ba7d-e1e772733a3a"))
     (pin "7"
-      (uuid "a4f820af-7b6a-5e02-b773-a729ab1bbcf8"))
+      (uuid "c41aa17b-5e4b-5c9c-a410-9079a989d0da"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5694,68 +5735,38 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b9d78c85-8aa8-5288-be3c-b7155e3b8fff"))
-  (label "~{SD_CS}"
-    (at 67.38 212.38 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "1b03a562-465c-55d0-9dbb-997ee571a1b1"))
-  (wire
-    (pts
-      (xy 69.92 214.92)
-      (xy 67.38 214.92))
-    (stroke
-      (width 0)
-      (type default))
     (uuid "01b51a0f-66cd-5722-9532-81b61e69333b"))
-  (label "SD_SCK"
-    (at 67.38 214.92 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "a72c9bff-74cf-5ec0-9959-b42e64da4a0f"))
-  (wire
-    (pts
-      (xy 69.92 217.46)
-      (xy 67.38 217.46))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "eab8b16d-5109-51a6-980e-fd17dd0efaec"))
   (symbol
     (lib_id "power:+3V3")
-    (at 67.38 217.46 90)
+    (at 67.38 212.38 90)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "e9cab937-a2dc-5bc3-8cf6-48ff4f83b3c1")
+    (uuid "c476cdce-eda2-5ce4-a677-129ebd401b0b")
     (property "Reference" "#PWR018"
-      (at 67.38 217.46 0)
+      (at 67.38 212.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+3V3"
-      (at 62.824 217.46 270)
+      (at 62.824 212.38 270)
       (effects
         (font
           (size 1.27 1.27))
         (justify right)))
     (property "Footprint" ""
-      (at 67.38 217.46 0)
+      (at 67.38 212.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 67.38 217.46 0)
+      (at 67.38 212.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "813e0cab-8d19-57f8-b09e-18684bf03ab1"))
+      (uuid "cf099e94-205d-5f63-8766-db0707f771b0"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5763,48 +5774,49 @@
           (unit 1)))))
   (wire
     (pts
+      (xy 69.92 214.92)
+      (xy 67.38 214.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c839d958-c56d-543d-9fc9-efc0399116eb"))
+  (label "SD_MISO"
+    (at 67.38 214.92 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "447677a4-4705-5291-8a5f-21cef468380d"))
+  (wire
+    (pts
+      (xy 69.92 217.46)
+      (xy 67.38 217.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b58774ea-4fd2-5597-9316-aa8a7326ad55"))
+  (label "SD_MOSI"
+    (at 67.38 217.46 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "3d5f8483-8c2a-523c-a4a7-61a7707dcc0c"))
+  (wire
+    (pts
       (xy 69.92 220)
       (xy 67.38 220))
     (stroke
       (width 0)
       (type default))
-    (uuid "b58774ea-4fd2-5597-9316-aa8a7326ad55"))
-  (symbol
-    (lib_id "power:GND")
-    (at 67.38 220 270)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "024ede8f-12af-5512-abe6-084eccc6d2db")
-    (property "Reference" "#PWR019"
-      (at 67.38 220 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "GND"
-      (at 62.57 220 90)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify right)))
-    (property "Footprint" ""
-      (at 67.38 220 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 67.38 220 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "fec98c0f-95db-5240-88f9-9105b884c463"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR019")
-          (unit 1)))))
+    (uuid "3d28a2c4-49da-55d1-9872-c9c426312905"))
+  (label "SD_SCK"
+    (at 67.38 220 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "2dba4b5f-0d1c-5e6c-a86b-c7b80787ba19"))
   (wire
     (pts
       (xy 69.92 222.54)
@@ -5812,14 +5824,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "ab8045b8-7a23-56ae-b314-3dbafc6b984b"))
-  (label "SD_MOSI"
+    (uuid "8fe91209-19ab-5c52-a9f0-aa1f4cc71edb"))
+  (label "~{SD_CS}"
     (at 67.38 222.54 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "8b056082-8238-5e03-86dd-f1fdf7e7ac8a"))
+    (uuid "1fa6459b-0770-5b50-a36b-aea3aa638e84"))
   (wire
     (pts
       (xy 69.92 225.08)
@@ -5827,14 +5839,43 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "8185a090-b268-55b8-8b15-c69afa9c9157"))
-  (label "SD_MISO"
-    (at 67.38 225.08 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "cf3da69c-429d-5798-96d5-11e0f3287865"))
+    (uuid "fcfa4a06-17ff-5244-b5db-b9acaeeb6cbb"))
+  (symbol
+    (lib_id "power:GND")
+    (at 67.38 225.08 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "55413b22-ac15-5ad4-aac4-dfef17f96578")
+    (property "Reference" "#PWR019"
+      (at 67.38 225.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 62.57 225.08 90)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" ""
+      (at 67.38 225.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 67.38 225.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "32477432-fd1d-5b6e-8db5-510552c16c4f"))
+    (instances
+      (project "FUJISOKU_SRAM_Utility"
+        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
+          (reference "#PWR019")
+          (unit 1)))))
   (wire
     (pts
       (xy 69.92 227.62)
@@ -5842,7 +5883,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "57b99987-0980-56c0-adf0-447b9aa6e0ca"))
+    (uuid "56a952d9-883c-5c9c-b989-7628d5961d14"))
   (symbol
     (lib_id "power:+5V")
     (at 67.38 227.62 90)
@@ -5850,7 +5891,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "f9d6eb6f-5654-54ab-a6a7-027c543dbc17")
+    (uuid "5ab3c7b8-cb5f-54c8-8d29-30e2a67d0880")
     (property "Reference" "#PWR020"
       (at 67.38 227.62 0)
       (effects
@@ -5873,7 +5914,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "0afc6332-415f-509e-86e2-f549ece537c5"))
+      (uuid "f458511a-a5ea-532c-8d80-42e346dfb6ce"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -5885,146 +5926,72 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "b07237d6-41fc-522a-b302-d78cba63f59b"))
+    (uuid "532fa72e-6009-5e20-8d54-627ebd21f1a9"))
   (text "3.3 V and 5 V supply pins"
     (at 72 237.78 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "27e4e510-dbe1-56cd-b480-44211fcec508"))
+    (uuid "0892582e-b830-5077-a994-00af4b86649d"))
   (symbol
-    (lib_id "FSU:AE-LCNV4-MOSFET")
+    (lib_id "FSU:AE-TXS0104E-BO")
     (at 128 222 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "d720de18-5fdf-582e-9921-68bb170aebc6")
+    (uuid "d79a1e9a-02c4-516e-b939-7570fcc07364")
     (property "Reference" "U4"
       (at 117.84 210.57 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "Akizuki 113837 AE-LCNV4-MOSFET (BSS138)"
+    (property "Value" "Akizuki 129507 AE-TXS0104E-BO (TXS0104E)"
       (at 117.84 235.97 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "FSU:AE-LCNV4-MOSFET"
+    (property "Footprint" "FSU:AE-TXS0104E-BO"
       (at 128 222 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Datasheet" "https://akizukidenshi.com/catalog/g/g113837/"
+    (property "Datasheet" "https://akizukidenshi.com/catalog/g/g129507/"
       (at 128 222 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "68c158aa-7854-5ebb-81e2-6c1375224308"))
+      (uuid "1b99c43f-d131-5647-ba1a-11d5b2a4f01e"))
     (pin "2"
-      (uuid "c1a9f4cb-3523-52b9-b2bd-57eab353f9f7"))
+      (uuid "efb7aeae-1bf9-55d3-8288-c09a0c036443"))
     (pin "3"
-      (uuid "b891132a-689a-5370-89bf-1a60de90de99"))
+      (uuid "a68bd146-076c-57b2-8dae-dd9ed89dc80c"))
     (pin "4"
-      (uuid "30a31d41-8644-54d7-8b70-64fb22d0ac5c"))
+      (uuid "75b78a30-6de3-5617-9847-79fe3f076bf4"))
     (pin "5"
-      (uuid "da97c856-887d-56f5-96b1-290a7dc63c87"))
+      (uuid "e2a9c33b-1671-54b6-8fef-c2efe799164a"))
     (pin "6"
-      (uuid "c8475bc7-23c0-5ebe-933c-0c221f42f914"))
+      (uuid "8ae067aa-b093-5206-8d9e-63bdacaecdae"))
     (pin "7"
-      (uuid "2ee10b53-ed97-5da2-9a31-c020e9cf52ee"))
+      (uuid "6f690a43-cb12-56d4-b68f-d7ed8e06715d"))
     (pin "8"
-      (uuid "d2508aaf-e60e-50bf-8d89-3ec4b2eb0370"))
+      (uuid "5c503426-ffa0-5e17-b072-1fe252ad8602"))
     (pin "9"
-      (uuid "f545dbca-4500-534b-9219-fb2b6bc2257c"))
+      (uuid "ecad815a-e993-5fe2-a820-b3fcd87d9721"))
     (pin "10"
-      (uuid "c92285ee-482a-5285-a81e-dc41a34f87b1"))
+      (uuid "123cb0ec-f067-5d1c-90be-b1df13c259a8"))
     (pin "11"
-      (uuid "fcd43c7f-a47a-5983-9ae4-a01b6308e321"))
+      (uuid "6308071a-cfd8-5247-9b6d-30eaac96c005"))
     (pin "12"
-      (uuid "9c52e2a6-b544-5f94-abff-b33dc64116e5"))
+      (uuid "7e28eee2-878f-5153-bf87-b6ee7035d16e"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
           (reference "U4")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 115.3 216.92)
-      (xy 112.76 216.92))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "2d7b120f-4b4c-5c73-b4fd-8f3c7178fc69"))
-  (label "SD_MISO"
-    (at 112.76 216.92 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "d4f5c2e0-7de9-5acc-bf6b-9ccbbade50cf"))
-  (wire
-    (pts
-      (xy 115.3 219.46)
-      (xy 112.76 219.46))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "8f74fab6-f7a2-5631-a2a1-705a845329ad"))
-  (label "SD_MOSI"
-    (at 112.76 219.46 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "bc67cf60-867d-5392-8842-92dd14bc45c5"))
-  (wire
-    (pts
-      (xy 115.3 229.62)
-      (xy 112.76 229.62))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "010edaa7-4f97-5c7a-9fa4-9ffb6f1f260d"))
-  (symbol
-    (lib_id "power:GND")
-    (at 112.76 229.62 270)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "7a2db5d4-1dd2-5356-8b36-dd3a68fa3f72")
-    (property "Reference" "#PWR021"
-      (at 112.76 229.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "GND"
-      (at 107.95 229.62 90)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify right)))
-    (property "Footprint" ""
-      (at 112.76 229.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 112.76 229.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "7567f918-7d6d-5012-985b-a8f6389c0e71"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR021")
           (unit 1)))))
   (wire
     (pts
@@ -6033,7 +6000,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "bd278887-5693-5db8-99ac-5dd458c61ba6"))
+    (uuid "8f74fab6-f7a2-5631-a2a1-705a845329ad"))
   (symbol
     (lib_id "power:+3V3")
     (at 112.76 214.38 90)
@@ -6041,8 +6008,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "bc85f7f6-7564-5c17-9ba4-2702c0cc7c75")
-    (property "Reference" "#PWR022"
+    (uuid "a41f6373-1ef9-5d88-8aa7-dbee225be1af")
+    (property "Reference" "#PWR021"
       (at 112.76 214.38 0)
       (effects
         (font
@@ -6064,12 +6031,42 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "1b806114-97ee-530e-8e89-1af57dca9699"))
+      (uuid "991830ac-e529-5486-b962-ba4608969c75"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR022")
+          (reference "#PWR021")
           (unit 1)))))
+  (wire
+    (pts
+      (xy 115.3 216.92)
+      (xy 112.76 216.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6940499c-9ab7-59ff-9468-3f9b5984816a"))
+  (label "SD_MISO"
+    (at 112.76 216.92 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "9eee6ca9-2157-514f-9ef5-f2aeaaad9aaf"))
+  (wire
+    (pts
+      (xy 115.3 219.46)
+      (xy 112.76 219.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bd278887-5693-5db8-99ac-5dd458c61ba6"))
+  (label "SD_MOSI"
+    (at 112.76 219.46 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "d1c9b8d7-9d04-56e5-b796-217c6c350349"))
   (wire
     (pts
       (xy 115.3 222)
@@ -6077,14 +6074,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "149f7431-60af-5550-88ee-ca361c485164"))
+    (uuid "f02d6466-b362-5f03-8572-74a0a056ecc5"))
   (label "SD_SCK"
     (at 112.76 222 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "dd903703-9c5a-5ec0-b3f2-b3c20d3161c7"))
+    (uuid "b969c907-77a6-51f1-bf54-287fc1ceaf6f"))
   (wire
     (pts
       (xy 115.3 224.54)
@@ -6092,44 +6089,29 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "dee8be36-482e-5b3b-b3f1-dceccca56982"))
+    (uuid "2be9d262-c0b7-5dfc-ab46-54b0e7376a95"))
   (label "~{SD_CS}"
     (at 112.76 224.54 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "57285c28-2a26-5200-8148-c335f28ea30f"))
+    (uuid "7b340d6a-56fd-5eb4-abe4-aa54a8dca0d9"))
   (wire
     (pts
-      (xy 140.7 216.92)
-      (xy 143.24 216.92))
+      (xy 115.3 229.62)
+      (xy 112.76 229.62))
     (stroke
       (width 0)
       (type default))
-    (uuid "be6f37a5-891c-542c-a10f-0a5ac17333ff"))
-  (label "MISO"
-    (at 143.24 216.92 0)
+    (uuid "0f10dd4c-0d26-50f9-af0d-c9e841e5cb18"))
+  (label "SD_OE"
+    (at 112.76 229.62 180)
     (effects
       (font
         (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "e1a3f6b4-0038-5a8f-8b98-4623a36ee84a"))
-  (wire
-    (pts
-      (xy 140.7 219.46)
-      (xy 143.24 219.46))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "2e093e03-2580-5b5b-9055-b62f8b780617"))
-  (label "MOSI"
-    (at 143.24 219.46 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "c3218a2f-62cc-5019-bab2-a37f3bb54082"))
+      (justify right bottom))
+    (uuid "76e0fb49-4a4d-5d0e-bd8f-e613e572cc3e"))
   (wire
     (pts
       (xy 140.7 229.62)
@@ -6137,7 +6119,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "952cf300-d2a8-5312-825e-bac3a1f61a03"))
+    (uuid "304cff9f-deb3-5253-b7fd-396b805252dd"))
   (symbol
     (lib_id "power:GND")
     (at 143.24 229.62 90)
@@ -6145,8 +6127,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "40f0bd27-b38e-5ca8-953c-6561cc576ded")
-    (property "Reference" "#PWR023"
+    (uuid "0ca8bcaa-ee89-51ea-a95a-b06226c7e36f")
+    (property "Reference" "#PWR022"
       (at 143.24 229.62 0)
       (effects
         (font
@@ -6168,12 +6150,72 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "0d37e42e-f7e4-587d-b63f-d1e969375e84"))
+      (uuid "599e161b-f5e4-5eb7-9b4c-b804f95197c4"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR023")
+          (reference "#PWR022")
           (unit 1)))))
+  (wire
+    (pts
+      (xy 140.7 224.54)
+      (xy 143.24 224.54))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "952cf300-d2a8-5312-825e-bac3a1f61a03"))
+  (label "~{CS_SD}"
+    (at 143.24 224.54 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "c2af207b-c911-52d6-9ac5-35bc568e2aae"))
+  (wire
+    (pts
+      (xy 140.7 222)
+      (xy 143.24 222))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d35ab0d8-39ab-53f2-8639-638729a9b020"))
+  (label "SCK"
+    (at 143.24 222 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "68cc1dd3-07b7-5c9e-ba8a-db60d13572f2"))
+  (wire
+    (pts
+      (xy 140.7 219.46)
+      (xy 143.24 219.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ef2ef081-49c6-5ed5-a6f3-94105eb845cc"))
+  (label "MOSI"
+    (at 143.24 219.46 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "26cbe347-68ac-506b-94bb-2b69d4ac4f10"))
+  (wire
+    (pts
+      (xy 140.7 216.92)
+      (xy 143.24 216.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7251f782-0a74-507f-befe-acd3811e721b"))
+  (label "MISO"
+    (at 143.24 216.92 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "85f91433-1af9-5112-9ef7-a74200bc437a"))
   (wire
     (pts
       (xy 140.7 214.38)
@@ -6181,7 +6223,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "29c150be-2423-5e3b-b607-392439055f87"))
+    (uuid "bd06b2bb-02bc-595c-b2a6-471ee4ddd666"))
   (symbol
     (lib_id "power:+5V")
     (at 143.24 214.38 270)
@@ -6189,8 +6231,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "6bcac2a5-2f86-5a12-b0aa-06b2ae83972a")
-    (property "Reference" "#PWR024"
+    (uuid "2f868fa9-406f-543d-81ab-0c82b8108513")
+    (property "Reference" "#PWR023"
       (at 143.24 214.38 0)
       (effects
         (font
@@ -6212,7 +6254,120 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "b2c3f4ea-9c29-5f21-82bc-7b6dc1be05e3"))
+      (uuid "ee05ce5d-f69c-5d12-9765-e2bd15667abb"))
+    (instances
+      (project "FUJISOKU_SRAM_Utility"
+        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
+          (reference "#PWR023")
+          (unit 1)))))
+  (text "SD level shifter: A 3.3 V, B 5 V"
+    (at 117.84 239.78 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "29eefe7a-9d2b-58f0-9ff9-1fe051c2f773"))
+  (text "OE = D8 (High = on, 10k pull-down)"
+    (at 117.84 242.32 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "16220fa0-c0f1-5c63-81b1-d49086a5189e"))
+  (text "SD_SPI_HZ 4 MHz. Names facing up"
+    (at 117.84 244.86 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "7db84e8e-7b6d-5dca-9d45-425731b27602"))
+  (symbol
+    (lib_id "FSU:DROK_Buck_Mini")
+    (at 340 55 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "182fb7fc-20ca-56c2-ad15-f0e7cb0d9da7")
+    (property "Reference" "U5"
+      (at 332.38 46.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "DROK buck converter 3.3V"
+      (at 332.38 68.97 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "FSU:DROK_Buck_Mini_1x05"
+      (at 340 55 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://www.droking.com/10pcs-dc-buck-converter-5v-voltage-regulator"
+      (at 340 55 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7bcf5cb2-058c-5e50-9ad3-37200c810058"))
+    (pin "2"
+      (uuid "d6837c33-aa9e-5403-be79-4003c8f33eee"))
+    (pin "3"
+      (uuid "5a25b7ed-a48b-5b75-bdea-07ddca028b4f"))
+    (pin "4"
+      (uuid "1923d863-983c-5973-ab0b-c8b70700a4c3"))
+    (pin "5"
+      (uuid "4f4408d7-49ba-53ac-87e4-1401ed80b551"))
+    (instances
+      (project "FUJISOKU_SRAM_Utility"
+        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
+          (reference "U5")
+          (unit 1)))))
+  (no_connect
+    (at 329.84 49.92)
+    (uuid "4311d2c0-a498-5e91-aa3f-e1728f10fb7c"))
+  (wire
+    (pts
+      (xy 329.84 55)
+      (xy 327.3 55))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "09918667-237f-5227-8398-e99c48e73d26"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 327.3 55 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "68e1595c-b5b1-52ed-9ff7-4c44038a1d29")
+    (property "Reference" "#PWR024"
+      (at 327.3 55 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 322.744 55 270)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right)))
+    (property "Footprint" ""
+      (at 327.3 55 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 327.3 55 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a50edf1c-876c-5c87-8822-e8d908948869"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -6220,134 +6375,43 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 140.7 222)
-      (xy 143.24 222))
+      (xy 329.84 60.08)
+      (xy 327.3 60.08))
     (stroke
       (width 0)
       (type default))
-    (uuid "7251f782-0a74-507f-befe-acd3811e721b"))
-  (label "SCK"
-    (at 143.24 222 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "85f91433-1af9-5112-9ef7-a74200bc437a"))
-  (wire
-    (pts
-      (xy 140.7 224.54)
-      (xy 143.24 224.54))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "bd06b2bb-02bc-595c-b2a6-471ee4ddd666"))
-  (label "~{CS_SD}"
-    (at 143.24 224.54 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "558870db-3409-5720-8a3e-1a5d9e4bcfde"))
-  (text "SD level shifter: LV 3.3 V, HV 5 V"
-    (at 117.84 239.78 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "9e5f110e-a15b-5b50-b1b2-159346bec009"))
-  (text "BSS138, 10k pull-ups. SD_SPI_HZ"
-    (at 117.84 242.32 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "29eefe7a-9d2b-58f0-9ff9-1fe051c2f773"))
-  (text "Module pin names facing up"
-    (at 117.84 244.86 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "16220fa0-c0f1-5c63-81b1-d49086a5189e"))
-  (symbol
-    (lib_id "FSU:MCP1700-3302E_TO")
-    (at 330 55 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "5f8a4f5f-a372-5fd6-b3c8-818125493a36")
-    (property "Reference" "U5"
-      (at 322.38 48.65 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "MCP1700-3302E/TO"
-      (at 322.38 72.78 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
-      (at 330 55 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf"
-      (at 330 55 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "d2578d31-7442-5296-a064-88b9e68a62dd"))
-    (pin "2"
-      (uuid "e5ba26b6-bb68-5122-9db0-64547362519f"))
-    (pin "3"
-      (uuid "b780a3ce-3722-5ec0-8dd2-5e62bd95953a"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "U5")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 330 62.62)
-      (xy 330 65.16))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "c23a6fef-5e1a-5048-9745-1f6d212c9f4b"))
+    (uuid "916050e1-4333-5e2b-abd0-a3bee8d55738"))
   (symbol
     (lib_id "power:GND")
-    (at 330 65.16 0)
+    (at 327.3 60.08 270)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "6baea8a1-e971-59bb-991c-8d5d33a815a9")
+    (uuid "38dc2ca4-c7f0-59ee-a109-f5e2850822e5")
     (property "Reference" "#PWR025"
-      (at 330 65.16 0)
+      (at 327.3 60.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 330 68.97 0)
+      (at 322.49 60.08 90)
       (effects
         (font
-          (size 1.27 1.27))))
+          (size 1.27 1.27))
+        (justify right)))
     (property "Footprint" ""
-      (at 330 65.16 0)
+      (at 327.3 60.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 330 65.16 0)
+      (at 327.3 60.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "959b8738-0d3d-507e-9f60-b424c2535b5b"))
+      (uuid "1d657ebe-9f5d-59af-93d4-6019fbbc59f5"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -6355,43 +6419,43 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 319.84 55)
-      (xy 317.3 55))
+      (xy 350.16 60.08)
+      (xy 352.7 60.08))
     (stroke
       (width 0)
       (type default))
-    (uuid "4a18e22f-a7ee-54a8-82ed-afed3f80769e"))
+    (uuid "f706c40b-e699-53ca-b5fc-006908100832"))
   (symbol
-    (lib_id "power:+5V")
-    (at 317.3 55 90)
+    (lib_id "power:GND")
+    (at 352.7 60.08 90)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "bbab189b-54fb-59de-bf9f-6d625f943270")
+    (uuid "a8b716cf-8908-5e0d-9be6-e71f220e9ebd")
     (property "Reference" "#PWR026"
-      (at 317.3 55 0)
+      (at 352.7 60.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Value" "+5V"
-      (at 312.744 55 270)
+    (property "Value" "GND"
+      (at 357.51 60.08 270)
       (effects
         (font
           (size 1.27 1.27))
-        (justify right)))
+        (justify left)))
     (property "Footprint" ""
-      (at 317.3 55 0)
+      (at 352.7 60.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 317.3 55 0)
+      (at 352.7 60.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "324b5bc9-b916-5145-aae1-80e3c5afd4c3"))
+      (uuid "7e58bb3b-37d5-531d-9085-a58b232f6af2"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -6399,312 +6463,69 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 340.16 55)
-      (xy 342.7 55))
+      (xy 350.16 55)
+      (xy 352.7 55))
     (stroke
       (width 0)
       (type default))
-    (uuid "678660c5-62ef-5273-b54b-c143c5813d26"))
+    (uuid "5be6bb44-f61c-5c8f-bfb5-8db25e0e6fe7"))
   (symbol
     (lib_id "power:+3V3")
-    (at 342.7 55 270)
+    (at 352.7 55 270)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "d9d3bce6-a145-5c48-9094-be1efdbe0b9f")
+    (uuid "45cad702-3988-5d41-9362-ed0382d52a49")
     (property "Reference" "#PWR027"
-      (at 342.7 55 0)
+      (at 352.7 55 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+3V3"
-      (at 347.256 55 90)
+      (at 357.256 55 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" ""
-      (at 342.7 55 0)
+      (at 352.7 55 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 342.7 55 0)
+      (at 352.7 55 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "5ffbaf39-132a-5bc5-a833-24c4214ea9fb"))
+      (uuid "415f63a7-77da-5e6b-a5cf-9a82c6ec03cb"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
           (reference "#PWR027")
           (unit 1)))))
-  (symbol
-    (lib_id "Device:C")
-    (at 352 57.54 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "03c35ad6-8136-5fcc-8e15-ce1ee69dc2db")
-    (property "Reference" "C5"
-      (at 354.54 56.27 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "1u"
-      (at 354.54 58.81 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" ""
-      (at 352 57.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 352 57.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "405f744c-fec3-5769-93cc-b1eebe58e05f"))
-    (pin "2"
-      (uuid "dde2ed37-f87b-5dae-a360-387173f3866e"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "C5")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 352 53.73)
-      (xy 352 51.19))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "9e910471-0dd2-5534-8ced-04217281d008"))
-  (symbol
-    (lib_id "power:+5V")
-    (at 352 51.19 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "ae11c58a-c33b-5495-a675-7a1678a65b36")
-    (property "Reference" "#PWR028"
-      (at 352 51.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "+5V"
-      (at 352 47.634 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 352 51.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 352 51.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "fcef8be9-0142-5b48-853b-c5f45e33cc01"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR028")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 352 61.35)
-      (xy 352 63.89))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "64926d4b-8e10-54a6-81cb-2483cec46d1b"))
-  (symbol
-    (lib_id "power:GND")
-    (at 352 63.89 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "447f93fb-f610-51c3-a201-96476ed65300")
-    (property "Reference" "#PWR029"
-      (at 352 63.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "GND"
-      (at 352 67.7 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 352 63.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 352 63.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "106fbbc7-2310-53aa-886c-69e0fe2662bb"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR029")
-          (unit 1)))))
-  (symbol
-    (lib_id "Device:C")
-    (at 364 57.54 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "bcf37e6b-512f-5fa7-9a7f-895130075a40")
-    (property "Reference" "C6"
-      (at 366.54 56.27 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "1u"
-      (at 366.54 58.81 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" ""
-      (at 364 57.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 364 57.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "9ca6fc6d-52a2-58ae-92d7-f83db0657b33"))
-    (pin "2"
-      (uuid "8ed2ecd3-d4d3-556f-bc7a-839a77530d5a"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "C6")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 364 53.73)
-      (xy 364 51.19))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "c14bf91f-3549-5cfa-a18a-66593eb93b84"))
-  (symbol
-    (lib_id "power:+3V3")
-    (at 364 51.19 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "0a15d230-a8e8-5a90-9d95-1b84e0d8065f")
-    (property "Reference" "#PWR030"
-      (at 364 51.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "+3V3"
-      (at 364 47.634 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 364 51.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 364 51.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "3abdff7e-6fa7-5d41-ba9a-1565208790ee"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR030")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 364 61.35)
-      (xy 364 63.89))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "5f1f6f24-ed49-56f1-b017-14c7f56a4924"))
-  (symbol
-    (lib_id "power:GND")
-    (at 364 63.89 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "81c25fc1-6cbb-5380-9f8c-0a31c8c0a97d")
-    (property "Reference" "#PWR031"
-      (at 364 63.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "GND"
-      (at 364 67.7 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 364 63.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 364 63.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "c99c6f3f-7fec-54cd-bf6e-47a18f171c9e"))
-    (instances
-      (project "FUJISOKU_SRAM_Utility"
-        (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR031")
-          (unit 1)))))
-  (text "3.3 V for U4 (LV) and the SD module"
-    (at 322.38 76.59 0)
+  (text "3.3 V for U4 (LV) and the SD module (DC 4.5-20V in, 3 A)"
+    (at 332.38 72.78 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "b0100538-a861-583a-ab97-c0cddb8ad6fa"))
-  (text "C5 in, C6 out: 1u ceramic"
-    (at 322.38 79.13 0)
+    (uuid "c716bd04-4513-5f2e-9a2c-e6a6da8be395"))
+  (text "Set 3.3 V fixed: cut pad A, bridge the 3.3V pad."
+    (at 332.38 75.32 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "95bb9fac-a503-5a68-8544-896575614260"))
+    (uuid "8f6b01e9-d82c-5d92-bd5e-4b48443a0f4d"))
+  (text "EN not used (pad B bridged = always on). Stands on a 1x5 header."
+    (at 332.38 77.86 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "691ffdb9-ae72-58d1-8436-ce60c01836cd"))
   (symbol
     (lib_id "Connector_Generic:Conn_01x04")
     (at 392 55 0)
@@ -6712,7 +6533,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "6a0d014d-b9b5-5ad4-aca1-a7bdcf58a7eb")
+    (uuid "326dead1-1819-59e1-920b-1737a58ab6c3")
     (property "Reference" "J4"
       (at 389 48.65 0)
       (effects
@@ -6736,13 +6557,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "6bf513b1-f1ef-52d4-af5a-3cfbb09eec6d"))
+      (uuid "d3f45d21-a238-5f12-9b6a-965360f4d917"))
     (pin "2"
-      (uuid "1b2e9718-1f2c-522d-b119-3d1c79e6d188"))
+      (uuid "606e8ca8-82f4-55dd-b63c-d7c99b9925e7"))
     (pin "3"
-      (uuid "144b5b93-2c96-5c0c-bbb9-b90220f42fe3"))
+      (uuid "8b908977-d64d-5be6-91f1-86512c41bca4"))
     (pin "4"
-      (uuid "90c23e9b-6299-5859-a9d6-58bd1a30a6c5"))
+      (uuid "c27d5ddf-379d-578e-befd-f93f1818df70"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -6755,14 +6576,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "bd55d2b9-76fa-5cc6-be94-6d8b9fe5638b"))
+    (uuid "5f1f6f24-ed49-56f1-b017-14c7f56a4924"))
   (label "SCL"
     (at 384.38 52.46 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "72570529-c2d0-5ccc-a17f-1527c160ae28"))
+    (uuid "4f94aed9-1313-5a6d-b86f-b42841147c6c"))
   (wire
     (pts
       (xy 386.92 55)
@@ -6770,14 +6591,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "ec076d95-e1f8-53e4-9693-68e41b5ac811"))
+    (uuid "7e941362-6007-5520-94e0-b58661587cfb"))
   (label "SDA"
     (at 384.38 55 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "bcaa876b-84e7-54a4-bd45-1e8ceae4480f"))
+    (uuid "efbf88a7-d67e-5135-9fbb-e46b57689d5a"))
   (wire
     (pts
       (xy 386.92 57.54)
@@ -6785,7 +6606,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "ed2269dc-6c29-5e68-a368-0659e820f4bc"))
+    (uuid "c64b375e-25dd-52e2-859b-e8b53e2c7717"))
   (symbol
     (lib_id "power:+5V")
     (at 384.38 57.54 90)
@@ -6793,8 +6614,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "82f94d7f-20f5-5f7d-acbe-9e563a9cf085")
-    (property "Reference" "#PWR032"
+    (uuid "8079cab3-ddb0-5a27-9ab7-5638486d1efd")
+    (property "Reference" "#PWR028"
       (at 384.38 57.54 0)
       (effects
         (font
@@ -6816,11 +6637,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "fdebafe6-98ef-57ae-ac77-0e335653091a"))
+      (uuid "b657bb9e-5b41-543f-92f9-b1c85f284786"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR032")
+          (reference "#PWR028")
           (unit 1)))))
   (wire
     (pts
@@ -6829,7 +6650,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "2ac83ee2-5fd5-5fb5-a1f9-df46655b818a"))
+    (uuid "1ab2f0c3-10db-555f-a82c-1aed20eb495e"))
   (symbol
     (lib_id "power:GND")
     (at 384.38 60.08 270)
@@ -6837,8 +6658,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "eb47a2fb-9a09-5a02-88aa-478188f8a559")
-    (property "Reference" "#PWR033"
+    (uuid "02a6b934-0c9a-51b0-93b4-da7c9b4bdb52")
+    (property "Reference" "#PWR029"
       (at 384.38 60.08 0)
       (effects
         (font
@@ -6860,11 +6681,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "660a728a-cdcb-5ded-8515-104bfd615a76"))
+      (uuid "83aa2c58-b6f4-592e-984d-bd8f4bc39901"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR033")
+          (reference "#PWR029")
           (unit 1)))))
   (text "1 SCL 2 SDA 3 VCC 4 GND"
     (at 380 67.7 0)
@@ -6872,14 +6693,14 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "f4a0180f-26a8-59b1-919f-902a0307aa67"))
+    (uuid "d7377e65-f17b-5c11-a858-f9befadc78db"))
   (text "5 V Grove modules only"
     (at 380 70.24 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "8e856cae-0880-50c6-a0f9-2bff540fbd38"))
+    (uuid "2f1af785-3f4e-5095-bf20-00f4960c122e"))
   (symbol
     (lib_id "Connector_Generic:Conn_01x04")
     (at 75 250 0)
@@ -6887,7 +6708,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "30912b36-a34e-5a42-a934-a82ed07bc900")
+    (uuid "0407f451-5a5b-5aa2-904a-d193b1e21b0c")
     (property "Reference" "J3"
       (at 72 243.65 0)
       (effects
@@ -6911,13 +6732,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "86b99bc0-49c9-5e16-9fb7-d6bd62ebbfae"))
+      (uuid "e8f05f08-b513-5261-8e8f-ed41140a6a8c"))
     (pin "2"
-      (uuid "843fc3cc-cb58-5727-9c26-2c0301bbfe7a"))
+      (uuid "3b1ec791-6d0b-53e1-8bcd-818a879404be"))
     (pin "3"
-      (uuid "e13f5cbb-3f30-5338-be3e-ab7fbd90a5a0"))
+      (uuid "0508de81-256e-5280-95b0-0f1e129e0f1b"))
     (pin "4"
-      (uuid "c1aca738-b407-5851-b568-57c55bc765eb"))
+      (uuid "00bf6f0c-b869-55f3-8e9e-011c61f8d488"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -6930,7 +6751,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "766c3ea5-3a3d-5a06-9854-aa345b75cd60"))
+    (uuid "2ac83ee2-5fd5-5fb5-a1f9-df46655b818a"))
   (symbol
     (lib_id "power:GND")
     (at 67.38 247.46 270)
@@ -6938,8 +6759,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "2e48fe9d-c098-5ae2-ad9d-cfa7c16aa139")
-    (property "Reference" "#PWR034"
+    (uuid "9f5e1b01-5500-55cf-ac46-48f017413d63")
+    (property "Reference" "#PWR030"
       (at 67.38 247.46 0)
       (effects
         (font
@@ -6961,11 +6782,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "8484ef53-9a0c-5dd5-a787-6125009eaeb1"))
+      (uuid "5212ca04-683d-5dbb-a5c1-bdc782aa9c01"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR034")
+          (reference "#PWR030")
           (unit 1)))))
   (wire
     (pts
@@ -6974,7 +6795,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "f828b5eb-072d-51a9-8716-f0144c4fed0c"))
+    (uuid "f724b03d-e796-5f51-b7d3-0f199b776be7"))
   (symbol
     (lib_id "power:+5V")
     (at 67.38 250 90)
@@ -6982,8 +6803,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "4da3a8d6-9750-5ecb-8e8e-e3deed1a08dc")
-    (property "Reference" "#PWR035"
+    (uuid "26e7cc2c-fc25-5c78-ae03-cd6d8606ead2")
+    (property "Reference" "#PWR031"
       (at 67.38 250 0)
       (effects
         (font
@@ -7005,11 +6826,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "2acace9d-bc4c-5e99-bc42-7093be2d493d"))
+      (uuid "e2061dea-eea3-5d42-84fa-2ecb6e46a876"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR035")
+          (reference "#PWR031")
           (unit 1)))))
   (wire
     (pts
@@ -7018,14 +6839,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b15e52ed-f19d-59dc-842e-91c0eaf42426"))
+    (uuid "2e88e409-e718-55c7-9fda-d91dc69638d6"))
   (label "SDA"
     (at 67.38 252.54 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "9e82877b-0bed-5a56-b03c-5db3427bc9c1"))
+    (uuid "7461bd57-2112-5fbf-a802-6c1f1790b316"))
   (wire
     (pts
       (xy 69.92 255.08)
@@ -7033,21 +6854,21 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "69b49239-5440-553c-9917-e6c832536cab"))
+    (uuid "d87b9be1-37c1-5165-80fb-2f0998d023fa"))
   (label "SCL"
     (at 67.38 255.08 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "71c8af0a-fd51-58f1-bdf2-cd6ae69291bf"))
+    (uuid "1a314964-fa9b-52c3-8a48-03e0e6dd0343"))
   (text "USE_LCD (auto-detected)"
     (at 79 252.54 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "386cff94-aa03-5854-a69d-91f1ceee99a5"))
+    (uuid "59d0cf51-62c4-5c5b-b9b2-41a007ca2534"))
   (symbol
     (lib_id "Device:C")
     (at 165 250 0)
@@ -7055,7 +6876,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "d1f57223-2202-5c8e-9963-41205358c0cc")
+    (uuid "bd3684ba-1a78-535f-8390-5c6f4e28c2e1")
     (property "Reference" "C1"
       (at 167.54 248.73 0)
       (effects
@@ -7079,9 +6900,9 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "d3838c72-0a79-5d1f-931b-32c86133421f"))
+      (uuid "7e3fdce0-f8f9-59fb-8397-36e0f3dc87cf"))
     (pin "2"
-      (uuid "7f973a23-bfdb-58d1-a772-ffb9abfc5f49"))
+      (uuid "7e0a4140-8264-5596-9530-cdbb1f2bce91"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -7094,7 +6915,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "c3bef846-0e53-5b57-af7f-48069c78f65a"))
+    (uuid "ac866d1e-0934-5827-885e-634ce61ee9fd"))
   (symbol
     (lib_id "power:+5V")
     (at 165 243.65 0)
@@ -7102,8 +6923,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "fed91b88-5c1b-5339-a9e7-292e43489ee2")
-    (property "Reference" "#PWR036"
+    (uuid "6cb00307-7af2-59fe-bacc-a86ef3085a0d")
+    (property "Reference" "#PWR032"
       (at 165 243.65 0)
       (effects
         (font
@@ -7124,11 +6945,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "6b77d539-f5ef-5ea8-af66-0b28a5ac2f4c"))
+      (uuid "2d796bc0-0ece-5971-8eb9-79e4adca497b"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR036")
+          (reference "#PWR032")
           (unit 1)))))
   (wire
     (pts
@@ -7137,7 +6958,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "6dfeb626-1877-5b3e-84b2-e3954601c170"))
+    (uuid "87cd4275-5f5e-5029-a163-c1d99e54df47"))
   (symbol
     (lib_id "power:GND")
     (at 165 256.35 0)
@@ -7145,8 +6966,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "9e815f81-1b98-558b-93d5-31ea2a59705a")
-    (property "Reference" "#PWR037"
+    (uuid "63933440-c045-5485-8d53-d5e1ece82cee")
+    (property "Reference" "#PWR033"
       (at 165 256.35 0)
       (effects
         (font
@@ -7167,11 +6988,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "5a73157b-cec0-56b6-8563-634b3feb2158"))
+      (uuid "b803c267-e650-5439-99db-e83431493844"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR037")
+          (reference "#PWR033")
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
@@ -7180,7 +7001,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "cdcc3d61-bdee-5211-b797-9790386c5b10")
+    (uuid "61e1a869-a9ce-5fac-9fa7-f2a93d4a7d31")
     (property "Reference" "C2"
       (at 180.24 248.73 0)
       (effects
@@ -7204,9 +7025,9 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "8a16e0f4-6486-5d48-8e4c-7ae3127edf5f"))
+      (uuid "f4a9a224-9b2a-5f9c-864a-4a436f1fed9f"))
     (pin "2"
-      (uuid "4c41a1c6-a3a3-573c-8aa4-65417aef18cd"))
+      (uuid "b0ef4696-5c1d-5e88-860d-db62c74f1ccf"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -7219,7 +7040,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "574a174d-6dd2-5c81-bf2f-cc62bd3ec4bf"))
+    (uuid "7b5972e6-b285-556f-8b82-775c3b6de607"))
   (symbol
     (lib_id "power:+5V")
     (at 177.7 243.65 0)
@@ -7227,8 +7048,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "872b6ce3-f71b-583b-a7f8-fa5742ef86d1")
-    (property "Reference" "#PWR038"
+    (uuid "f82e3ae4-fbac-5f66-a991-bb346a61f82e")
+    (property "Reference" "#PWR034"
       (at 177.7 243.65 0)
       (effects
         (font
@@ -7249,11 +7070,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "1b7675f5-0c42-5268-ab4f-6d3a2b506b9e"))
+      (uuid "6e27e01b-59ec-594f-b65c-de8eea1b3c01"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR038")
+          (reference "#PWR034")
           (unit 1)))))
   (wire
     (pts
@@ -7262,7 +7083,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "d9bb6fc0-04a2-5070-89f9-aa58d87f4e08"))
+    (uuid "b021ca5f-09c1-5b51-a02b-5e18f984608a"))
   (symbol
     (lib_id "power:GND")
     (at 177.7 256.35 0)
@@ -7270,8 +7091,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "1dfe0bbd-0600-55b9-b9a6-eebba604cfc1")
-    (property "Reference" "#PWR039"
+    (uuid "4c4015c4-52d6-5f32-b682-a7167550b403")
+    (property "Reference" "#PWR035"
       (at 177.7 256.35 0)
       (effects
         (font
@@ -7292,11 +7113,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "be3a33da-1360-535b-8574-d35bcb1e1d73"))
+      (uuid "12f7a83e-9978-5331-89bb-3ff70e6120dd"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR039")
+          (reference "#PWR035")
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
@@ -7305,7 +7126,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "becc515b-b826-5536-9b86-77044cff4a6e")
+    (uuid "9b501043-c6ff-58aa-afc8-f1c7916d8dcf")
     (property "Reference" "C3"
       (at 192.94 248.73 0)
       (effects
@@ -7329,9 +7150,9 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "8532ba10-3c9b-554c-af06-7e9b109121aa"))
+      (uuid "25324f7c-c274-579e-85ab-fbb1b6b2150f"))
     (pin "2"
-      (uuid "fb1eafa5-d5be-5fec-97f5-3fb0f3ac70d8"))
+      (uuid "c5d45289-a069-5397-a5e2-8f789f776053"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -7344,7 +7165,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "bc679490-0bd6-51f6-8729-ff7193ebfb5c"))
+    (uuid "9039eb2b-3800-57b2-b9f5-43cfadba73f4"))
   (symbol
     (lib_id "power:+5V")
     (at 190.4 243.65 0)
@@ -7352,8 +7173,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "5889b41d-40f7-52a2-beb1-1daf91ad55dd")
-    (property "Reference" "#PWR040"
+    (uuid "4add6723-63b3-5bf7-98ca-fa8796ca84cd")
+    (property "Reference" "#PWR036"
       (at 190.4 243.65 0)
       (effects
         (font
@@ -7374,11 +7195,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "e908ce77-2b53-575b-be2f-4455bc3f37b0"))
+      (uuid "bc1ee7a7-28dd-51be-9aaa-5905949ba06d"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR040")
+          (reference "#PWR036")
           (unit 1)))))
   (wire
     (pts
@@ -7387,7 +7208,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "ae714b3f-4f07-5d42-9ca9-206f849a9190"))
+    (uuid "2aac5237-785e-58af-b6c5-d9cdb52bfa67"))
   (symbol
     (lib_id "power:GND")
     (at 190.4 256.35 0)
@@ -7395,8 +7216,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "35aed86c-f289-5435-a1ad-c2b26e05a3e7")
-    (property "Reference" "#PWR041"
+    (uuid "d78d75ef-644e-52dd-8ff9-68b719d57ccd")
+    (property "Reference" "#PWR037"
       (at 190.4 256.35 0)
       (effects
         (font
@@ -7417,11 +7238,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "3b5b00e7-7b86-59f2-8e69-ffb8c11a56a6"))
+      (uuid "985ac5f0-021c-5a85-a2dc-b01c2097a0dd"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR041")
+          (reference "#PWR037")
           (unit 1)))))
   (symbol
     (lib_id "Device:C_Polarized")
@@ -7430,7 +7251,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "6cd17036-b28c-510d-9229-76de1f138da9")
+    (uuid "82406a25-441d-507c-a858-bab569498a9d")
     (property "Reference" "C4"
       (at 205.64 248.73 0)
       (effects
@@ -7454,9 +7275,9 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "e3546cbe-0fc8-5f9e-bc54-680690598abe"))
+      (uuid "01fe9cf3-d3a1-53cc-b059-6eac9ee5e2c1"))
     (pin "2"
-      (uuid "ebe41e8c-4c79-50f1-a75f-bf03b9596788"))
+      (uuid "688b6c4a-d4eb-5b43-b2c7-f606ca3d0ab1"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -7469,7 +7290,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "9bf2bb14-d750-595f-a17b-7c4cc8881c71"))
+    (uuid "eb11119a-8d93-5bf8-9acb-f2df977a66df"))
   (symbol
     (lib_id "power:+5V")
     (at 203.1 243.65 0)
@@ -7477,8 +7298,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "0675e9ad-f618-5fb0-8c2b-80fdae2abe62")
-    (property "Reference" "#PWR042"
+    (uuid "8d6dd791-9b76-5774-bd9d-e06ba03a6674")
+    (property "Reference" "#PWR038"
       (at 203.1 243.65 0)
       (effects
         (font
@@ -7499,11 +7320,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "3190cd57-798e-58bf-b525-f3e673867404"))
+      (uuid "411276e7-50bc-50df-ae7d-56245d14fb70"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR042")
+          (reference "#PWR038")
           (unit 1)))))
   (wire
     (pts
@@ -7512,7 +7333,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "6a6538df-d481-5558-b857-f74308b40feb"))
+    (uuid "d81d90d4-aa4f-538a-83d6-23d032f98606"))
   (symbol
     (lib_id "power:GND")
     (at 203.1 256.35 0)
@@ -7520,8 +7341,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "f821d3a3-1d17-5c10-b2d3-383ac112aeff")
-    (property "Reference" "#PWR043"
+    (uuid "3ed7f243-c853-534a-a1ac-2346d26878e5")
+    (property "Reference" "#PWR039"
       (at 203.1 256.35 0)
       (effects
         (font
@@ -7542,11 +7363,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "ef19a00f-c6cd-5b43-9761-1c15c3f72b3d"))
+      (uuid "aa87504c-249b-57a9-82cc-8e1d3d3cc02d"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR043")
+          (reference "#PWR039")
           (unit 1)))))
   (text "Bypass capacitors: C1 U1, C2 U2, C3 U3 (0.1u ceramic). C4 10u bulk near the card (card supply)"
     (at 160 266.7 0)
@@ -7554,7 +7375,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "3d360642-e03d-5c56-9a24-d8c3cf1b0bb5"))
+    (uuid "1894a84b-e7d2-5369-8f1d-41902bb0a7de"))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 225 250 0)
@@ -7562,7 +7383,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "09d93b6b-d160-593c-ab96-d18b141d5ae2")
+    (uuid "d9fda4bd-149b-5cbf-94e0-0a682b7cd938")
     (property "Reference" "#FLG01"
       (at 225 250 0)
       (effects
@@ -7584,7 +7405,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "7990c307-e055-511c-b73d-b5e046e579c2"))
+      (uuid "eda9f510-58ef-59b2-ae26-dbd5d0981549"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
@@ -7597,7 +7418,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "8b4d5f47-a236-52a3-9afd-81d408486c13"))
+    (uuid "9b9f0eba-e524-527b-90d8-997b33f5db29"))
   (symbol
     (lib_id "power:GND")
     (at 225 252.54 0)
@@ -7605,8 +7426,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "156878c7-c824-54b2-bece-336f88d8329f")
-    (property "Reference" "#PWR044"
+    (uuid "ce1c615b-879a-5c0e-bdf5-7b9476754015")
+    (property "Reference" "#PWR040"
       (at 225 252.54 0)
       (effects
         (font
@@ -7627,11 +7448,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "a8850ca9-75a7-507f-982b-2329a895d926"))
+      (uuid "dfa5e935-2f44-5d94-a4e2-4019f050a42e"))
     (instances
       (project "FUJISOKU_SRAM_Utility"
         (path "/a66cb278-25ce-5aef-87e9-b43c7785baf9"
-          (reference "#PWR044")
+          (reference "#PWR040")
           (unit 1)))))
   (text "FUJISOKU SRAM Utility - schematic"
     (at 20 22 0)
@@ -7639,35 +7460,35 @@
       (font
         (size 2.5 2.5) bold)
       (justify left bottom))
-    (uuid "9fd0c10e-5881-569a-afcd-57117f1f63fb"))
-  (text "5 V supply from the Arduino 5V pin. U5 makes 3.3 V for the SD card module, which connects through the U4 level shifter."
+    (uuid "d5235999-f266-541b-9079-1f3d43b2cba8"))
+  (text "5 V supply from the Arduino 5V pin. U5 (DROK buck converter) makes 3.3 V for the SD side; signals go through the U4 level shifter."
     (at 20 27 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "15e364a8-fc2e-5b0f-81c4-0c308de019c3"))
+    (uuid "dc04573b-2c9f-5f15-83cb-e7a4fe9b65ee"))
   (text "SPI (D13 SCK, D12 MISO, D11 MOSI) is shared by both MCP23S17, the SPI SRAM and the SD card module (via U4)."
     (at 20 29.54 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "cb82842e-62e8-58ff-8f06-1d7e6f7ca239"))
+    (uuid "f9d0a722-8027-5524-8f48-e4c4a578439a"))
   (text "I2C (A4 SDA, A5 SCL) at 5 V goes to the LCD header J3 and the Grove connector J4."
     (at 20 32.08 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "b4671cdd-f30d-5cc9-bdb7-5a62936ccde6"))
+    (uuid "8ba798d8-70ac-5401-b6cf-db98e41a1a53"))
   (text "Labels with the same name are connected. Source: docs/hardware.md, FUJISOKU_SRAM_COPY/config.h (v3.0)."
     (at 20 34.62 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "3f7f5503-fa81-5f78-b230-ce7778984863"))
+    (uuid "3d360642-e03d-5c56-9a24-d8c3cf1b0bb5"))
   (sheet_instances
     (path "/"
       (page "1"))))

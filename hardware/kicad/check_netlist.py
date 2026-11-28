@@ -58,28 +58,29 @@ same(F(6), ('U2', '4'), exact=True)               # GPB3 /WE
 same(F(37), ('A1', '17'), exact=True)             # /CARD DET - D2
 same(F(2), ('A1', '11'), ('R1', '1'), net='BATT_DET', exact=True)
 # SPI と I2C
-# SPI。SD カード (J2) は U4 (秋月 113837 レベル変換) の 3.3 V 側につなぐ: HVn (5 V) ⇔ LVn (3.3 V)
-# U4 のピン: 1 HV1, 2 HV2, 3 GND, 4 HV, 5 HV3, 6 HV4 / 7 LV4, 8 LV3, 9 LV, 10 GND, 11 LV2, 12 LV1
-same(('A1', '28'), ('U1', '12'), ('U2', '12'), ('U3', '6'), ('U4', '5'), net='SCK', exact=True)    # HV3
-same(('A1', '26'), ('U1', '13'), ('U2', '13'), ('U3', '5'), ('U4', '2'), net='MOSI', exact=True)   # HV2
-same(('A1', '27'), ('U1', '14'), ('U2', '14'), ('U3', '2'), ('U4', '1'), net='MISO', exact=True)   # HV1
-same(('U4', '12'), ('J2', '6'), net='SD_MISO', exact=True)  # LV1
-same(('U4', '11'), ('J2', '5'), net='SD_MOSI', exact=True)  # LV2
-same(('U4', '8'), ('J2', '2'), net='SD_SCK', exact=True)    # LV3
-same(('U4', '7'), ('J2', '1'), exact=True)                  # LV4 /CS (SD) = Arduino D7 (HV4)
+# SPI。SD カード (J2) は U4 (秋月 129507、TI TXS0104E) の 3.3 V 側 (A) につなぐ: Bn (5 V) ⇔ An (3.3 V)
+# U4 のピン: 1 VA, 2 A1, 3 A2, 4 A3, 5 A4, 6 OE, 7 GND, 8 B4, 9 B3, 10 B2, 11 B1, 12 VB
+same(('A1', '28'), ('U1', '12'), ('U2', '12'), ('U3', '6'), ('U4', '9'), net='SCK', exact=True)    # B3
+same(('A1', '26'), ('U1', '13'), ('U2', '13'), ('U3', '5'), ('U4', '10'), net='MOSI', exact=True)  # B2
+same(('A1', '27'), ('U1', '14'), ('U2', '14'), ('U3', '2'), ('U4', '11'), net='MISO', exact=True)  # B1
+same(('U4', '2'), ('J2', '2'), net='SD_MISO', exact=True)   # A1
+same(('U4', '3'), ('J2', '3'), net='SD_MOSI', exact=True)   # A2
+same(('U4', '4'), ('J2', '4'), net='SD_SCK', exact=True)    # A3
+same(('U4', '5'), ('J2', '5'), exact=True)                  # A4 /CS (SD) = Arduino D7 (B4)
+same(('A1', '23'), ('U4', '6'), net='SD_OE', exact=True)    # D8 → OE (High で動く)
 same(('A1', '19'), ('U1', '11'), ('U2', '11'), exact=True)   # D4 /CS MCP
 same(('A1', '20'), ('U1', '18'), ('U2', '18'), exact=True)   # D5 /RESET
 same(('A1', '21'), ('U3', '1'), exact=True)                  # D6 /CS SRAM
-same(('A1', '22'), ('U4', '6'), exact=True)                  # D7 /CS SD (HV4)
+same(('A1', '22'), ('U4', '8'), exact=True)                  # D7 /CS SD (B4)
 same(('A1', '13'), ('J3', '3'), ('J4', '2'), net='SDA', exact=True)   # LCD と Grove (5 V)
 same(('A1', '14'), ('J3', '4'), ('J4', '1'), net='SCL', exact=True)
 # 電源
 p5 = [('A1','5'),('U1','9'),('U1','16'),('U1','17'),('U2','9'),('U2','15'),('U2','16'),('U2','17'),('U3','8'),('U3','7'),
-      F(3),F(36),('J2','7'),('J3','2'),('J4','3'),('U4','4'),('U5','2'),('C1','1'),('C2','1'),('C3','1'),('C4','1'),('C5','1')]
-p33 = [('U5','3'),('U4','9'),('J2','3'),('C6','1')]   # 3.3 V (U5 MCP1700) → U4 の LV と SD カード
+      F(3),F(36),('J2','7'),('J3','2'),('J4','3'),('U4','12'),('U5','2'),('C1','1'),('C2','1'),('C3','1'),('C4','1')]
+p33 = [('U5','5'),('U4','1'),('J2','1')]   # 3.3 V (U5 DROK 降圧コンバーターの OUT+) → U4 の LV と SD カード
 gnd = [('A1','6'),('A1','7'),('A1','29'),('U1','10'),('U1','15'),('U2','10'),('U3','4'),F(1),F(38),
-       ('J2','4'),('J3','1'),('J4','4'),('U4','3'),('U4','10'),('U5','1'),('R1','2'),
-       ('C1','2'),('C2','2'),('C3','2'),('C4','2'),('C5','2'),('C6','2')]
+       ('J2','6'),('J3','1'),('J4','4'),('U4','7'),('U5','3'),('U5','4'),('R1','2'),
+       ('C1','2'),('C2','2'),('C3','2'),('C4','2')]
 same(*p5, net='+5V')
 same(*p33, net='+3V3')
 same(*gnd, net='GND')
@@ -87,7 +88,7 @@ for name, lst in (('+5V', p5), ('+3V3', p33), ('GND', gnd)):
     extra = {p for p in nets[where[lst[0]]] if p not in lst and not p[0].startswith('#')}
     if extra: errors.append(('extra ' + name, sorted(extra)))
 # 未接続のはずのピン (MCP の INT など) が他とつながっていないこと
-nc = [('U1','19'),('U1','20'),('U2','19'),('U2','20'),('A1','18'),('U3','3'),('A1','4')]   # A1 4 = 3V3 ピン (使わない)
+nc = [('U1','19'),('U1','20'),('U2','19'),('U2','20'),('A1','18'),('U3','3'),('A1','4'),('U5','1')]   # U5 1 = EN (使わない)   # A1 4 = 3V3 ピン (使わない)
 if SHIELD: nc += [('J1','39'),('J1','40')]   # ヘッダの 39/40 は空き
 for p in nc:
     if p in where and len(nets[where[p]]) > 1: errors.append(('should be unconnected', p, nets[where[p]]))

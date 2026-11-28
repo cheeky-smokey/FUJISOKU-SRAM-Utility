@@ -84,10 +84,10 @@
 #define SPI_BUS_HZ 4000000
 #endif
 
-// SD カードの SPI クロックの上限 [Hz]。SD カードはレベル変換 (秋月 113837: BSS138 と 10 kΩ のプルアップ) を
-// 通して 3.3 V でつなぐ。プルアップで立ち上がる分だけ信号が遅いので、SdFat の既定 (50 MHz) より大幅に下げる
+// SD カードの SPI クロックの上限 [Hz]。SD カードはレベル変換 (秋月 129507: TI TXS0104E、最大 24 Mbps) を
+// 通して 3.3 V でつなぐ。ジャンパ線や XH のケーブルを通るので、SdFat の既定 (50 MHz) より下げて MCP23S17 と同じ 4 MHz にする
 #ifndef SD_SPI_HZ
-#define SD_SPI_HZ 1000000UL
+#define SD_SPI_HZ 4000000UL
 #endif
 
 // /CARD DET の向き: 1 = カードが入ると Low (D2 は内蔵プルアップ)
@@ -137,9 +137,11 @@
 // Arduino のピン
 //   SPI: D13 SCK / D12 MISO / D11 MOSI (MCP23S17、SPI SRAM、SD カードで共有)
 //   I2C: A4 SDA / A5 SCL (LCD)
-//   D0、D1、D3、D8、D9、D10、A0、A1、A3 は未使用
+//   D8: SD 用レベル変換 (TXS0104E) の OE
+//   D0、D1、D3、D9、D10、A0、A1、A3 は未使用
 // =====================================================================
 #define PIN_CS_SD 7        // SD カードの /CS。USE_SD = 0 でも High にしておく (モジュールが付いたままでも邪魔しない)
+#define PIN_SD_OE 8        // SD 用レベル変換 (秋月 129507 AE-TXS0104E-BO) の OE。High で通す。USE_SD = 0 なら Low (SD を切り離す)
 #define PIN_CS_SPI_SRAM 6  // SPI SRAM の /CS。USE_SPI_SRAM = 0 でも High にしておく
 #define PIN_MCP_RESET 5    // MCP23S17 の /RESET (2 個共通)
 #define PIN_CS_MCP 4       // MCP23S17 の /CS (2 個共通。ハードウェアアドレスで区別する)

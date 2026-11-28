@@ -37,10 +37,8 @@ FP = {
     'C2': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # 足の間隔 5 mm
     'C3': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # 足の間隔 5 mm
     'C4': 'Capacitor_THT:CP_Radial_D5.0mm_P2.50mm',      # 直径 5 mm、足の間隔 2.5 mm
-    'C5': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # U5 の入力 1u
-    'C6': 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',   # U5 の出力 1u
-    'U4': 'FSU:AE-LCNV4-MOSFET',                          # 秋月 113837 (gen_pcb.py が作る)
-    'U5': 'Package_TO_SOT_THT:TO-92_Inline_Wide',         # MCP1700-3302E/TO (足の間隔 2.54 mm)
+    'U4': 'FSU:AE-TXS0104E-BO',                           # 秋月 129507 (gen_pcb.py が作る)
+    'U5': 'FSU:DROK_Buck_Mini_1x05',                      # DROK 降圧コンバーター (立てて付ける、gen_pcb.py が作る)
     'J4': 'FSU:Grove_4P_2.0mm_Horizontal',                # Grove 4 ピン L 型 (gen_pcb.py が作る)
 } if SHIELD else {}
 
@@ -134,34 +132,38 @@ def _box(name, x0, y0, x1, y1):
     return [A('symbol'), name + '_0_1', [A('rectangle'), [A('start'), x0, y0], [A('end'), x1, y1],
             [A('stroke'), [A('width'), 0.254], [A('type'), A('default')]], [A('fill'), [A('type'), A('background')]]]]
 
-def custom_lcnv4():
-    """秋月 113837 (AE-LCNV4-MOSFET) 4 ビット双方向レベル変換モジュール (BSS138、10k プルアップ付き)。
-    1-6 = HV の列 (HV1 HV2 GND HV HV3 HV4)、7-12 = LV の列 (LV4 LV3 LV GND LV2 LV1)。LVn と HVn がつながる"""
-    n = 'AE-LCNV4-MOSFET'
-    lv = [('GND', '10', -7.62), ('LV', '9', 7.62), ('LV1', '12', 5.08), ('LV2', '11', 2.54), ('LV3', '8', 0), ('LV4', '7', -2.54)]
-    hv = [('GND', '3', -7.62), ('HV', '4', 7.62), ('HV1', '1', 5.08), ('HV2', '2', 2.54), ('HV3', '5', 0), ('HV4', '6', -2.54)]
-    pins = [_pin('power_in' if nm in ('GND', 'LV') else 'bidirectional', -12.7, y, 0, nm, no) for nm, no, y in lv]
-    pins += [_pin('power_in' if nm in ('GND', 'HV') else 'bidirectional', 12.7, y, 180, nm, no) for nm, no, y in hv]
+def custom_txs0104e():
+    """秋月 129507 (AE-TXS0104E-BO、TI TXS0104E) 4 ビット双方向レベル変換モジュール (DIP12)。
+    1 VA, 2 A1, 3 A2, 4 A3, 5 A4, 6 OE (10k でプルダウン), 7 GND, 8 B4, 9 B3, 10 B2, 11 B1, 12 VB。An と Bn がつながる"""
+    n = 'AE-TXS0104E-BO'
+    a = [('VA', '1', 7.62, 'power_in'), ('A1', '2', 5.08, 'bidirectional'), ('A2', '3', 2.54, 'bidirectional'),
+         ('A3', '4', 0, 'bidirectional'), ('A4', '5', -2.54, 'bidirectional'), ('OE', '6', -7.62, 'input')]
+    b = [('VB', '12', 7.62, 'power_in'), ('B1', '11', 5.08, 'bidirectional'), ('B2', '10', 2.54, 'bidirectional'),
+         ('B3', '9', 0, 'bidirectional'), ('B4', '8', -2.54, 'bidirectional'), ('GND', '7', -7.62, 'power_in')]
+    pins = [_pin(t, -12.7, y, 0, nm, no) for nm, no, y, t in a] + [_pin(t, 12.7, y, 180, nm, no) for nm, no, y, t in b]
     return [A('symbol'), n, [A('in_bom'), A('yes')], [A('on_board'), A('yes')],
             _prop('Reference', 'U', 12.7), _prop('Value', n, -12.7),
-            _prop('Footprint', 'FSU:AE-LCNV4-MOSFET', 0, True),
-            _prop('Datasheet', 'https://akizukidenshi.com/catalog/g/g113837/', 0, True),
-            _prop('ki_description', '4-bit bidirectional logic level converter module, BSS138 (Akizuki 113837)', 0, True),
+            _prop('Footprint', 'FSU:AE-TXS0104E-BO', 0, True),
+            _prop('Datasheet', 'https://akizukidenshi.com/catalog/g/g129507/', 0, True),
+            _prop('ki_description', '4-bit bidirectional level translator module TXS0104E (Akizuki 129507)', 0, True),
             _box(n, -10.16, 10.16, 10.16, -10.16), [A('symbol'), n + '_1_1'] + pins]
 
-def custom_mcp1700():
-    """3.3 V LDO MCP1700-3302E/TO (TO-92)。1 GND, 2 VIN, 3 VOUT"""
-    n = 'MCP1700-3302E_TO'
+def custom_drok():
+    """DROK 降圧コンバーター (DC 4.5-20V → 1.8/2.5/3.3/5/9/12 V 固定 または 1-16 V 可変、3 A、19.5 x 14 mm)。
+    5 ピン 2.54 mm: 1 EN, 2 IN+, 3 IN-, 4 OUT-, 5 OUT+ (部品面を上、パッドを右にして上から)。
+    3.3 V 固定にするには裏のパッド A を切り、3.3V のパッドをはんだで閉じる。EN はパッド B が閉じていれば無効 (常に動作)"""
+    n = 'DROK_Buck_Mini'
     return [A('symbol'), n, [A('in_bom'), A('yes')], [A('on_board'), A('yes')],
-            _prop('Reference', 'U', 7.62), _prop('Value', 'MCP1700-3302E/TO', -10.16),
-            _prop('Footprint', 'Package_TO_SOT_THT:TO-92_Inline_Wide', 0, True),
-            _prop('Datasheet', 'https://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf', 0, True),
-            _prop('ki_description', '250 mA 3.3 V low dropout regulator, TO-92', 0, True),
-            _box(n, -7.62, 5.08, 7.62, -5.08),
-            [A('symbol'), n + '_1_1', _pin('power_in', 0, -7.62, 90, 'GND', '1'),
-             _pin('power_in', -10.16, 0, 0, 'VIN', '2'), _pin('power_out', 10.16, 0, 180, 'VOUT', '3')]]
+            _prop('Reference', 'U', 8.89), _prop('Value', 'DROK buck converter 3.3V', -8.89),
+            _prop('Footprint', 'FSU:DROK_Buck_Mini_1x05', 0, True),
+            _prop('Datasheet', 'https://www.droking.com/10pcs-dc-buck-converter-5v-voltage-regulator', 0, True),
+            _prop('ki_description', 'DROK mini buck converter module 4.5-20V in, fixed 3.3V out (pad A cut, 3.3V pad bridged), 3A', 0, True),
+            _box(n, -7.62, 6.35, 7.62, -6.35),
+            [A('symbol'), n + '_1_1', _pin('input', -10.16, 5.08, 0, 'EN', '1'),
+             _pin('power_in', -10.16, 0, 0, 'IN+', '2'), _pin('power_in', -10.16, -5.08, 0, 'IN-', '3'),
+             _pin('passive', 10.16, -5.08, 180, 'OUT-', '4'), _pin('power_out', 10.16, 0, 180, 'OUT+', '5')]]
 
-CUSTOM = {'FSU:23LC512': custom_23lc512(), 'FSU:AE-LCNV4-MOSFET': custom_lcnv4(), 'FSU:MCP1700-3302E_TO': custom_mcp1700()}
+CUSTOM = {'FSU:23LC512': custom_23lc512(), 'FSU:AE-TXS0104E-BO': custom_txs0104e(), 'FSU:DROK_Buck_Mini': custom_drok()}
 def get_def(lib_id):
     return CUSTOM[lib_id] if lib_id in CUSTOM else libsym(lib_id)
 
@@ -364,13 +366,14 @@ ic('MCU_Module:Arduino_UNO_R3', 'A1', 'Arduino UNO R4 (Minima / WiFi)', 70, 95, 
     '20': '~{RESET_MCP}',  # D5
     '21': '~{CS_SRAM}',    # D6
     '22': '~{CS_SD}',      # D7
+    '23': 'SD_OE',         # D8: SD 用レベル変換 (TXS0104E) の OE
     '26': 'MOSI', '27': 'MISO', '28': 'SCK',
     '11': 'BATT_DET',      # A2
     '13': 'SDA', '14': 'SCL',
     '5': '+5V',
     '2': 'NC', '3': 'NC', '4': 'NC', '8': 'NC', '9': 'NC', '10': 'NC', '12': 'NC', '15': 'NC', '16': 'NC',
-    '23': 'NC', '24': 'NC', '25': 'NC', '30': 'NC', '31': 'NC', '32': 'NC',
-}, note='D2 = /CARD DET (F37), INPUT_PULLUP, L = card in\nA2 = BATT-DET (F2), analog in\nD3, D8-D10, A0, A1, A3: not used')
+    '24': 'NC', '25': 'NC', '30': 'NC', '31': 'NC', '32': 'NC',
+}, note='D2 = /CARD DET (F37), INPUT_PULLUP, L = card in\nA2 = BATT-DET (F2), analog in\nD8 = OE of the SD level shifter (U4)\nD3, D9, D10, A0, A1, A3: not used')
 strap_bottom(get_def('MCU_Module:Arduino_UNO_R3'), 70, 95, ['29', '6', '7'])
 
 # MCP23S17 ch6 (アドレス A0-A15)。A2:A0 = 110
@@ -451,33 +454,32 @@ sdef7 = get_def('Connector_Generic:Conn_01x07')
 SX, SY = 75, 220
 symbol('Connector_Generic:Conn_01x07', 'J2', 'SD (SPI) port, JST XH 7P, CS = D7 (optional)', SX, SY,
        ref_at=(SX - 3, SY - 10.16, 'left'), val_at=(SX - 3, SY + 11.43, 'left'))
-# ピンの並びは基板の上で U4 の LV の列 (LV1 LV2 GND LV LV3 LV4) に合わせる。1 番 = /CS (Arduino D7、U4 の LV4/HV4 経由)
-connect(sdef7, SX, SY, {'1': '~{SD_CS}', '2': 'SD_SCK', '3': '+3V3', '4': 'GND', '5': 'SD_MOSI', '6': 'SD_MISO', '7': '+5V'})
+# ピンの並びは基板の上で U4 の A の列 (VA A1 A2 A3 A4) に合わせる。5 番 = /CS (Arduino D7、U4 の B4/A4 経由)
+connect(sdef7, SX, SY, {'1': '+3V3', '2': 'SD_MISO', '3': 'SD_MOSI', '4': 'SD_SCK', '5': '~{SD_CS}', '6': 'GND', '7': '+5V'})
 text('USE_SD. 3.3 V signals via U4. CS = D7', SX - 3, SY + 15.24)
 text('3.3 V and 5 V supply pins', SX - 3, SY + 17.78)
 
-# SD カード用の 4 ビット双方向レベル変換 (秋月 113837、BSS138)。HV = 5 V のバス、LV = 3.3 V の SD
-ldef = get_def('FSU:AE-LCNV4-MOSFET')
+# SD カード用の 4 ビット双方向レベル変換 (秋月 129507、TI TXS0104E)。B = 5 V のバス、A = 3.3 V の SD。OE = D8
+ldef = get_def('FSU:AE-TXS0104E-BO')
 UX4, UY4 = 128, 222
-symbol('FSU:AE-LCNV4-MOSFET', 'U4', 'Akizuki 113837 AE-LCNV4-MOSFET (BSS138)', UX4, UY4,
+symbol('FSU:AE-TXS0104E-BO', 'U4', 'Akizuki 129507 AE-TXS0104E-BO (TXS0104E)', UX4, UY4,
        ref_at=(UX4 - 10.16, UY4 - 11.43, 'left'), val_at=(UX4 - 10.16, UY4 + 13.97, 'left'))
-connect(ldef, UX4, UY4, {'12': 'SD_MISO', '11': 'SD_MOSI', '10': 'GND', '9': '+3V3', '8': 'SD_SCK', '7': '~{SD_CS}',
-                         '1': 'MISO', '2': 'MOSI', '3': 'GND', '4': '+5V', '5': 'SCK', '6': '~{CS_SD}'})
-for i, line in enumerate(['SD level shifter: LV 3.3 V, HV 5 V', 'BSS138, 10k pull-ups. SD_SPI_HZ',
-                          'Module pin names facing up']):
+connect(ldef, UX4, UY4, {'1': '+3V3', '2': 'SD_MISO', '3': 'SD_MOSI', '4': 'SD_SCK', '5': '~{SD_CS}', '6': 'SD_OE',
+                         '7': 'GND', '8': '~{CS_SD}', '9': 'SCK', '10': 'MOSI', '11': 'MISO', '12': '+5V'})
+for i, line in enumerate(['SD level shifter: A 3.3 V, B 5 V', 'OE = D8 (High = on, 10k pull-down)',
+                          'SD_SPI_HZ 4 MHz. Names facing up']):
     text(line, UX4 - 10.16, UY4 + 17.78 + i * 2.54)
 
-# 3.3 V レギュレータ (SD カード用)
-rdef5 = get_def('FSU:MCP1700-3302E_TO')
-UX5, UY5 = 330, 55
-symbol('FSU:MCP1700-3302E_TO', 'U5', 'MCP1700-3302E/TO', UX5, UY5,
-       ref_at=(UX5 - 7.62, UY5 - 6.35, 'left'), val_at=(UX5 - 7.62, UY5 + 17.78, 'left'))
-connect(rdef5, UX5, UY5, {'1': 'GND', '2': '+5V', '3': '+3V3'})
-for ref, net, cx in (('C5', '+5V', 352), ('C6', '+3V3', 364)):
-    symbol('Device:C', ref, '1u', cx, UY5 + 2.54, ref_at=(cx + 2.54, UY5 + 1.27, 'left'), val_at=(cx + 2.54, UY5 + 3.81, 'left'))
-    connect(get_def('Device:C'), cx, UY5 + 2.54, {'1': net, '2': 'GND'})
-text('3.3 V for U4 (LV) and the SD module', UX5 - 7.62, UY5 + 21.59)
-text('C5 in, C6 out: 1u ceramic', UX5 - 7.62, UY5 + 24.13)
+# 3.3 V (SD カード用): DROK 降圧コンバーター。入力・出力のコンデンサはモジュールに載っている
+rdef5 = get_def('FSU:DROK_Buck_Mini')
+UX5, UY5 = 340, 55
+symbol('FSU:DROK_Buck_Mini', 'U5', 'DROK buck converter 3.3V', UX5, UY5,
+       ref_at=(UX5 - 7.62, UY5 - 8.89, 'left'), val_at=(UX5 - 7.62, UY5 + 13.97, 'left'))
+connect(rdef5, UX5, UY5, {'1': 'NC', '2': '+5V', '3': 'GND', '4': 'GND', '5': '+3V3'})
+for i, line in enumerate(['3.3 V for U4 (LV) and the SD module (DC 4.5-20V in, 3 A)',
+                          'Set 3.3 V fixed: cut pad A, bridge the 3.3V pad.',
+                          'EN not used (pad B bridged = always on). Stands on a 1x5 header.']):
+    text(line, UX5 - 7.62, UY5 + 17.78 + i * 2.54)
 
 # Grove 4 ピン (I2C、5 V)。LCD (J3) と同じ I2C につなぐ
 gdef = get_def('Connector_Generic:Conn_01x04')
@@ -513,7 +515,7 @@ wire(225, 250, 225, 252.54)
 power('GND', 225, 252.54, (0, 1))
 
 # 全体の注記
-notes = ['5 V supply from the Arduino 5V pin. U5 makes 3.3 V for the SD card module, which connects through the U4 level shifter.',
+notes = ['5 V supply from the Arduino 5V pin. U5 (DROK buck converter) makes 3.3 V for the SD side; signals go through the U4 level shifter.',
          'SPI (D13 SCK, D12 MISO, D11 MOSI) is shared by both MCP23S17, the SPI SRAM and the SD card module (via U4).',
          'I2C (A4 SDA, A5 SCL) at 5 V goes to the LCD header J3 and the Grove connector J4.',
          'Labels with the same name are connected. Source: docs/hardware.md, FUJISOKU_SRAM_COPY/config.h (v3.0).']

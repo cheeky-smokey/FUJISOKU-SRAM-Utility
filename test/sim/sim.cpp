@@ -512,6 +512,8 @@ uint32_t SdCard::sectorCount() {
 static uint32_t sd_max_sck = 0;   // 最後の SD.begin() の SPI クロックの上限 [Hz] (0 = 指定なし = SdFat の既定 50 MHz)
 static uint8_t sd_spi_opt = 0xFF;
 bool SdFat::begin(SdSpiConfig cfg) {
+  // SD はレベル変換 (TXS0104E) の先: OE (D8) が Low なら SD には何も届かない
+  if (!pin_level[PIN_SD_OE]) { sd_max_sck = cfg.maxSck; sd_spi_opt = cfg.options; sd_begun = false; return false; }
   bool ok = begin(cfg.csPin);
   sd_max_sck = cfg.maxSck;
   sd_spi_opt = cfg.options;
@@ -909,7 +911,7 @@ static void ctl_exec(const std::string &line) {
     else if (a[1] == "root" && a.size() >= 3) { sd_root = a[2]; reply("ok"); }
     else if (a[1] == "spi") {   // 最後の SD.begin() の設定: sck=<Hz> opt=<SHARED_SPI 0 / DEDICATED_SPI 1>
       char buf[64];
-      snprintf(buf, sizeof buf, "sck=%lu opt=%d", (unsigned long)sd_max_sck, sd_spi_opt == 0xFF ? -1 : sd_spi_opt);
+      snprintf(buf, sizeof buf, "sck=%lu opt=%d oe=%d", (unsigned long)sd_max_sck, sd_spi_opt == 0xFF ? -1 : sd_spi_opt, pin_level[PIN_SD_OE]);
       reply(buf);
     } else reply("err sd");
   } else if (c == "usb" && a.size() >= 2) {
